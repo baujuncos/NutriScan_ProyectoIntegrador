@@ -33,6 +33,8 @@ import {
 } from '@/lib/composicion';
 import {
   descartarPendienteAction,
+  editarValidadoAction,
+  reabrirPendienteAction,
   retirarAlimentoPropioAction,
   getPendienteDetalleAction,
   modificarPendienteAction,
@@ -40,6 +42,7 @@ import {
   validarComoPropioAction,
   type ExistenteCatalogo,
   type OcurrenciaDetalle,
+  type PendienteDetalleResultado,
   type PendienteFila,
   type PropioInfo,
   type SolicitudChat,
@@ -97,6 +100,21 @@ const plural = (n: number) => `${n} ítem${n === 1 ? '' : 's'}`;
 const texto = (n: number | null) => (n == null ? '' : String(n));
 const resumenMacros = (m: Macros100) =>
   `${fmt(m.kcal_100g)} kcal · P ${fmt(m.proteinas_100g)} · C ${fmt(m.carbs_100g)} · G ${fmt(m.grasas_100g)}`;
+
+/** Datos del detalle tal como los guarda el componente (los opcionales de una versión vieja de la acción quedan vacíos). */
+function armarDatos(r: Extract<PendienteDetalleResultado, { ok: true }>): Datos {
+  return {
+    pendiente: r.pendiente,
+    ocurrencias: r.ocurrencias,
+    totalOcurrencias: r.totalOcurrencias,
+    propio: r.propio ?? null,
+    solicitudesManuales: r.solicitudesManuales ?? [],
+    totalSolicitudesManuales: r.totalSolicitudesManuales ?? 0,
+    solicitudesChat: r.solicitudesChat ?? [],
+    totalSolicitudesChat: r.totalSolicitudesChat ?? 0,
+    existentesCatalogo: r.existentesCatalogo ?? [],
+  };
+}
 
 /** Estado inicial: el borrador guardado (con su método y composición) o, si no hay, la estimación de Gemini. */
 function formInicial(p: PendienteFila): Form {
@@ -192,7 +210,12 @@ export default function PendienteDetalle({ idPendiente, onClose, onResuelto, onG
   const [base, setBase] = useState('');
   const [masDatos, setMasDatos] = useState(false);
 
-  const [confirmando, setConfirmando] = useState<'validar' | 'descartar' | null>(null);
+  const [confirmando, setConfirmando] = useState<'validar' | 'descartar' | 'editar' | 'reabrir' | null>(null);
+  /** Edición de un alimento YA validado: mismo formulario, precargado, sin métodos ni propio. */
+  const [editando, setEditando] = useState(false);
+  const [motivoReapertura, setMotivoReapertura] = useState('');
+  /** Resumen de la última edición guardada (incluye el aviso de los alimentos armados con este). */
+  const [avisoEdicion, setAvisoEdicion] = useState<string | null>(null);
   const [trabajando, setTrabajando] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [aviso, setAviso] = useState<string | null>(null);
@@ -211,6 +234,9 @@ export default function PendienteDetalle({ idPendiente, onClose, onResuelto, onG
     setForm(null);
     setErrorCarga(null);
     setConfirmando(null);
+    setEditando(false);
+    setMotivoReapertura('');
+    setAvisoEdicion(null);
     setError(null);
     setAviso(null);
     setVerificacionPropio(null);
@@ -226,17 +252,7 @@ export default function PendienteDetalle({ idPendiente, onClose, onResuelto, onG
         return;
       }
       const inicial = formInicial(r.pendiente);
-      setDatos({
-        pendiente: r.pendiente,
-        ocurrencias: r.ocurrencias,
-        totalOcurrencias: r.totalOcurrencias,
-        propio: r.propio ?? null,
-        solicitudesManuales: r.solicitudesManuales ?? [],
-        totalSolicitudesManuales: r.totalSolicitudesManuales ?? 0,
-        solicitudesChat: r.solicitudesChat ?? [],
-        totalSolicitudesChat: r.totalSolicitudesChat ?? 0,
-        existentesCatalogo: r.existentesCatalogo ?? [],
-      });
+      setDatos(armarDatos(r));
       setForm(inicial);
       setBase(JSON.stringify({ ...inicial, propio: null }));
     });
@@ -255,7 +271,11 @@ export default function PendienteDetalle({ idPendiente, onClose, onResuelto, onG
   const totalItems = total + manuales + chats;
   /** Sin ninguna ocurrencia con foto no hay peso de referencia: solo se puede cargar «A mano», usar la IA (si hay valores precargados) o vincular. */
   const sinFoto = datos != null && total === 0;
-  const soloLectura = p != null && p.estado !== 'pendiente';
+  const resuelto = p != null && p.estado !== 'pendiente';
+  const soloLectura = resuelto && !editando;
+  /** Editar solo un validado con valores propios: uno vinculado a un alimento del catálogo usa los valores de ese. */
+  const puedeEditar = p?.estado === 'validado' && p.id_alimento_vinculado == null;
+  const puedeReabrir = p?.estado === 'descartado';
   /** NUT-225: la entrada se valida vinculándola a un alimento existente (solo en entradas solo manuales). */
   const vincula = sinFoto && !soloLectura && vinculando;
   const calc = datos && form && p ? calcular(form, p, datos.ocurrencias) : null;
@@ -400,6 +420,71 @@ export default function PendienteDetalle({ idPendiente, onClose, onResuelto, onG
     onResuelto();
   };
 
+  const empezarEdicion = () => {
+    const inicial = { ...formInicial(p!), modo: 'manual' as const };
+    setForm(inicial);
+    setBase(JSON.stringify({ ...inicial, propio: null }));
+    setError(null);
+    setAvisoEdicion(null);
+    setEditando(true);
+  };
+
+  const cancelarEdicion = () => {
+    const inicial = formInicial(p!);
+    setEditando(false);
+    setConfirmando(null);
+    setError(null);
+    setForm(inicial);
+    setBase(JSON.stringify({ ...inicial, propio: null }));
+  };
+
+  const guardarEdicion = async () => {
+    setTrabajando(true);
+    setError(null);
+    const r = await editarValidadoAction({
+      ...argsForm(),
+      kcal: macros!.kcal_100g,
+      proteinas: macros!.proteinas_100g,
+      grasas: macros!.grasas_100g,
+      carbs: macros!.carbs_100g,
+    });
+    setConfirmando(null);
+    if ('error' in r) {
+      setTrabajando(false);
+      setError(r.error);
+      return;
+    }
+    const usan = r.composicionesConIngrediente;
+    setAvisoEdicion(
+      `Cambios guardados. Se actualizaron ${plural(r.itemsAfectados)} del diario${r.propioActualizado ? ' y el alimento propio' : ''}. ` +
+        `Los alimentos propios armados con este como ingrediente conservan los valores anteriores` +
+        `${usan > 0 ? ` (${usan} ${usan === 1 ? 'lo usa' : 'lo usan'} como ingrediente)` : ''}.`,
+    );
+    setEditando(false);
+    onGuardado?.();
+    // Se relee el detalle: la pantalla vuelve a mostrar lo guardado (y las ocurrencias vigentes).
+    const nuevo = await getPendienteDetalleAction(p!.id_pendiente);
+    setTrabajando(false);
+    if ('error' in nuevo) return;
+    const inicial = formInicial(nuevo.pendiente);
+    setDatos(armarDatos(nuevo));
+    setForm(inicial);
+    setBase(JSON.stringify({ ...inicial, propio: null }));
+  };
+
+  const reabrir = async () => {
+    setTrabajando(true);
+    setError(null);
+    const r = await reabrirPendienteAction({ id: p!.id_pendiente, motivo: motivoReapertura.trim() || null });
+    setTrabajando(false);
+    setConfirmando(null);
+    if ('error' in r) {
+      setError(r.error);
+      return;
+    }
+    onResuelto();
+  };
+
   const vinculo = vincula
     ? (vinculado?.nombre ?? null)
     : form?.modo === 'catalogo' && calc?.resumen.esVinculoPuro
@@ -423,11 +508,125 @@ export default function PendienteDetalle({ idPendiente, onClose, onResuelto, onG
   const pie =
     datos && p && form && calc ? (
       soloLectura ? (
-        error ? (
-          <p role="alert" className="text-sm font-semibold text-red-700">
-            {error}
-          </p>
-        ) : null
+        <div className="flex flex-col gap-3">
+          {error && (
+            <p role="alert" className="text-sm font-semibold text-red-700">
+              {error}
+            </p>
+          )}
+          {confirmando === 'reabrir' ? (
+            <div role="alertdialog" aria-label="Confirmar reapertura" className="space-y-3 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-slate-900">
+              <p>
+                El alimento vuelve a <strong>Pendientes</strong>. Sus <strong>{plural(totalItems)}</strong> del diario dejan de estar descartados y quedan
+                pendientes (con la estimación de la IA, si la hay) hasta que lo valides o lo descartes de nuevo.
+              </p>
+              <div>
+                <label htmlFor="pv-motivo-reapertura" className="block text-[13px] font-semibold text-slate-700">
+                  Motivo (opcional)
+                </label>
+                <textarea
+                  id="pv-motivo-reapertura"
+                  value={motivoReapertura}
+                  onChange={(e) => setMotivoReapertura(e.target.value)}
+                  rows={2}
+                  maxLength={1000}
+                  className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900"
+                />
+              </div>
+              <div className="flex gap-2">
+                <Button type="button" size="sm" loading={trabajando} onClick={() => void reabrir()}>
+                  Confirmar
+                </Button>
+                <Button type="button" size="sm" variant="ghost" onClick={() => setConfirmando(null)}>
+                  Cancelar
+                </Button>
+              </div>
+            </div>
+          ) : puedeEditar || puedeReabrir ? (
+            <div className="flex gap-2.5">
+              {puedeEditar && (
+                <button
+                  type="button"
+                  disabled={trabajando}
+                  onClick={empezarEdicion}
+                  className="h-11 whitespace-nowrap rounded-xl border-[1.5px] border-blue-700 bg-white px-[22px] font-semibold text-blue-700 hover:bg-blue-50 disabled:opacity-60"
+                >
+                  Editar
+                </button>
+              )}
+              {puedeReabrir && (
+                <button
+                  type="button"
+                  disabled={trabajando}
+                  onClick={() => setConfirmando('reabrir')}
+                  className="h-11 whitespace-nowrap rounded-xl border-[1.5px] border-blue-700 bg-white px-[22px] font-semibold text-blue-700 hover:bg-blue-50 disabled:opacity-60"
+                >
+                  Reabrir
+                </button>
+              )}
+            </div>
+          ) : p.estado === 'validado' ? (
+            <p role="note" className="text-[13px] text-slate-700">
+              Se validó vinculado a un alimento del catálogo: sus valores son los de ese alimento y no se editan acá.
+            </p>
+          ) : null}
+        </div>
+      ) : editando ? (
+        confirmando === 'editar' ? (
+          <div role="alertdialog" aria-label="Confirmar edición" className="space-y-3 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-slate-900">
+            <p>
+              Los valores nuevos se aplican al catálogo y a <strong>todos los ítems del diario que usaron este alimento</strong> (al menos{' '}
+              <strong>{plural(totalItems)}</strong>, también de días anteriores), que se recalculan según el gramaje de cada uno.
+              {datos.propio && datos.propio.estado === 'activo' ? ' También se actualiza el alimento propio.' : ''} Los alimentos propios armados
+              con este como ingrediente conservan los valores anteriores.
+            </p>
+            <div className="flex gap-2">
+              <Button type="button" size="sm" loading={trabajando} disabled={!puedeResolver} onClick={() => void guardarEdicion()}>
+                Confirmar
+              </Button>
+              <Button type="button" size="sm" variant="ghost" onClick={() => setConfirmando(null)}>
+                Cancelar
+              </Button>
+            </div>
+          </div>
+        ) : (
+          <div className="flex flex-col gap-2.5 md:flex-row md:items-center md:gap-3">
+            <div className="min-w-0 flex-1 space-y-0.5">
+              {error && (
+                <p role="alert" className="text-sm font-semibold text-red-700">
+                  {error}
+                </p>
+              )}
+              <div
+                role="status"
+                aria-label="Estado de la edición"
+                className={`flex items-center gap-2 text-[13px] font-semibold ${pendientes.length === 0 ? 'text-green-800' : 'text-amber-700'}`}
+              >
+                <i aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-current" />
+                <span>{pendientes.length === 0 ? (sinGuardar ? 'Listo para guardar' : 'Todavía no cambiaste nada') : pendientes[0]}</span>
+              </div>
+            </div>
+            <div className="flex items-center gap-2.5">
+              <button
+                type="button"
+                disabled={trabajando}
+                onClick={cancelarEdicion}
+                className="h-11 whitespace-nowrap rounded-xl border-[1.5px] border-transparent px-[18px] font-semibold text-slate-600 hover:bg-slate-50 disabled:opacity-60"
+              >
+                Cancelar
+              </button>
+              <button
+                type="button"
+                disabled={!puedeResolver || !sinGuardar}
+                title={pendientes[0] ?? (sinGuardar ? '' : 'No hay cambios para guardar')}
+                onClick={() => setConfirmando('editar')}
+                className="h-11 whitespace-nowrap rounded-xl bg-[linear-gradient(90deg,#1d4ed8,#0f766e)] px-[26px] font-semibold text-white disabled:cursor-not-allowed disabled:bg-none disabled:bg-slate-200 disabled:text-slate-600"
+              >
+                Guardar cambios
+              </button>
+            </div>
+          </div>
+        )
       ) : confirmando ? (
         <div role="alertdialog" aria-label="Confirmar acción" className="space-y-3 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-slate-900">
           {confirmando === 'validar' ? (
@@ -572,6 +771,16 @@ export default function PendienteDetalle({ idPendiente, onClose, onResuelto, onG
                 {p.resuelto_at ? ` el ${formatFechaCorta(p.resuelto_at)}` : ''}. Solo lectura.
               </p>
             )}
+            {editando && (
+              <p role="note" className="rounded-xl bg-amber-50 px-3 py-2 text-sm text-amber-900">
+                Estás editando un alimento <strong>validado</strong>: los cambios se aplican al catálogo y al diario de quienes lo usaron.
+              </p>
+            )}
+            {avisoEdicion && !editando && (
+              <p role="status" className="rounded-xl bg-green-50 px-3 py-2 text-sm font-semibold text-green-900">
+                {avisoEdicion}
+              </p>
+            )}
 
             <Paso n={1} titulo="Nombre del alimento">
               <div className="flex flex-col gap-1.5">
@@ -608,6 +817,18 @@ export default function PendienteDetalle({ idPendiente, onClose, onResuelto, onG
             </Paso>
 
             <Paso n={2} titulo="¿De dónde salen los valores?" pista="Valores por 100 g">
+              {editando && (
+                <fieldset className="m-0 flex min-w-0 flex-col gap-3 border-0 p-0">
+                  <legend className="sr-only">Valores nutricionales por 100 g</legend>
+                  <div className="grid grid-cols-2 gap-3">
+                    <CampoValor etiqueta="Energía" unidad="kcal" ariaLabel="Energía en kcal por 100 g" valor={form.kcal} disabled={false} onChange={(v) => cambiar({ kcal: v })} />
+                    <CampoValor etiqueta="Proteínas" unidad="g" ariaLabel="Proteínas en gramos por 100 g" valor={form.prot} disabled={false} onChange={(v) => cambiar({ prot: v })} />
+                    <CampoValor etiqueta="Carbohidratos" unidad="g" ariaLabel="Carbohidratos en gramos por 100 g" valor={form.carbs} disabled={false} onChange={(v) => cambiar({ carbs: v })} />
+                    <CampoValor etiqueta="Grasas" unidad="g" ariaLabel="Grasas en gramos por 100 g" valor={form.grasas} disabled={false} onChange={(v) => cambiar({ grasas: v })} />
+                  </div>
+                </fieldset>
+              )}
+              {!editando && (
               <fieldset className="m-0 flex min-w-0 flex-col gap-2.5 border-0 p-0">
                 <legend className="sr-only">Fuente de los valores nutricionales</legend>
                 {sinFoto && chats === 0 && (
@@ -723,6 +944,7 @@ export default function PendienteDetalle({ idPendiente, onClose, onResuelto, onG
                   <VincularAlimento activo={vinculando} onActivar={() => setVinculando(true)} seleccionado={vinculado} onSeleccionar={setVinculado} />
                 )}
               </fieldset>
+              )}
             </Paso>
 
             <section className="rounded-2xl border border-slate-200 bg-white">

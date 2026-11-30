@@ -54,17 +54,19 @@ function FilaResultado({
           ) : a.nombre}
         </span>
         <span className={`text-xs px-1.5 py-0.5 rounded-md font-semibold flex-shrink-0 ${
-          a.fuente === 'ANMAT'
-            ? 'bg-[#ECFDF3] text-[#067647]'
-            : a.fuente === 'VALIDADO'
-              ? 'bg-[#FEF3C7] text-[#92400E]'
-              : 'bg-[#EFF6FF] text-[#1D4ED8]'
+          a.pendiente
+            ? 'bg-[#F1F5F9] text-[#475569]'
+            : a.fuente === 'ANMAT'
+              ? 'bg-[#ECFDF3] text-[#067647]'
+              : a.fuente === 'VALIDADO'
+                ? 'bg-[#FEF3C7] text-[#92400E]'
+                : 'bg-[#EFF6FF] text-[#1D4ED8]'
         }`}>
-          {a.fuente}
+          {a.pendiente ? 'Sin validar' : a.fuente}
         </span>
       </div>
       <p className="text-xs text-[#64748B] mt-0.5 truncate">
-        <span>{a.marca ?? 'Genérico'}</span>
+        <span>{a.pendiente ? 'Lo cargaste vos · pendiente de validación' : (a.marca ?? 'Genérico')}</span>
         {a.categoria && <span> · {a.categoria}</span>}
         {campoMatch === 'denominacion' && (
           <span className="ml-1.5 text-[10px] font-semibold uppercase tracking-wide text-[#64748B]">en denominación</span>
@@ -171,6 +173,13 @@ const BusquedaAlimento = forwardRef<BusquedaAlimentoHandle, {
   };
 
   const handleSelect = (a: AlimentoOption) => {
+    if (a.pendiente) {
+      // Un alimento propio sin validar no tiene fila en el catálogo: se vuelve a cargar con su nombre por la
+      // carga manual, que lo anota en la misma entrada de la cola y se completa cuando se valida.
+      cerrar();
+      onOpenManual(a.nombre);
+      return;
+    }
     onSelectAlimento(a);
     setQuery(a.nombre);
     cerrar();

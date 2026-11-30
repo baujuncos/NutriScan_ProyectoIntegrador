@@ -156,7 +156,7 @@ describe('vínculo directo con un alimento existente', () => {
     comoRol('investigador');
     alimento(ALIMENTO);
     sb.mockRpc('pendiente_validar', { data: null, error: { message: 'ESTADO_INVALIDO' } });
-    expect(await validarPendienteAction(VINCULO)).toEqual({ error: 'Este alimento ya fue resuelto por otro investigador' });
+    expect(await validarPendienteAction(VINCULO)).toEqual({ error: 'Este alimento cambió de estado (lo resolvió o reabrió otro investigador). Actualizá la lista.' });
     expect(revalidatePathMock).not.toHaveBeenCalled();
   });
 });

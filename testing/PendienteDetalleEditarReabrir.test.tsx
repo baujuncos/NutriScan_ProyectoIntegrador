@@ -26,6 +26,7 @@ import {
   editarValidadoAction,
   getPendienteDetalleAction,
   reabrirPendienteAction,
+  type PendienteDetalleResultado,
   type PropioInfo,
 } from '@/app/(researcher)/validacion/actions';
 import { OCURRENCIA, PENDIENTE } from './fixtures/validacion';
@@ -44,8 +45,13 @@ const VALIDADO = {
 const DESCARTADO = { estado: 'descartado' as const, resuelto_at: '2026-10-07T12:00:00Z' };
 const PROPIO: PropioInfo = { id: 9, estado: 'activo', fuenteDato: 'etiqueta_producto', justificacion: 'Etiqueta del envase.', motivoRetiro: null };
 
-const detalle = (over: Partial<typeof PENDIENTE> = {}, propio: PropioInfo | null = null) =>
-  ({ ok: true, pendiente: { ...PENDIENTE, ...over }, ocurrencias: [OCURRENCIA], totalOcurrencias: 2, propio }) as const;
+const detalle = (over: Partial<typeof PENDIENTE> = {}, propio: PropioInfo | null = null): PendienteDetalleResultado => ({
+  ok: true,
+  pendiente: { ...PENDIENTE, ...over },
+  ocurrencias: [OCURRENCIA],
+  totalOcurrencias: 2,
+  propio,
+});
 
 async function abrir(over: Partial<typeof PENDIENTE> = {}, propio: PropioInfo | null = null) {
   vi.mocked(getPendienteDetalleAction).mockResolvedValue(detalle(over, propio));

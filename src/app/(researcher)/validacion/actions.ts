@@ -39,6 +39,11 @@ export type ValidarResultado =
   | { ok: true; idAlimento: number | null; itemsAfectados: number }
   | ResultadoError;
 export type DescartarResultado = { ok: true; itemsAfectados: number } | ResultadoError;
+export type EditarValidadoResultado =
+  /** `composicionesConIngrediente`: alimentos armados con este como ingrediente que conservan los valores anteriores. */
+  | { ok: true; itemsAfectados: number; composicionesConIngrediente: number; propioActualizado: boolean }
+  | ResultadoError;
+export type ReabrirResultado = { ok: true; itemsAfectados: number } | ResultadoError;
 
 export interface ExistenteCatalogo {
   origen: 'catalogo' | 'propio';
@@ -234,6 +239,15 @@ const validarComoPropioSchema = z.object({
   propio: propioSchema,
 });
 const retirarSchema = z.object({ id, motivo: z.string().trim().min(MOTIVO_RETIRO_MIN).max(1000) });
+// Editar un validado: los 4 valores son siempre obligatorios (no hay modo catálogo ni vínculo: la RPC los toma tal cual).
+const editarValidadoSchema = z.object({
+  ...formBase,
+  kcal: valor,
+  proteinas: valor,
+  grasas: valor,
+  carbs: valor,
+});
+const reabrirSchema = z.object({ id, motivo: textoOpcional(1000) });
 
 export type ModificarInput = z.input<typeof modificarSchema>;
 export type ValidarInput = z.input<typeof validarSchema>;
@@ -241,6 +255,8 @@ export type DescartarInput = z.input<typeof descartarSchema>;
 export type VerificarPropioInput = z.input<typeof verificarSchema>;
 export type ValidarComoPropioInput = z.input<typeof validarComoPropioSchema>;
 export type RetirarPropioInput = z.input<typeof retirarSchema>;
+export type EditarValidadoInput = z.input<typeof editarValidadoSchema>;
+export type ReabrirInput = z.input<typeof reabrirSchema>;
 
 /** Sesión + `profiles.role` ∈ investigador/administrador (patrón de deportistas/actions.ts). */
 async function clienteInvestigador(): Promise<{ supabase: Supabase } | ResultadoError> {
@@ -283,7 +299,15 @@ function textoBloqueos(details: string | null | undefined): string {
 function errorDeRpc(error: ErrorRpc): ResultadoError {
   switch (error.message) {
     case 'ESTADO_INVALIDO':
-      return { error: 'Este alimento ya fue resuelto por otro investigador' };
+      return { error: 'Este alimento cambió de estado (lo resolvió o reabrió otro investigador). Actualizá la lista.' };
+    case 'NO_VALIDADO':
+      return { error: 'Solo se pueden editar los alimentos validados. Actualizá la lista.' };
+    case 'VINCULADO':
+      return { error: 'Este alimento se validó vinculándolo a uno del catálogo: sus valores son los del catálogo y no se editan acá.' };
+    case 'NOMBRE_DUPLICADO':
+      return { error: 'Ya hay otro alimento validado con ese nombre. Elegí otro nombre.' };
+    case 'PROPIO_RANGO':
+      return { error: 'Los valores no entran en un alimento propio (hasta 900 kcal; cada macro hasta 100 g y la suma hasta 105 g).' };
     case 'FORBIDDEN':
       return { error: 'Acceso denegado' };
     case 'NOT_FOUND':
@@ -411,6 +435,59 @@ export async function descartarPendienteAction(input: DescartarInput): Promise<D
   revalidatePath('/validacion');
   revalidatePath('/alimentacion'); // los ítems descartados dejan de mostrar valores
   return { ok: true, itemsAfectados: (data as { items_afectados: number }).items_afectados };
+}
+
+/**
+ * Edita un alimento YA validado. La RPC propaga en una transacción a la fila VALIDADO del catálogo,
+ * al alimento propio, a los ítems del diario que lo usaron (también los de días pasados) y audita.
+ * Los alimentos armados con este como ingrediente NO se recalculan: la RPC devuelve cuántos son.
+ */
+export async function editarValidadoAction(input: EditarValidadoInput): Promise<EditarValidadoResultado> {
+  const parsed = editarValidadoSchema.safeParse(input);
+  if (!parsed.success) return { error: 'Datos inválidos: nombre y los 4 valores por 100 g (≥ 0) son obligatorios' };
+  const auth = await clienteInvestigador();
+  if ('error' in auth) return auth;
+
+  const f = parsed.data;
+  const { data, error } = await auth.supabase.rpc('pendiente_editar_validado', {
+    p_id: f.id,
+    p_nombre: f.nombre,
+    p_categoria: f.categoria,
+    p_kcal: f.kcal,
+    p_prot: f.proteinas,
+    p_grasas: f.grasas,
+    p_carbs: f.carbs,
+    p_observaciones: f.observaciones,
+  });
+  if (error) return errorDeRpc(error);
+
+  revalidatePath('/validacion');
+  revalidatePath('/alimentacion'); // los ítems del diario cambian de valores retroactivamente
+  const r = (data ?? {}) as { items_afectados?: number; composiciones_con_ingrediente?: number; propio_actualizado?: boolean };
+  return {
+    ok: true,
+    itemsAfectados: Number(r.items_afectados ?? 0),
+    composicionesConIngrediente: Number(r.composiciones_con_ingrediente ?? 0),
+    propioActualizado: r.propio_actualizado === true,
+  };
+}
+
+/** Reabre un alimento DESCARTADO (vuelve a pendiente, con sus ítems). Un validado no se reabre: se edita. */
+export async function reabrirPendienteAction(input: ReabrirInput): Promise<ReabrirResultado> {
+  const parsed = reabrirSchema.safeParse(input);
+  if (!parsed.success) return { error: 'Datos inválidos' };
+  const auth = await clienteInvestigador();
+  if ('error' in auth) return auth;
+
+  const { data, error } = await auth.supabase.rpc('pendiente_reabrir', {
+    p_id: parsed.data.id,
+    p_motivo: parsed.data.motivo,
+  });
+  if (error) return errorDeRpc(error);
+
+  revalidatePath('/validacion');
+  revalidatePath('/alimentacion'); // los ítems vuelven de "descartado" a "pendiente"
+  return { ok: true, itemsAfectados: Number((data as { items_afectados?: number } | null)?.items_afectados ?? 0) };
 }
 
 export async function verificarAlimentoPropioAction(input: VerificarPropioInput): Promise<VerificarPropioResultado> {

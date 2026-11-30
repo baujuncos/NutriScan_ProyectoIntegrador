@@ -22,6 +22,12 @@ export type AlimentoOption = {
   proteinas_100g?: number | null;
   grasas_100g?: number | null;
   carbs_100g?: number | null;
+  /**
+   * Alimento que el propio usuario creó (a mano, por foto o por chat) y todavía no validó un investigador.
+   * Su `id_alimento` es `-id_pendiente` (nunca un id de `alimentos`): no se puede agregar con addItemAction;
+   * al elegirlo se abre la carga manual con su nombre, que lo vuelve a anotar en la cola.
+   */
+  pendiente?: boolean;
 };
 
 const SEL = 'id_alimento, nombre, categoria, fuente, marca, denominacion, kcal_100g, proteinas_100g, grasas_100g, carbs_100g' as const;
@@ -51,6 +57,68 @@ function sinMacros100g(a: AlimentoOption): AlimentoOption {
   delete copia.grasas_100g;
   delete copia.carbs_100g;
   return copia;
+}
+
+/** Cuántos alimentos propios sin validar se mezclan en una búsqueda. */
+const MAX_CREADOS = 5;
+
+const sinTildes = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+
+type FilaCreada = {
+  id_pendiente: number;
+  nombre: string;
+  categoria: string | null;
+  kcal_100g: number | string | null;
+  proteinas_100g: number | string | null;
+  grasas_100g: number | string | null;
+  carbs_100g: number | string | null;
+};
+
+const aNumero = (v: number | string | null): number | null => (v == null ? null : Number(v));
+
+/**
+ * Opción B: quien creó un alimento (a mano, por foto o por chat) lo encuentra enseguida en el buscador,
+ * aunque todavía no lo haya validado un investigador; el resto de los usuarios lo encuentra recién
+ * cuando se valida (pasa a `alimentos` como VALIDADO). La RPC `buscar_mis_alimentos_creados` solo ve lo
+ * propio (auth.uid() adentro) y excluye lo que ya está en `alimentos`. Si falla, la búsqueda del catálogo
+ * sigue igual: nunca se rompe por esto.
+ */
+async function buscarMisAlimentosCreados(
+  supabase: Awaited<ReturnType<typeof createClient>>,
+  q: string,
+): Promise<AlimentoOption[]> {
+  try {
+    const { data, error } = await supabase.rpc('buscar_mis_alimentos_creados', { p_query: q, p_limit: MAX_CREADOS });
+    if (error || !Array.isArray(data)) return [];
+    return (data as FilaCreada[]).slice(0, MAX_CREADOS).map((f) => ({
+      id_alimento: -Number(f.id_pendiente),
+      nombre: f.nombre,
+      categoria: f.categoria,
+      fuente: 'PENDIENTE',
+      marca: null,
+      denominacion: null,
+      kcal_100g: aNumero(f.kcal_100g),
+      proteinas_100g: aNumero(f.proteinas_100g),
+      grasas_100g: aNumero(f.grasas_100g),
+      carbs_100g: aNumero(f.carbs_100g),
+      pendiente: true,
+    }));
+  } catch {
+    return [];
+  }
+}
+
+/**
+ * Los propios sin validar van después de SARA2 y VALIDADO y antes de ANMAT (~38 mil productos de marca,
+ * que si no los taparían), y sin repetir un nombre que el catálogo ya trajo.
+ */
+function mezclarCreados(catalogo: AlimentoOption[], creados: AlimentoOption[]): AlimentoOption[] {
+  const enCatalogo = new Set(catalogo.map((a) => sinTildes(a.nombre)));
+  const nuevos = creados.filter((c) => !enCatalogo.has(sinTildes(c.nombre)));
+  if (nuevos.length === 0) return catalogo;
+  const i = catalogo.findIndex((a) => (PESO_FUENTE[a.fuente] ?? 2) >= 2);
+  const corte = i === -1 ? catalogo.length : i;
+  return [...catalogo.slice(0, corte), ...nuevos, ...catalogo.slice(corte)].slice(0, CAP_RESULTADOS);
 }
 
 export async function searchAlimentosAction(
@@ -93,11 +161,14 @@ export async function searchAlimentosAction(
 
   // El rol se consulta en paralelo con las búsquedas (sin sumar latencia). Si no se puede determinar,
   // se ocultan los macros: ante la duda, el estudio a ciegas manda.
-  const [perfilRes, resultados] = await Promise.all([
+  const [perfilRes, resultados, creados] = await Promise.all([
     supabase.from('profiles').select('role').eq('user_id', user.id).single(),
     Promise.all(promises),
+    // Lo creado por el usuario va solo por nombre y no tiene sentido en la pestaña de suplementos.
+    campos.nombre && !isSuplemento ? buscarMisAlimentosCreados(supabase, q) : Promise.resolve([] as AlimentoOption[]),
   ]);
-  const filas = resultados.flatMap((r) => ordenarPorFuente((r.data ?? []) as AlimentoOption[])).slice(0, CAP_RESULTADOS);
+  const delCatalogo = resultados.flatMap((r) => ordenarPorFuente((r.data ?? []) as AlimentoOption[])).slice(0, CAP_RESULTADOS);
+  const filas = mezclarCreados(delCatalogo, creados);
   const role = (perfilRes?.data as { role?: string } | null)?.role;
   return role && !shouldHideNutritionInfo(role) ? filas : filas.map(sinMacros100g);
 }

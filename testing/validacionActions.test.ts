@@ -130,13 +130,13 @@ describe('errores de la RPC', () => {
     expect(revalidatePathMock).not.toHaveBeenCalled();
   });
 
-  it('ESTADO_INVALIDO → "ya fue resuelto por otro investigador"', async () => {
+  it('ESTADO_INVALIDO → "cambió de estado (lo resolvió o reabrió otro investigador)"', async () => {
     comoRol('investigador');
     sb.mockRpc('pendiente_validar', { data: null, error: { message: 'ESTADO_INVALIDO', details: null } });
     sb.mockRpc('pendiente_descartar', { data: null, error: { message: 'ESTADO_INVALIDO', details: null } });
-    expect(await validarPendienteAction(FORM)).toEqual({ error: 'Este alimento ya fue resuelto por otro investigador' });
+    expect(await validarPendienteAction(FORM)).toEqual({ error: 'Este alimento cambió de estado (lo resolvió o reabrió otro investigador). Actualizá la lista.' });
     comoRol('investigador');
-    expect(await descartarPendienteAction({ id: 7 })).toEqual({ error: 'Este alimento ya fue resuelto por otro investigador' });
+    expect(await descartarPendienteAction({ id: 7 })).toEqual({ error: 'Este alimento cambió de estado (lo resolvió o reabrió otro investigador). Actualizá la lista.' });
   });
 
   it('FORBIDDEN de la RPC → Acceso denegado', async () => {

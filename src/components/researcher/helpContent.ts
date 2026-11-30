@@ -8,7 +8,7 @@
 import { UMBRAL_CONFIANZA_ALTA, UMBRAL_TASA_CORRECCION_ALTA } from '@/lib/metricasIa';
 import { UMBRAL_CONFIANZA_BAJA, UMBRAL_DIFERENCIA_PESO } from '@/lib/revisionIa';
 
-export type HelpId = 'dashboard' | 'deportistas' | 'validacion' | 'revision-cola' | 'revision-metricas' | 'antropometrias';
+export type HelpId = 'dashboard' | 'deportistas' | 'validacion' | 'catalogo' | 'revision-cola' | 'revision-metricas' | 'antropometrias';
 
 export interface HelpSeccion {
   titulo: string;
@@ -123,6 +123,39 @@ export const HELP: Record<HelpId, HelpContent> = {
     glosario: [
       { termino: 'Ocurrencias', definicion: 'Cuántas veces los deportistas registraron ese alimento.' },
       { termino: 'Por 100 g', definicion: 'Los valores nutricionales (kcal, proteínas, carbohidratos y grasas) se cargan siempre cada 100 gramos del alimento.' },
+    ],
+  },
+
+  catalogo: {
+    titulo: 'Catálogo de alimentos',
+    secciones: [
+      {
+        titulo: 'Qué es',
+        texto: [
+          'Los mismos alimentos que ven los deportistas cuando cargan una comida: los de SARA2 y ANMAT, más los que crearon ellos mismos. Se suman los alimentos propios que cargó el equipo. Es solo de consulta: desde acá no se edita nada.',
+        ],
+      },
+      {
+        titulo: 'Para qué sirve',
+        texto: [
+          'Para revisar qué hay en el catálogo y con qué valores por 100 g, y para ver qué alimentos nuevos crearon los deportistas, incluso antes de que se validen.',
+        ],
+      },
+      {
+        titulo: 'Cómo se usa',
+        pasos: [
+          'Elegí el origen: Todos, SARA2, ANMAT, Creados por usuarios o Propios. En "Todos" la lista va en ese orden: primero los propios y los creados por usuarios, después SARA2 y ANMAT, y cada grupo ordenado por nombre.',
+          'Buscá por nombre (sin importar mayúsculas ni tildes). En los de ANMAT también se busca en la marca y la denominación.',
+          'En "Creados por usuarios" podés ver solo los validados o los que todavía están sin validar.',
+          'Tocá "Detalle" para ver todos los valores. En los creados por usuarios y en los propios, "Ver en Validación" te lleva a esa entrada de la cola.',
+        ],
+      },
+    ],
+    glosario: [
+      { termino: 'Por 100 g', definicion: 'Los valores nutricionales (kcal, proteínas, carbohidratos y grasas) son siempre cada 100 gramos del alimento.' },
+      { termino: 'Sin validar', definicion: 'Alimento que creó un deportista y que el equipo todavía no revisó. Los valores que se muestran (con asterisco) son la estimación de la IA, y pueden cambiar al validarlo. Los descartados no aparecen en el catálogo.' },
+      { termino: 'Creado por', definicion: 'En los alimentos creados por usuarios, quien lo cargó primero. En los propios, quien del equipo lo creó.' },
+      { termino: 'Propios', definicion: 'Alimentos que cargó el equipo de nutrición a partir de una entrada de Validación. No entran al reconocimiento automático de la IA: el equipo los usa a mano o como ingredientes de otros alimentos.' },
     ],
   },
 

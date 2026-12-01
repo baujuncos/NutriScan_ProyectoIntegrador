@@ -69,13 +69,13 @@ function SidebarContent({ nombre, apellido, roleLabel }: Props) {
               key={href}
               href={href}
               aria-current={active ? 'page' : undefined}
-              className={`flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition-colors ${
+              className={`flex min-h-11 items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium ${
                 active
-                  ? 'bg-blue-600 text-white shadow-sm shadow-blue-600/30'
+                  ? 'btn-brand text-white'
                   : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
               }`}
             >
-              <span className={active ? 'text-white' : 'text-slate-400'}>
+              <span className={active ? 'text-white' : 'text-slate-500'}>
                 <Icon />
               </span>
               {label}
@@ -92,7 +92,7 @@ function SidebarContent({ nombre, apellido, roleLabel }: Props) {
             <p className="truncate text-sm font-semibold text-slate-900">
               {nombre} {apellido}
             </p>
-            <p className="truncate text-xs text-slate-400">{roleLabel ?? 'Usuario'}</p>
+            <p className="truncate text-xs text-slate-500">{roleLabel ?? 'Usuario'}</p>
           </div>
         </div>
         <div className="mt-1 px-2">

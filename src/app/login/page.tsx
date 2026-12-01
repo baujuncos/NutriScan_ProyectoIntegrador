@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { useForm } from 'react-hook-form';
@@ -11,6 +11,7 @@ import { strongPasswordSchema } from '@/lib/password';
 import PasswordRules from '@/components/ui/PasswordRules';
 import Input from '@/components/ui/Input';
 import AnimatedError from '@/components/ui/AnimatedError';
+import { limpiarCacheBusqueda } from '@/lib/cacheBusqueda';
 import Link from 'next/link';
 
 const loginSchema = z.object({
@@ -226,6 +227,8 @@ function LoginForm() {
   const [googleLoading, setGoogleLoading] = useState(false);
   const [showForgot, setShowForgot] = useState(false);
   const [providerHint, setProviderHint] = useState<'google_only' | 'unknown' | null>(null);
+  // Un mismo mail no se consulta dos veces (al salir del campo y otra vez al fallar el login): cada consulta es una invocación.
+  const hintPorEmail = useRef(new Map<string, 'google_only' | 'unknown'>());
 
   const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm<LoginData>({
     resolver: zodResolver(loginSchema),
@@ -254,14 +257,20 @@ function LoginForm() {
     });
     if (error) {
       try {
-        const res = await fetch('/api/auth/provider-hint', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email: data.email }),
-        });
-        const json = (await res.json().catch(() => ({}))) as ProviderHintResponse;
+        const clave = data.email.trim().toLowerCase();
+        let hint = hintPorEmail.current.get(clave);
+        if (!hint) {
+          const res = await fetch('/api/auth/provider-hint', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email: data.email }),
+          });
+          const json = (await res.json().catch(() => ({}))) as ProviderHintResponse;
+          hint = json.hint === 'google_only' ? 'google_only' : 'unknown';
+          hintPorEmail.current.set(clave, hint);
+        }
 
-        if (json.hint === 'google_only') {
+        if (hint === 'google_only') {
           setServerError('Esta cuenta fue creada con Google. Ingresá con Google o usá "¿Olvidaste tu contraseña?" para crear una contraseña.');
           return;
         }
@@ -272,6 +281,7 @@ function LoginForm() {
       setServerError('Credenciales inválidas. Verificá tu email y contraseña.');
       return;
     }
+    limpiarCacheBusqueda();
     router.push('/');
     router.refresh();
   };
@@ -282,6 +292,12 @@ function LoginForm() {
     }
 
     if (!email || !email.includes('@')) return;
+    const clave = email.trim().toLowerCase();
+    const guardado = hintPorEmail.current.get(clave);
+    if (guardado) {
+      setProviderHint(guardado);
+      return;
+    }
     try {
       const res = await fetch('/api/auth/provider-hint', {
         method: 'POST',
@@ -289,8 +305,9 @@ function LoginForm() {
         body: JSON.stringify({ email }),
       });
       const json = await res.json().catch(() => ({}));
-      if (json?.hint === 'google_only') setProviderHint('google_only');
-      else setProviderHint('unknown');
+      const hint = json?.hint === 'google_only' ? 'google_only' : 'unknown';
+      hintPorEmail.current.set(clave, hint);
+      setProviderHint(hint);
     } catch {
       setProviderHint('unknown');
     }

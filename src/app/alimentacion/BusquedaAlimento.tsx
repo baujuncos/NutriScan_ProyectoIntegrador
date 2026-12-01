@@ -5,6 +5,7 @@ import { searchAlimentosAction, getAlimentosRecientesAction, type AlimentoOption
 import { CAMPOS_DEFAULT, campoDeCoincidencia, rangoCoincidencia, type CamposBusqueda } from './searchQuery';
 import { type IngestaTipo } from '@/lib/nutrition';
 import { useBodyScrollLock, useEsMobile, useVisualViewportBox } from '@/lib/overlayMovil';
+import { claveBusqueda, guardarCacheBusqueda, leerCacheBusqueda } from '@/lib/cacheBusqueda';
 
 export type BusquedaAlimentoHandle = { focus: () => void; clear: () => void };
 
@@ -133,10 +134,20 @@ const BusquedaAlimento = forwardRef<BusquedaAlimentoHandle, {
       setSearchLoading(false);
       return;
     }
+    // Búsqueda repetida (borrar una letra y volver a escribirla, reabrir el buscador): sale de la caché
+    // en el acto, sin invocar la server action.
+    const clave = claveBusqueda('buscar', query, tipoIngesta, campos.nombre, campos.marca, campos.denominacion);
+    const guardado = leerCacheBusqueda<AlimentoOption[]>(clave);
+    if (guardado) {
+      setSearchResults(guardado);
+      setSearchLoading(false);
+      return;
+    }
     let cancelado = false;
     setSearchLoading(true);
     const t = setTimeout(async () => {
       const data = await searchAlimentosAction(query, tipoIngesta, campos);
+      guardarCacheBusqueda(clave, data);
       // Si el query cambió (o se limpió) mientras esta búsqueda estaba en
       // vuelo, descartamos la respuesta — si no, puede repoblar el dropdown
       // con resultados de una búsqueda vieja después de que el usuario ya

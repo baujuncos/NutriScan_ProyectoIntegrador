@@ -68,8 +68,17 @@ export async function proxy(request: NextRequest) {
     return NextResponse.redirect(new URL(dest, request.url));
   }
 
-  // If user is authenticated, check for incomplete onboarding
-  if (user && !isPublicRoute) {
+  // If user is authenticated, check for incomplete onboarding.
+  // El perfil solo se consulta en las rutas donde cambia la decisión (principales y de onboarding):
+  // en el resto (/perfil, panel de investigación, etc.) se ahorra una ida y vuelta a la base por navegación.
+  const onboardingPaths = ['/perfil-fisico', '/perfil-academico', '/encuesta-psicologica', '/elegir-uso'];
+  const isOnboardingRoute = onboardingPaths.some((p) => pathname.startsWith(p));
+  const isMainRoute =
+    pathname.startsWith('/home') ||
+    pathname.startsWith('/dashboard') ||
+    pathname.startsWith('/alimentacion');
+
+  if (user && !isPublicRoute && (isMainRoute || isOnboardingRoute)) {
     const { data: profile } = await supabase
       .from('profiles')
       .select('role, physical_completed, academic_completed, psychological_completed')
@@ -78,12 +87,6 @@ export async function proxy(request: NextRequest) {
 
     if (profile) {
       const onboardingRedirect = getOnboardingRedirect(profile);
-  const onboardingPaths = ['/perfil-fisico', '/perfil-academico', '/encuesta-psicologica', '/elegir-uso'];
-      const isOnboardingRoute = onboardingPaths.some((p) => pathname.startsWith(p));
-      const isMainRoute =
-        pathname.startsWith('/home') ||
-        pathname.startsWith('/dashboard') ||
-        pathname.startsWith('/alimentacion');
 
       if (onboardingRedirect && isMainRoute) {
         return NextResponse.redirect(new URL(onboardingRedirect, request.url));

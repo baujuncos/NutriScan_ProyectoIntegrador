@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import Button from '@/components/ui/Button';
 import type { BoundingBox } from '@/lib/deteccion';
 import { searchAlimentosAction, type AlimentoOption } from './actions';
+import { claveBusqueda, guardarCacheBusqueda, leerCacheBusqueda } from '@/lib/cacheBusqueda';
 
 const ACCENT = '#a855f7';
 const MAX_RESULTADOS = 6;
@@ -98,13 +99,27 @@ export default function ChangeFoodSheet({
       setLoading(false);
       return;
     }
+    const clave = claveBusqueda('cambiar', query, mealType);
+    const guardado = leerCacheBusqueda<AlimentoOption[]>(clave);
+    if (guardado) {
+      setResults(guardado);
+      setLoading(false);
+      return;
+    }
+    let cancelado = false;
     setLoading(true);
     const timer = setTimeout(async () => {
       const data = await searchAlimentosAction(query, mealType);
+      guardarCacheBusqueda(clave, data);
+      // Si el texto cambió mientras la búsqueda viajaba, la respuesta vieja se descarta.
+      if (cancelado) return;
       setResults(data);
       setLoading(false);
     }, 300);
-    return () => clearTimeout(timer);
+    return () => {
+      cancelado = true;
+      clearTimeout(timer);
+    };
   }, [query, mealType]);
 
   const handleChip = (opcion: string) => {

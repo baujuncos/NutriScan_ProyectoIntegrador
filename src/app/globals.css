@@ -220,6 +220,115 @@ button:active:not(:disabled),
   animation: pulse-soft 2.4s ease-in-out infinite;
 }
 
+/* ---------- Superficies y entrada de pantallas ---------- */
+
+/* Fondo de las pantallas de la app: un halo azul muy suave arriba en vez de un gris plano. */
+.app-bg {
+  background-color: #f8fafc;
+  background-image:
+    radial-gradient(900px 320px at 50% -120px, rgb(37 99 235 / 0.1), transparent 70%),
+    radial-gradient(600px 260px at 100% 0, rgb(4 120 87 / 0.07), transparent 70%);
+  background-repeat: no-repeat;
+}
+
+/* Tarjeta estándar: borde finísimo + sombra en dos capas; sube un poco al pasar el mouse. */
+.card-surface {
+  background: #fff;
+  border-radius: 1rem;
+  box-shadow: 0 0 0 1px rgb(15 23 42 / 0.05), 0 1px 2px rgb(15 23 42 / 0.04), 0 6px 16px -8px rgb(15 23 42 / 0.1);
+  transition-property: box-shadow, transform;
+  transition-duration: 200ms;
+}
+@media (hover: hover) and (pointer: fine) {
+  .card-surface:hover {
+    box-shadow: 0 0 0 1px rgb(15 23 42 / 0.06), 0 2px 4px rgb(15 23 42 / 0.05), 0 14px 28px -12px rgb(15 23 42 / 0.18);
+    transform: translateY(-2px);
+  }
+}
+
+/* Entrada escalonada: cada bloque aparece 60 ms después del anterior (--i). Corta y sin bloquear la interacción.
+   fill-mode `backwards` (no `both`): al terminar no queda ninguna animación activa, así que el bloque no
+   crea un contexto de apilamiento y los overlays `fixed` de adentro (buscador móvil) siguen por encima. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+.rise {
+  animation: rise 420ms var(--ease-out) backwards;
+  animation-delay: calc(var(--i, 0) * 60ms);
+}
+
+/* Anillo de calorías: se dibuja desde vacío hasta su valor (--ring-from = circunferencia completa). */
+@keyframes ring-in {
+  from {
+    stroke-dashoffset: var(--ring-from);
+  }
+}
+.ring-in {
+  animation: ring-in 900ms var(--ease-out) 150ms backwards;
+}
+
+/* Barras de progreso: crecen desde la izquierda con transform (compositor), no con width. */
+@keyframes bar-grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+.bar-grow {
+  transform-origin: left center;
+  animation: bar-grow 700ms var(--ease-out) 200ms backwards;
+}
+
+/* Tilde que "salta" al completarse algo. */
+@keyframes check-pop {
+  0% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.12);
+  }
+}
+.check-pop {
+  animation: check-pop 320ms var(--ease-out) backwards;
+}
+
+/* ---------- Barra de navegación (NavProgress) ---------- */
+.nav-progress {
+  background-image: var(--brand-gradient);
+  box-shadow: 0 0 8px rgb(37 99 235 / 0.5);
+}
+.nav-progress-andando {
+  animation: nav-progress-run 8s cubic-bezier(0.1, 0.6, 0.2, 1) both;
+}
+.nav-progress-fin {
+  animation: nav-progress-end 260ms var(--ease-out) both;
+}
+@keyframes nav-progress-run {
+  from {
+    transform: scaleX(0.02);
+  }
+  to {
+    transform: scaleX(0.9);
+  }
+}
+@keyframes nav-progress-end {
+  from {
+    transform: scaleX(0.9);
+    opacity: 1;
+  }
+  60% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+
 /* Reducir movimiento no es quitar todo: se conservan los cambios de color y opacidad, se quita el desplazamiento. */
 @media (prefers-reduced-motion: reduce) {
   .animate-gradient-shift,
@@ -228,8 +337,19 @@ button:active:not(:disabled),
   .animate-pulse-soft,
   .animate-page-in,
   .animate-fade-slide,
-  .animate-modal-panel {
+  .animate-modal-panel,
+  .rise,
+  .ring-in,
+  .bar-grow,
+  .check-pop {
     animation: none;
+  }
+  .nav-progress-andando {
+    animation: none;
+    transform: scaleX(0.6);
+  }
+  .card-surface:hover {
+    transform: none;
   }
   button:active:not(:disabled),
   [role="button"]:active,

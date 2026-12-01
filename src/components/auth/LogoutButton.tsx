@@ -3,6 +3,7 @@
 import { useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
 import { useState } from 'react';
+import { limpiarCacheBusqueda } from '@/lib/cacheBusqueda';
 
 export default function LogoutButton() {
   const router = useRouter();
@@ -12,6 +13,7 @@ export default function LogoutButton() {
   const handleLogout = async () => {
     setLoading(true);
     await supabase.auth.signOut();
+    limpiarCacheBusqueda(); // la próxima sesión en esta pestaña no debe ver resultados de este usuario
     router.push('/');
     router.refresh();
   };

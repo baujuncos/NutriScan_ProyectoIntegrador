@@ -157,8 +157,11 @@ export default function AlimentacionView({
   return (
     <>
       {/* Meal banner */}
-      <div className="rounded-2xl text-white p-5" style={{ background: gradient }}>
-        <p className="text-xs font-semibold uppercase tracking-widest text-white/70">Registro de comidas</p>
+      <div
+        className="rounded-2xl text-white p-5 transition-[background] duration-500"
+        style={{ background: `radial-gradient(380px 200px at 100% 0, rgb(255 255 255 / 0.22), transparent 70%), ${gradient}`, boxShadow: `0 10px 28px -14px ${accentColor}` }}
+      >
+        <p className="text-xs font-semibold uppercase tracking-widest text-white/85">Registro de comidas</p>
         <div className="flex items-center justify-between mt-2">
           <div>
             <h2 className="text-2xl font-bold flex items-center gap-2">
@@ -204,12 +207,13 @@ export default function AlimentacionView({
                 key={tipo}
                 type="button"
                 onClick={() => handleSelectTipo(tipo)}
-                className={`w-full flex flex-col items-center gap-1 px-4 py-2.5 rounded-xl text-xs font-semibold transition-all border text-center ${
+                className={`w-full min-h-[3.75rem] flex flex-col items-center justify-center gap-1 px-4 py-2.5 rounded-xl text-xs font-semibold transition-[background-color,color,border-color,box-shadow] border text-center ${
                   isActive
                     ? ''
-                    : 'bg-white border-gray-200 text-gray-500 hover:bg-gray-100 hover:text-gray-700'
+                    : 'bg-white border-gray-200 text-gray-600 hover:bg-gray-50 hover:text-gray-900'
                 }`}
-                style={isActive ? { backgroundColor: accentColor, borderColor: accentColor, color: 'white' } : undefined}
+                style={isActive ? { backgroundColor: accentColor, borderColor: accentColor, color: 'white', boxShadow: `0 6px 14px -6px ${accentColor}` } : undefined}
+                aria-pressed={isActive}
               >
                 <span className="leading-none">
                   <MealIcon tipo={tipo} size={18} />

@@ -30,6 +30,24 @@ function PerfilIcon({ active }: { active: boolean }) {
   );
 }
 
+function Tab({ href, label, active, children }: { href: string; label: string; active: boolean; children: React.ReactNode }) {
+  return (
+    <Link
+      href={href}
+      aria-current={active ? 'page' : undefined}
+      className={`flex-1 flex flex-col items-center justify-center gap-0.5 py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-500 ${active ? 'text-blue-700' : 'text-gray-500'}`}
+    >
+      {/* Pastilla del ítem activo (estilo Material 3): entra con un pequeño "pop" al llegar a la pantalla. */}
+      <span
+        className={`flex h-8 w-14 items-center justify-center rounded-full transition-colors ${active ? 'check-pop bg-blue-100' : 'bg-transparent'}`}
+      >
+        {children}
+      </span>
+      <span className={`text-xs ${active ? 'font-semibold' : 'font-medium'}`}>{label}</span>
+    </Link>
+  );
+}
+
 export default function BottomNav() {
   const pathname = usePathname();
   const isHome = pathname === '/home';
@@ -39,34 +57,19 @@ export default function BottomNav() {
   return (
     <nav
       aria-label="Navegación principal"
-      className="fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur border-t border-gray-200 z-50 lg:hidden"
+      className="fixed bottom-0 left-0 right-0 bg-white/90 backdrop-blur-md border-t border-gray-200/80 z-50 lg:hidden"
       style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
     >
       <div className="flex items-stretch h-[72px]">
-        <Link
-          href="/home"
-          aria-current={isHome ? 'page' : undefined}
-          className={`flex-1 flex flex-col items-center justify-center gap-0.5 py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-500 ${isHome ? 'text-blue-600' : 'text-gray-500'}`}
-        >
+        <Tab href="/home" label="Inicio" active={isHome}>
           <HomeIcon active={isHome} />
-          <span className="text-xs font-medium">Inicio</span>
-        </Link>
-        <Link
-          href="/alimentacion"
-          aria-current={isComidas ? 'page' : undefined}
-          className={`flex-1 flex flex-col items-center justify-center gap-0.5 py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-500 ${isComidas ? 'text-blue-600' : 'text-gray-500'}`}
-        >
+        </Tab>
+        <Tab href="/alimentacion" label="Comidas" active={isComidas}>
           <ComidasIcon active={isComidas} />
-          <span className="text-xs font-medium">Comidas</span>
-        </Link>
-        <Link
-          href="/perfil"
-          aria-current={isPerfil ? 'page' : undefined}
-          className={`flex-1 flex flex-col items-center justify-center gap-0.5 py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-500 ${isPerfil ? 'text-blue-600' : 'text-gray-500'}`}
-        >
+        </Tab>
+        <Tab href="/perfil" label="Perfil" active={isPerfil}>
           <PerfilIcon active={isPerfil} />
-          <span className="text-xs font-medium">Perfil</span>
-        </Link>
+        </Tab>
       </div>
     </nav>
   );

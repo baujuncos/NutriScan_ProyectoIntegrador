@@ -1,11 +1,15 @@
 'use client';
 
-import { useState, useTransition } from 'react';
+import { useCallback, useEffect, useRef, useState, useTransition } from 'react';
+import Spinner from '@/components/ui/Spinner';
 import { updateHidratacion } from './actions';
 
 const META_ML = 2500;
 const GLASS_ML = 250;
 const TOTAL_GLASSES = META_ML / GLASS_ML; // 10
+const MAX_ML_DIA = 10000;
+/** Cuánto se espera sin toques nuevos antes de mandar lo acumulado: una sola invocación por ráfaga. */
+const ESPERA_ENVIO_MS = 600;
 
 function formatVasos(ml: number): string {
   if (ml === 0) return '0 vasos';
@@ -39,19 +43,84 @@ function formatVasos(ml: number): string {
 export default function HidratacionCard({ initialMl }: { initialMl: number }) {
   const [ml, setMl] = useState(initialMl);
   const [pending, startTransition] = useTransition();
+  const [errorEnvio, setErrorEnvio] = useState('');
+  const [esperando, setEsperando] = useState(false);
+  // Valor mostrado (optimista), último total confirmado por el servidor y control de envíos.
+  const mlRef = useRef(initialMl);
+  const baseRef = useRef(initialMl);
+  const timerRef = useRef<number | undefined>(undefined);
+  const enVueloRef = useRef(false);
   const [manualInput, setManualInput] = useState('');
   const [manualError, setManualError] = useState('');
   const [editTotal, setEditTotal] = useState(false);
   const [editInput, setEditInput] = useState('');
 
-  function handle(delta: number) {
-    const optimistic = Math.max(0, ml + delta);
-    setMl(optimistic);
+  /**
+   * Manda al servidor la diferencia entre lo que se ve y lo último confirmado. Varios toques seguidos
+   * (+ + +) se juntan en UNA llamada: menos invocaciones, y la pantalla nunca espera al servidor.
+   */
+  const enviar = useCallback(() => {
+    timerRef.current = undefined;
+    setEsperando(false);
+    if (enVueloRef.current) return; // al volver la respuesta se reevalúa si quedó algo pendiente
+    const enviado = mlRef.current;
+    const delta = enviado - baseRef.current;
+    if (delta === 0) return;
+    enVueloRef.current = true;
     startTransition(async () => {
       const result = await updateHidratacion(delta);
-      if ('ml' in result) setMl(result.ml);
+      enVueloRef.current = false;
+      if ('ml' in result) {
+        baseRef.current = result.ml;
+        setErrorEnvio('');
+        // Sin toques nuevos mientras viajaba: se adopta el valor del servidor. Con toques nuevos se sigue
+        // mostrando lo optimista y el resto se manda en el próximo envío.
+        if (mlRef.current === enviado) {
+          mlRef.current = result.ml;
+          setMl(result.ml);
+        } else {
+          timerRef.current = window.setTimeout(() => enviarRef.current(), ESPERA_ENVIO_MS);
+        }
+      } else {
+        // Fallo: se vuelve al último valor confirmado para no mostrar agua que no quedó guardada.
+        mlRef.current = baseRef.current;
+        setMl(baseRef.current);
+        setErrorEnvio('No se pudo guardar el agua. Probá de nuevo.');
+      }
     });
+  }, []);
+  const enviarRef = useRef(enviar);
+  useEffect(() => {
+    enviarRef.current = enviar;
+  }, [enviar]);
+
+  function handle(delta: number) {
+    const next = Math.min(MAX_ML_DIA, Math.max(0, mlRef.current + delta));
+    if (next === mlRef.current) return;
+    mlRef.current = next;
+    setMl(next);
+    setErrorEnvio('');
+    setEsperando(true);
+    window.clearTimeout(timerRef.current);
+    timerRef.current = window.setTimeout(() => enviarRef.current(), ESPERA_ENVIO_MS);
   }
+
+  // Si el usuario se va (cambia de pantalla o cierra la app) con toques sin enviar, se mandan igual.
+  useEffect(() => {
+    const alSalir = () => {
+      if (timerRef.current === undefined) return;
+      window.clearTimeout(timerRef.current);
+      timerRef.current = undefined;
+      const delta = mlRef.current - baseRef.current;
+      if (delta !== 0 && !enVueloRef.current) void updateHidratacion(delta);
+    };
+    const alOcultar = () => document.visibilityState === 'hidden' && alSalir();
+    document.addEventListener('visibilitychange', alOcultar);
+    return () => {
+      document.removeEventListener('visibilitychange', alOcultar);
+      alSalir();
+    };
+  }, []);
 
   function handleManual() {
     const value = parseInt(manualInput, 10);
@@ -86,7 +155,7 @@ export default function HidratacionCard({ initialMl }: { initialMl: number }) {
   const filledSegments = Math.min(TOTAL_GLASSES, glasses);
 
   return (
-    <div className="bg-white rounded-2xl p-5 shadow-sm transition-shadow duration-200 hover:shadow-md">
+    <div className="card-surface p-5">
       {/* Header row */}
       <div className="flex items-center justify-between gap-4">
         <div className="flex items-center gap-3">
@@ -96,7 +165,10 @@ export default function HidratacionCard({ initialMl }: { initialMl: number }) {
             </svg>
           </div>
           <div>
-            <p className="font-semibold text-gray-900 leading-tight">Hidratación</p>
+            <p className="flex items-center gap-1.5 font-semibold text-gray-900 leading-tight">
+              Hidratación
+              {(esperando || pending) && <Spinner size={12} className="text-blue-600" label="Guardando" />}
+            </p>
 
             {editTotal ? (
               <div className="flex items-center gap-1 mt-0.5">
@@ -133,14 +205,14 @@ export default function HidratacionCard({ initialMl }: { initialMl: number }) {
               </div>
             ) : (
               <div className="flex items-center gap-1.5">
-                <p className="text-sm text-gray-400">
+                <p className="text-sm text-gray-500 tabular-nums">
                   {ml} ml · {formatVasos(ml)}
                 </p>
                 <button
                   onClick={startEdit}
-                  disabled={pending}
                   title="Editar total"
-                  className="text-gray-300 hover:text-blue-400 disabled:opacity-40 transition-colors"
+                  aria-label="Editar total"
+                  className="-m-2 p-2 text-gray-400 hover:text-blue-600 disabled:opacity-40"
                 >
                   <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
@@ -155,20 +227,22 @@ export default function HidratacionCard({ initialMl }: { initialMl: number }) {
         <div className="flex items-center gap-2.5">
           <button
             onClick={() => handle(-GLASS_ML)}
-            disabled={pending || ml === 0 || editTotal}
-            className="w-9 h-9 rounded-full bg-gray-100 flex items-center justify-center text-gray-500 text-lg leading-none hover:bg-gray-200 disabled:opacity-40 transition-colors"
+            disabled={ml === 0 || editTotal}
+            aria-label="Quitar un vaso"
+            className="w-11 h-11 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 text-lg leading-none hover:bg-gray-200 disabled:opacity-40"
           >
             −
           </button>
           <div className="flex flex-col items-center w-8">
             <span className="text-xl font-bold text-gray-900 tabular-nums leading-none">{glasses}</span>
-            <span className="text-[10px] text-gray-400 mt-0.5">{glasses === 1 ? 'vaso' : 'vasos'}</span>
+            <span className="text-[10px] text-gray-500 mt-0.5">{glasses === 1 ? 'vaso' : 'vasos'}</span>
           </div>
           <button
             onClick={() => handle(GLASS_ML)}
-            disabled={pending || editTotal}
-            className="w-9 h-9 rounded-full flex items-center justify-center text-white text-xl leading-none disabled:opacity-60 transition-opacity"
-            style={{ background: 'linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%)' }}
+            disabled={editTotal}
+            aria-label="Agregar un vaso"
+            className="w-11 h-11 rounded-full flex items-center justify-center text-white text-xl leading-none disabled:opacity-60"
+            style={{ background: 'linear-gradient(135deg, #3b82f6 0%, #2563eb 100%)' }}
           >
             +
           </button>
@@ -180,11 +254,12 @@ export default function HidratacionCard({ initialMl }: { initialMl: number }) {
         {Array.from({ length: TOTAL_GLASSES }).map((_, i) => (
           <div
             key={i}
-            className="flex-1 h-2 rounded-full transition-all duration-300"
+            className="flex-1 h-2 rounded-full transition-colors duration-300"
             style={{
+              transitionDelay: i < filledSegments ? `${i * 30}ms` : '0ms',
               background: i < filledSegments
-                ? 'linear-gradient(90deg, #60a5fa, #3b82f6)'
-                : '#e5e7eb',
+                ? 'linear-gradient(90deg, #3b82f6, #2563eb)'
+                : '#e2e8f0',
             }}
           />
         ))}
@@ -192,7 +267,7 @@ export default function HidratacionCard({ initialMl }: { initialMl: number }) {
 
       {/* Reference + manual input */}
       <div className="mt-4 pt-4 border-t border-gray-100">
-        <p className="text-xs text-gray-400 mb-2">1 vaso = 250 ml</p>
+        <p className="text-xs text-gray-500 mb-2">1 vaso = 250 ml</p>
         <div className="flex gap-2">
           <input
             type="number"
@@ -202,20 +277,20 @@ export default function HidratacionCard({ initialMl }: { initialMl: number }) {
             onChange={(e) => { setManualInput(e.target.value); setManualError(''); }}
             onKeyDown={(e) => e.key === 'Enter' && handleManual()}
             placeholder="Ingresar ml exactos"
-            disabled={pending || editTotal}
+            disabled={editTotal}
             className="flex-1 py-2 px-3 text-sm border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-300 bg-white text-gray-700 placeholder-gray-400 disabled:opacity-50"
           />
           <button
             onClick={handleManual}
-            disabled={pending || manualInput === '' || editTotal}
+            disabled={manualInput === '' || editTotal}
             className="px-4 py-2 text-sm font-semibold rounded-xl text-white disabled:opacity-50 transition-opacity"
-            style={{ background: 'linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%)' }}
+            style={{ background: 'linear-gradient(135deg, #3b82f6 0%, #2563eb 100%)' }}
           >
             Agregar
           </button>
         </div>
-        {manualError && (
-          <p className="text-xs text-red-400 mt-1">{manualError}</p>
+        {(manualError || errorEnvio) && (
+          <p role="alert" className="text-xs text-red-600 mt-1">{manualError || errorEnvio}</p>
         )}
       </div>
     </div>

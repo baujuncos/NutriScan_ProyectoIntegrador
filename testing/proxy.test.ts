@@ -118,6 +118,18 @@ describe('proxy — con sesión en rutas protegidas', () => {
     expect((await proxy(req('/home'))).headers.get('location')).toBeNull();
   });
 
+  it.each([['/perfil'], ['/validacion'], ['/deportistas'], ['/revision-ia']])('%s no consulta el perfil (no cambia la decisión: se ahorra un viaje a la base)', async (ruta) => {
+    conSesion(completo);
+    expect((await proxy(req(ruta))).headers.get('location')).toBeNull();
+    expect(singleMock).not.toHaveBeenCalled();
+  });
+
+  it.each([['/home'], ['/alimentacion'], ['/perfil-fisico']])('%s sí consulta el perfil (decide el onboarding)', async (ruta) => {
+    conSesion({ ...completo, academic_completed: true });
+    await proxy(req(ruta));
+    expect(singleMock).toHaveBeenCalledTimes(1);
+  });
+
   it('una ruta protegida que no es "principal" (/perfil) pasa aunque falte onboarding', async () => {
     conSesion({ ...completo, physical_completed: false });
     expect((await proxy(req('/perfil'))).headers.get('location')).toBeNull();

@@ -1,5 +1,7 @@
 'use client';
 
+import SubmitButton from '@/components/ui/SubmitButton';
+import Spinner from '@/components/ui/Spinner';
 import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { todayAR, daysAgoAR } from '@/lib/date';
@@ -227,13 +229,12 @@ export default function AlimentacionClient({
             complete, sus calorías y macros figurarán como no disponibles.
           </p>
           <div className="flex gap-2">
-            <button
-              type="submit"
-              className="flex-1 rounded-xl py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90"
+            <SubmitButton
+              className="flex-1 min-h-11 rounded-xl py-2.5 text-sm font-semibold text-white hover:opacity-90 disabled:opacity-70"
               style={{ backgroundColor: accentColor }}
             >
               Agregar a {label}
-            </button>
+            </SubmitButton>
             <button
               type="button"
               onClick={handleCloseManualModal}
@@ -426,14 +427,13 @@ export default function AlimentacionClient({
             }
           />
 
-          <button
-            type="submit"
+          <SubmitButton
             disabled={!(Number(cantidadValue) > 0 && Number(cantidadValue) <= MAX_CANTIDAD)}
-            className="w-full rounded-xl py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full min-h-11 rounded-xl py-2.5 text-sm font-semibold text-white hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed"
             style={{ backgroundColor: accentColor }}
           >
             Agregar a {label}
-          </button>
+          </SubmitButton>
         </form>
       )}
 
@@ -487,13 +487,13 @@ export default function AlimentacionClient({
                       <span className="text-sm text-gray-500 font-medium">g</span>
                     </div>
                     <div className="flex gap-2">
-                      <button
-                        type="submit"
-                        className="flex-1 rounded-xl py-2 text-xs font-semibold text-white transition-opacity hover:opacity-90"
+                      <SubmitButton
+                        spinnerSize={14}
+                        className="flex-1 min-h-11 rounded-xl py-2 text-xs font-semibold text-white hover:opacity-90 disabled:opacity-70"
                         style={{ backgroundColor: accentColor }}
                       >
                         Guardar
-                      </button>
+                      </SubmitButton>
                       <button
                         type="button"
                         onClick={handleCancelEdit}
@@ -553,14 +553,15 @@ export default function AlimentacionClient({
                         <input type="hidden" name="fecha" value={fecha} />
                         <input type="hidden" name="tipo_ingesta" value={tipoIngesta} />
                         <input type="hidden" name="id_item" value={item.id_item} />
-                        <button
-                          type="submit"
-                          className="w-8 h-8 rounded-lg flex items-center justify-center text-gray-400 hover:text-red-500 hover:bg-red-50 transition-colors"
+                        <SubmitButton
+                          aria-label="Eliminar"
+                          pendingChildren={<Spinner size={14} className="text-red-500" />}
+                          className="w-10 h-10 rounded-lg flex items-center justify-center text-gray-500 hover:text-red-600 hover:bg-red-50 disabled:cursor-progress"
                         >
-                          <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                          <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
                             <path strokeLinecap="round" strokeLinejoin="round" d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0" />
                           </svg>
-                        </button>
+                        </SubmitButton>
                       </form>
                     </div>
                   </div>

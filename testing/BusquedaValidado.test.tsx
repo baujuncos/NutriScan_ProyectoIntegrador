@@ -1,3 +1,4 @@
+import { limpiarCacheBusqueda } from '@/lib/cacheBusqueda';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
@@ -57,6 +58,7 @@ describe('Buscador: alimentos VALIDADO (NUT-194)', () => {
 
   it('el alimento VALIDADO elegido muestra su etiqueta en ámbar (no el azul de SARA2); SARA2 y ANMAT, como antes', async () => {
     for (const [a, clase] of [[VALIDADO, 'bg-amber-50'], [SARA2, 'bg-blue-50'], [ANMAT, 'bg-green-50']] as const) {
+      limpiarCacheBusqueda(); // misma búsqueda con otra respuesta simulada: la caché (2 min) devolvería la anterior
       const user = await buscar([a]);
       await user.click(screen.getByText(porNombre(a.nombre)));
       const etiquetas = screen.getAllByText(a.fuente).filter((el) => el.className.includes('inline-block'));

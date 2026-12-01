@@ -66,7 +66,7 @@ const COLOR_CUADRANTE: Record<Cuadrante, string> = {
   confiado_equivocado: '#ef4444',
   dudoso_equivocado: '#f59e0b',
   dudoso_ok: '#f59e0b',
-  confiado_ok: '#10b981',
+  confiado_ok: '#00aa79',
 };
 
 const Vacio = ({ children }: { children: React.ReactNode }) => (
@@ -268,11 +268,11 @@ export default function MetricasClient({
                   <BarChart data={datosEvolucion} margin={{ top: 20, right: 8, left: -16, bottom: 0 }}>
                     <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#eef2f6" />
                     <XAxis dataKey="version" tick={{ fontSize: 12, fill: '#475569' }} tickLine={false} />
-                    <YAxis tick={{ fontSize: 12, fill: '#94a3b8' }} axisLine={false} tickLine={false} unit="%" />
+                    <YAxis tick={{ fontSize: 12, fill: '#5e6e84' }} axisLine={false} tickLine={false} unit="%" />
                     <Tooltip formatter={(v) => `${v}%`} />
                     <Bar dataKey="error" maxBarSize={72} radius={[6, 6, 0, 0]} isAnimationActive={false}>
                       {datosEvolucion.map((d, i) => (
-                        <Cell key={d.version} fill={i === datosEvolucion.length - 1 && datosEvolucion.length > 1 ? '#10b981' : '#cbd5e1'} />
+                        <Cell key={d.version} fill={i === datosEvolucion.length - 1 && datosEvolucion.length > 1 ? '#00aa79' : '#cbd5e1'} />
                       ))}
                       <LabelList dataKey="error" position="top" fontSize={12} formatter={(v) => `${v}%`} />
                     </Bar>

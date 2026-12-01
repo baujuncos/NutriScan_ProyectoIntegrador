@@ -40,7 +40,7 @@ export default function ComplianceBar({ data }: { data: ComplianceSegment[] }) {
           <YAxis
             domain={[0, 100]}
             ticks={[0, 25, 50, 75, 100]}
-            tick={{ fontSize: 12, fill: '#94a3b8' }}
+            tick={{ fontSize: 12, fill: '#5e6e84' }}
             axisLine={false}
             tickLine={false}
             unit="%"

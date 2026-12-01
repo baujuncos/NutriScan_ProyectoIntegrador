@@ -101,7 +101,7 @@ export default async function InformePage({ params }: { params: Promise<{ medici
 
       <div id="informe-imprimible" className="space-y-8 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-100 sm:p-8 print:p-0 print:shadow-none print:ring-0">
         <header className="space-y-1 border-b border-slate-200 pb-4">
-          <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">NutriScan · Informe de antropometría</p>
+          <p className="text-xs font-semibold uppercase tracking-wider text-slate-600">NutriScan · Informe de antropometría</p>
           <h1 className="text-2xl font-bold text-slate-900">
             {paciente.apellido}, {paciente.nombre}
           </h1>
@@ -131,7 +131,7 @@ export default async function InformePage({ params }: { params: Promise<{ medici
 function Dato({ etiqueta, valor }: { etiqueta: string; valor: string }) {
   return (
     <div>
-      <dt className="text-xs text-slate-500">{etiqueta}</dt>
+      <dt className="text-xs text-slate-600">{etiqueta}</dt>
       <dd className="font-medium text-slate-900">{valor}</dd>
     </div>
   );

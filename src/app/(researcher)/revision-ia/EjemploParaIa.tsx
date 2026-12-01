@@ -46,7 +46,7 @@ export function AyudaEjemploIa() {
         aria-expanded={abierto}
         aria-controls={abierto ? id : undefined}
         onClick={() => setAbierto((v) => !v)}
-        className="inline-flex h-6 w-6 items-center justify-center rounded-full text-slate-500 hover:bg-slate-100 hover:text-blue-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+        className="inline-flex h-6 w-6 items-center justify-center rounded-full text-slate-600 hover:bg-slate-100 hover:text-blue-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
       >
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} aria-hidden="true">
           <circle cx="12" cy="12" r="9" />
@@ -85,7 +85,7 @@ export function EjemploIaToggle({ marcado, onToggle, disabled, contexto }: Toggl
           marcado ? 'border-amber-300 bg-amber-50 text-amber-900' : 'border-slate-200 text-slate-700 hover:bg-slate-50'
         }`}
       >
-        <span aria-hidden="true" className={`text-base leading-none ${marcado ? 'text-amber-500' : 'text-slate-500'}`}>
+        <span aria-hidden="true" className={`text-base leading-none ${marcado ? 'text-amber-700' : 'text-slate-600'}`}>
           {marcado ? '★' : '☆'}
         </span>
         {EJEMPLO_IA_TITULO}

@@ -2,20 +2,20 @@ import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import { Suspense } from "react";
 import PWAInstallPrompt from "@/components/PWAInstallPrompt";
+import NavProgress from "@/components/NavProgress";
 
 const inter = Inter({
   subsets: ['latin'],
   variable: '--font-inter',
 });
 
-export const dynamic = 'force-dynamic';
-
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
-  themeColor: '#2563eb',
+  themeColor: '#005ba4',
 };
 
 export const metadata: Metadata = {
@@ -40,6 +40,9 @@ export default function RootLayout({
     <html lang="es" className={`h-full antialiased ${inter.variable}`}>
       <body className="min-h-full flex flex-col font-sans">
         {children}
+        <Suspense fallback={null}>
+          <NavProgress />
+        </Suspense>
         <PWAInstallPrompt />
         <SpeedInsights />
       </body>

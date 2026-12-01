@@ -160,7 +160,7 @@ export default async function EvolucionPacientePage({
                       <tr key={p.nro}>
                         <th scope="row" className="py-2 pr-3 font-medium text-slate-900">
                           Nº {p.nro}
-                          <span className="ml-1 font-normal text-slate-500">{fechaLegible(p.fecha)}</span>
+                          <span className="ml-1 font-normal text-slate-600">{fechaLegible(p.fecha)}</span>
                         </th>
                         <td className="px-3 py-2 text-right tabular-nums text-slate-700">{fmtFijo(p.endomorfia, 1)}</td>
                         <td className="px-3 py-2 text-right tabular-nums text-slate-700">{fmtFijo(p.mesomorfia, 1)}</td>

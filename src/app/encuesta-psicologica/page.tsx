@@ -158,13 +158,13 @@ export default function EncuestaPsicologicaPage() {
 
         {/* Likert scale header */}
         <div className="mb-6 flex items-center justify-end gap-1">
-          <span className="text-xs text-gray-400 mr-2">Nunca</span>
+          <span className="text-xs text-gray-500 mr-2">Nunca</span>
           {LIKERT_LABELS.map((l) => (
             <span key={l} className="w-10 text-center text-xs font-semibold text-gray-600">
               {l}
             </span>
           ))}
-          <span className="text-xs text-gray-400 ml-2">Siempre</span>
+          <span className="text-xs text-gray-500 ml-2">Siempre</span>
         </div>
 
         <div className="flex flex-col gap-4">

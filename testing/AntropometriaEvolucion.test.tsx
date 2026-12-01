@@ -316,7 +316,7 @@ describe('Somatocarta con trayectoria', () => {
       />,
     );
     const circulos = [...container.querySelectorAll('circle')];
-    expect(circulos.map((c) => c.getAttribute('fill'))).toEqual(['#fff', '#dbeafe', '#2563eb']);
+    expect(circulos.map((c) => c.getAttribute('fill'))).toEqual(['#fff', '#d9eaf1', '#005ba4']);
     expect(container.querySelector('polyline')!.getAttribute('points')!.split(' ')).toHaveLength(3);
 
     rerender(<Somatocarta puntos={[{ etiqueta: 'Nº 1', x: 0, y: 0, tipo: 'trayectoria', numero: 1, extremo: 'unica' }]} />);

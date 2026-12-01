@@ -31,7 +31,7 @@ import { toRequestMessages } from '@/lib/chatFoodRealService';
 import { getMealSaveService } from '@/lib/chatFoodSaveService';
 import type { IngestaTipo } from '@/lib/nutrition';
 
-const ACCENT = '#0ea5e9';
+const ACCENT = '#0070a0';
 
 const INITIAL_MESSAGE =
   'Contame qué comiste y te ayudo a registrarlo. Por ejemplo: "Comí 2 empanadas de carne al horno".';
@@ -144,7 +144,7 @@ function FoodItem({
 
   return (
     <li className="text-sm text-gray-700">
-      <div className={`flex flex-wrap items-center gap-x-1.5 gap-y-1 ${removed ? 'line-through text-gray-400' : ''}`}>
+      <div className={`flex flex-wrap items-center gap-x-1.5 gap-y-1 ${removed ? 'line-through text-gray-500' : ''}`}>
         <span className={`font-semibold ${removed ? '' : 'text-gray-900'}`}>{entry.alimento}</span>
         <span>· {resolved.cantidad}{gramosLabel && ` · ${gramosLabel}`}</span>
         {resolved.edited && !removed && (
@@ -152,7 +152,7 @@ function FoodItem({
             Editado
           </span>
         )}
-        {entry.observaciones && <span className="text-gray-400">({entry.observaciones})</span>}
+        {entry.observaciones && <span className="text-gray-500">({entry.observaciones})</span>}
         {!removed && entry.macroSource === 'estimado_ia' && (
           <span
             className="rounded-full bg-violet-100 px-2 py-0.5 text-[11px] font-medium text-violet-700"
@@ -530,7 +530,7 @@ export default function ChatFoodModal({
               placeholder="Escribí lo que comiste..."
               aria-label="Mensaje para el chat de registro de comida"
               aria-describedby="chat-char-counter"
-              className="flex-1 rounded-2xl border border-gray-200 bg-white px-4 py-2.5 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 disabled:opacity-50"
+              className="flex-1 rounded-2xl border border-gray-200 bg-white px-4 py-2.5 text-sm text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 disabled:opacity-50"
               style={{ ['--tw-ring-color' as string]: `${ACCENT}40` }}
             />
             <button
@@ -548,7 +548,7 @@ export default function ChatFoodModal({
           </div>
           <p
             id="chat-char-counter"
-            className={`pr-12 text-right text-[11px] ${remainingChars <= 50 ? 'text-amber-600' : 'text-gray-400'}`}
+            className={`pr-12 text-right text-[11px] ${remainingChars <= 50 ? 'text-amber-700' : 'text-gray-500'}`}
           >
             {inputValue.length}/{MAX_CHAT_MESSAGE_CHARS}
           </p>

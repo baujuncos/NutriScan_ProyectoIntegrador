@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import Button from '@/components/ui/Button';
 import type { BoundingBox } from '@/lib/deteccion';
 import { searchAlimentosAction, type AlimentoOption } from './actions';
+import { claveBusqueda, guardarCacheBusqueda, leerCacheBusqueda } from '@/lib/cacheBusqueda';
 
 const ACCENT = '#a855f7';
 const MAX_RESULTADOS = 6;
@@ -98,13 +99,27 @@ export default function ChangeFoodSheet({
       setLoading(false);
       return;
     }
+    const clave = claveBusqueda('cambiar', query, mealType);
+    const guardado = leerCacheBusqueda<AlimentoOption[]>(clave);
+    if (guardado) {
+      setResults(guardado);
+      setLoading(false);
+      return;
+    }
+    let cancelado = false;
     setLoading(true);
     const timer = setTimeout(async () => {
       const data = await searchAlimentosAction(query, mealType);
+      guardarCacheBusqueda(clave, data);
+      // Si el texto cambió mientras la búsqueda viajaba, la respuesta vieja se descarta.
+      if (cancelado) return;
       setResults(data);
       setLoading(false);
     }, 300);
-    return () => clearTimeout(timer);
+    return () => {
+      cancelado = true;
+      clearTimeout(timer);
+    };
   }, [query, mealType]);
 
   const handleChip = (opcion: string) => {
@@ -129,7 +144,7 @@ export default function ChangeFoodSheet({
         <div className="flex items-center gap-3 rounded-2xl border border-gray-100 bg-gray-50 p-3">
           <BoundingBoxThumbnail photoUrl={photoUrl} boundingBox={target.boundingBox} />
           <div>
-            <p className="text-xs font-medium text-gray-400">{elegido}</p>
+            <p className="text-xs font-medium text-gray-500">{elegido}</p>
             <p className="text-sm font-semibold text-gray-900">
               {target.name} · {Math.round(target.grams)} g
             </p>
@@ -138,7 +153,7 @@ export default function ChangeFoodSheet({
       )}
 
       <div className="relative">
-        <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">
+        <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-gray-500">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
             <circle cx="11" cy="11" r="7" />
             <path strokeLinecap="round" d="m20 20-3.5-3.5" />
@@ -154,7 +169,7 @@ export default function ChangeFoodSheet({
           }}
           placeholder="Buscar alimento..."
           aria-label="Buscar alimento"
-          className="w-full rounded-2xl border border-gray-200 bg-white py-2.5 pl-9 pr-9 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2"
+          className="w-full rounded-2xl border border-gray-200 bg-white py-2.5 pl-9 pr-9 text-sm text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2"
           style={{ ['--tw-ring-color' as string]: `${ACCENT}40` }}
         />
         {query && (
@@ -165,7 +180,7 @@ export default function ChangeFoodSheet({
               setSelected(null);
             }}
             aria-label="Limpiar búsqueda"
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+            className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-600"
           >
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" d="M6 6l12 12M6 18L18 6" />
@@ -194,9 +209,9 @@ export default function ChangeFoodSheet({
 
       <div>
         <p className="mb-1.5 text-xs font-semibold text-gray-500">Resultados</p>
-        {loading && <p className="py-2 text-sm text-gray-400">Buscando...</p>}
+        {loading && <p className="py-2 text-sm text-gray-500">Buscando...</p>}
         {!loading && query.trim().length >= 2 && results.length === 0 && (
-          <p className="py-2 text-sm text-gray-400">No encontramos &quot;{query}&quot; en el catálogo.</p>
+          <p className="py-2 text-sm text-gray-500">No encontramos &quot;{query}&quot; en el catálogo.</p>
         )}
         <ul className="space-y-1.5">
           {results.slice(0, MAX_RESULTADOS).map((alimento) => {
@@ -215,7 +230,7 @@ export default function ChangeFoodSheet({
                   }
                 >
                   <span className="block text-sm font-semibold text-gray-900">{alimento.nombre}</span>
-                  <span className="block text-xs text-gray-400">{alimento.categoria ?? 'Sin categoría'}</span>
+                  <span className="block text-xs text-gray-500">{alimento.categoria ?? 'Sin categoría'}</span>
                 </button>
               </li>
             );
@@ -224,7 +239,7 @@ export default function ChangeFoodSheet({
       </div>
 
       {mode === 'replace' && target && (
-        <p className="text-xs text-gray-400">
+        <p className="text-xs text-gray-500">
           Mantenemos los {Math.round(target.grams)} g estimados. Los podés ajustar al volver.
         </p>
       )}

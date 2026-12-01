@@ -55,7 +55,7 @@ export default function Modal({ open, onClose, title, children, onBack, icon, wi
   // ahí y el contenido de la página lo tapa.
   return createPortal(
     <div
-      className="fixed inset-0 z-[60] flex items-start justify-center bg-black/40 px-4 py-8 overflow-y-auto"
+      className="animate-modal-backdrop fixed inset-0 z-[60] flex items-start justify-center overflow-y-auto overscroll-contain bg-slate-900/50 px-4 py-8"
       role="dialog"
       aria-modal="true"
       aria-labelledby={titleId}
@@ -64,7 +64,7 @@ export default function Modal({ open, onClose, title, children, onBack, icon, wi
       <div
         ref={panelRef}
         tabIndex={-1}
-        className={`w-full ${SIZE_CLASS[size ?? (wide ? 'lg' : 'md')]} rounded-2xl bg-white p-6 shadow-xl my-auto focus:outline-none`}
+        className={`animate-modal-panel w-full ${SIZE_CLASS[size ?? (wide ? 'lg' : 'md')]} rounded-2xl bg-white p-6 shadow-xl shadow-slate-900/10 my-auto focus:outline-none`}
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between mb-4">
@@ -74,9 +74,9 @@ export default function Modal({ open, onClose, title, children, onBack, icon, wi
                 type="button"
                 onClick={onBack}
                 aria-label="Volver"
-                className="text-gray-600 hover:text-gray-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded"
+                className="-m-2 flex h-11 w-11 items-center justify-center rounded-full text-gray-600 hover:bg-gray-100 hover:text-gray-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
               >
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M15 18l-6-6 6-6" />
                 </svg>
               </button>
@@ -92,9 +92,9 @@ export default function Modal({ open, onClose, title, children, onBack, icon, wi
             type="button"
             onClick={onClose}
             aria-label="Cerrar"
-            className="text-gray-600 hover:text-gray-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded"
+            className="-m-2 flex h-11 w-11 items-center justify-center rounded-full text-gray-600 hover:bg-gray-100 hover:text-gray-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
           >
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" d="M6 6l12 12M6 18L18 6" />
             </svg>
           </button>

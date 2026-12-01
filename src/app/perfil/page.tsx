@@ -100,7 +100,7 @@ export default async function PerfilPage() {
           {/* Profile banner — full width */}
           <div
             className="rounded-2xl text-white p-6 relative overflow-hidden"
-            style={{ background: 'linear-gradient(135deg, #1a3a5c 0%, #1e6b4f 100%)' }}
+            style={{ background: 'linear-gradient(135deg, #003866 0%, #006346 100%)' }}
           >
             <div className="absolute -top-10 -right-10 w-48 h-48 rounded-full bg-white/5" />
             <div className="absolute bottom-0 left-1/3 w-32 h-32 rounded-full bg-white/5" />
@@ -113,19 +113,19 @@ export default async function PerfilPage() {
                   {profile.nombre} {profile.apellido}
                 </h2>
                 {academicData ? (
-                  <p className="text-sm text-white/75 mt-1">
+                  <p className="text-sm text-white/90 mt-1">
                     {academicData.carrera}
                     {academicData.anio ? ` · Ingreso ${academicData.anio}` : ''}
                   </p>
                 ) : (
-                  <p className="text-sm text-white/75 mt-1">{getRoleLabel(profile.role)}</p>
+                  <p className="text-sm text-white/90 mt-1">{getRoleLabel(profile.role)}</p>
                 )}
                 {academicData?.deporte && (
                   <div className="mt-2 inline-flex items-center gap-1.5 bg-white/15 rounded-full px-3 py-1 text-xs font-medium">
                     <span className="capitalize">{academicData.deporte}</span>
                     {academicData.posicion && (
                       <>
-                        <span className="text-white/50">·</span>
+                        <span className="text-white/90">·</span>
                         <span>{academicData.posicion}</span>
                       </>
                     )}
@@ -201,7 +201,7 @@ export default async function PerfilPage() {
                   title="Cumplimiento"
                   value={`${cumplimiento}%`}
                   subtitle={cumplimiento >= 80 ? 'Excelente' : cumplimiento >= 50 ? 'Regular' : 'Mejorar'}
-                  subtitleColor={cumplimiento >= 80 ? 'text-green-600' : cumplimiento >= 50 ? 'text-amber-600' : 'text-red-500'}
+                  subtitleColor={cumplimiento >= 80 ? 'text-green-600' : cumplimiento >= 50 ? 'text-amber-700' : 'text-red-700'}
                 />
               </div>
             </div>
@@ -219,17 +219,17 @@ function StatCell({ value, label }: { value: string; label: string }) {
   return (
     <div className="flex flex-col items-center py-4 px-2">
       <div className="mb-1">
-        <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="#2563eb" strokeWidth={2}>
+        <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="#005ba4" strokeWidth={2}>
           <path strokeLinecap="round" strokeLinejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z" />
         </svg>
       </div>
       <p className="text-xl font-bold text-gray-900 leading-tight">{value}</p>
-      <p className="text-xs text-gray-400 mt-0.5">{label}</p>
+      <p className="text-xs text-gray-500 mt-0.5">{label}</p>
     </div>
   );
 }
 
-function StatCard({ title, value, subtitle, subtitleColor = 'text-gray-400' }: {
+function StatCard({ title, value, subtitle, subtitleColor = 'text-gray-500' }: {
   title: string; value: string; subtitle: string; subtitleColor?: string;
 }) {
   return (

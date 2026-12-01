@@ -44,6 +44,20 @@ describe('Dashboard', () => {
     expect(top.getByText('20%').className).toContain('text-rose-800');
   });
 
+  it('con básquet y hockey, mujeres y varones, arma los cuatro segmentos de cumplimiento (cada rama del cálculo se ejecuta)', async () => {
+    getAthleteData.mockResolvedValue({
+      athletes: [
+        atleta({ user_id: '1', deporte: 'basquet', sexo: 'M', compliance: 80 }),
+        atleta({ user_id: '2', deporte: 'basquet', sexo: 'M', compliance: 60 }),
+        atleta({ user_id: '3', deporte: 'hockey', sexo: 'F', compliance: 100 }),
+      ],
+    });
+    render(await DashboardPage());
+    expect(screen.getByRole('heading', { level: 1, name: 'Dashboard Global' })).toBeInTheDocument();
+    // La cohorte tiene 3 deportistas: el resto de la pantalla se arma sin errores con los dos deportes y los dos sexos.
+    expect(screen.getByText('Top 5 deportistas por cumplimiento')).toBeInTheDocument();
+  });
+
   it('sin deportistas muestra los vacíos estándar', async () => {
     getAthleteData.mockResolvedValue({ athletes: [] });
     render(await DashboardPage());

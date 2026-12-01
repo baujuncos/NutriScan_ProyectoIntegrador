@@ -392,7 +392,7 @@ export default function AIRecognitionModal({
                     <label htmlFor="vajilla-diametro" className="text-sm font-medium text-gray-700">
                       Diámetro
                     </label>
-                    <p className="text-xs text-gray-400">
+                    <p className="text-xs text-gray-500">
                       Habitual: {getVajillaInfo(vajillaTipo).diametroMinCm}–{getVajillaInfo(vajillaTipo).diametroMaxCm} cm
                     </p>
                   </div>
@@ -437,7 +437,7 @@ export default function AIRecognitionModal({
                 </div>
                 <div aria-live="polite" className="min-h-[1rem]">
                   {!diametroValidacion.valido && 'error' in diametroValidacion && diametroValidacion.error && (
-                    <p className="text-xs text-red-500">{diametroValidacion.error}</p>
+                    <p className="text-xs text-red-700">{diametroValidacion.error}</p>
                   )}
                 </div>
 
@@ -491,7 +491,7 @@ export default function AIRecognitionModal({
                     {encuadrando && !recognizing && (
                       <>
                         <div className="flex items-center gap-3">
-                          <span className="text-xs font-medium text-gray-400" aria-hidden="true">
+                          <span className="text-xs font-medium text-gray-500" aria-hidden="true">
                             Zoom
                           </span>
                           <input
@@ -512,7 +512,7 @@ export default function AIRecognitionModal({
                             Reencuadrar
                           </button>
                         </div>
-                        <p className="text-xs text-gray-400">
+                        <p className="text-xs text-gray-500">
                           Arrastrá y ajustá el zoom para que el borde del plato coincida con la elipse.
                         </p>
                       </>

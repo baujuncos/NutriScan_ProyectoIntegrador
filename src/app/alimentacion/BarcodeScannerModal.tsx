@@ -32,7 +32,7 @@ const PAQUETE_FRACCIONES = [
 ] as const;
 
 const NUTRISCORE_COLORES: Record<'a' | 'b' | 'c' | 'd' | 'e', string> = {
-  a: '#038141',
+  a: '#00805b',
   b: '#85BB2F',
   c: '#FECB02',
   d: '#EE8100',
@@ -47,7 +47,7 @@ const NOVA_DESCRIPCIONES: Record<1 | 2 | 3 | 4, string> = {
 };
 
 const NOVA_COLORES: Record<1 | 2 | 3 | 4, string> = {
-  1: '#16a34a',
+  1: '#00805b',
   2: '#84cc16',
   3: '#f97316',
   4: '#dc2626',
@@ -406,7 +406,7 @@ const renderVolver = (target: Stage) => (
               </div>
             </div>
             <div className="flex items-center gap-3">
-              <span className="text-xs font-medium text-gray-400" aria-hidden="true">Zoom</span>
+              <span className="text-xs font-medium text-gray-500" aria-hidden="true">Zoom</span>
               <input
                 type="range"
                 min={1}
@@ -417,11 +417,11 @@ const renderVolver = (target: Stage) => (
                 aria-label="Zoom de la imagen"
                 className="h-1.5 flex-1 cursor-pointer appearance-none rounded-full bg-gray-200 accent-orange-500"
               />
-              <button type="button" onClick={resetEncuadre} className="text-xs font-semibold text-orange-600 hover:underline">
+              <button type="button" onClick={resetEncuadre} className="text-xs font-semibold text-orange-700 hover:underline">
                 Reencuadrar
               </button>
             </div>
-            <p className="text-xs text-gray-400">
+            <p className="text-xs text-gray-500">
               Arrastrá y ajustá el zoom para que el código de barras coincida con el recuadro.
             </p>
             {cameraError && (
@@ -438,7 +438,7 @@ const renderVolver = (target: Stage) => (
 
         {stage === 'fetching' && (
           <div className="flex h-56 items-center justify-center">
-            <svg className="h-8 w-8 animate-spin text-gray-400" viewBox="0 0 24 24" fill="none">
+            <svg className="h-8 w-8 animate-spin text-gray-500" viewBox="0 0 24 24" fill="none">
               <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
               <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
             </svg>
@@ -459,7 +459,7 @@ const renderVolver = (target: Stage) => (
               <div className="min-w-0 flex-1">
                 <p className="font-semibold text-gray-900 truncate">{producto.nombre}</p>
                 {producto.marca && <p className="text-xs text-gray-500">{producto.marca}</p>}
-                <p className="text-xs text-gray-400">{producto.categoria}</p>
+                <p className="text-xs text-gray-500">{producto.categoria}</p>
               </div>
               {!hideNutrition && (
                 <button
@@ -486,24 +486,24 @@ const renderVolver = (target: Stage) => (
               <div className="grid grid-cols-4 gap-2 rounded-2xl bg-gray-50 p-3 text-center">
                 <div>
                   <p className="text-sm font-bold text-gray-900">{producto.nutrientes100g.kcal.toFixed(1)}</p>
-                  <p className="text-[10px] text-gray-400">kcal/100g</p>
+                  <p className="text-[10px] text-gray-500">kcal/100g</p>
                 </div>
                 <div>
                   <p className="text-sm font-bold text-gray-900">{producto.nutrientes100g.proteinas.toFixed(1)}g</p>
-                  <p className="text-[10px] text-gray-400">Proteínas</p>
+                  <p className="text-[10px] text-gray-500">Proteínas</p>
                 </div>
                 <div>
                   <p className="text-sm font-bold text-gray-900">{producto.nutrientes100g.grasas.toFixed(1)}g</p>
-                  <p className="text-[10px] text-gray-400">Grasas</p>
+                  <p className="text-[10px] text-gray-500">Grasas</p>
                 </div>
                 <div>
                   <p className="text-sm font-bold text-gray-900">{producto.nutrientes100g.carbs.toFixed(1)}g</p>
-                  <p className="text-[10px] text-gray-400">Carbs</p>
+                  <p className="text-[10px] text-gray-500">Carbs</p>
                 </div>
               </div>
             )}
             {!hideNutrition && (
-              <p className="text-center text-xs text-gray-400">Valores expresados cada 100g / 100ml.</p>
+              <p className="text-center text-xs text-gray-500">Valores expresados cada 100g / 100ml.</p>
             )}
             {producto.porcionEtiqueta && (
               <p className="text-center text-xs text-gray-500">
@@ -527,12 +527,12 @@ const renderVolver = (target: Stage) => (
                 >
                   <div className="space-y-3 rounded-2xl border border-gray-100 bg-gray-50 p-3 text-sm">
                     {sinInfo ? (
-                      <p className="text-xs text-gray-400">Open Food Facts no tiene esta información para este producto.</p>
+                      <p className="text-xs text-gray-500">Open Food Facts no tiene esta información para este producto.</p>
                     ) : (
                       <>
                         <div>
                           <div className="flex items-center gap-2">
-                            <span className="text-xs font-semibold uppercase tracking-wide text-gray-400">Nutri-Score</span>
+                            <span className="text-xs font-semibold uppercase tracking-wide text-gray-500">Nutri-Score</span>
                             {nutriscore ? (
                               <span
                                 className="flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold text-white"
@@ -541,7 +541,7 @@ const renderVolver = (target: Stage) => (
                                 {nutriscore.toUpperCase()}
                               </span>
                             ) : (
-                              <span className="text-xs text-gray-400">Sin datos</span>
+                              <span className="text-xs text-gray-500">Sin datos</span>
                             )}
                           </div>
                           <p className="mt-1 text-xs text-gray-500">
@@ -551,7 +551,7 @@ const renderVolver = (target: Stage) => (
                         </div>
                         <div>
                           <div className="flex items-center gap-2">
-                            <span className="text-xs font-semibold uppercase tracking-wide text-gray-400">Grupo NOVA</span>
+                            <span className="text-xs font-semibold uppercase tracking-wide text-gray-500">Grupo NOVA</span>
                             {novaGroup ? (
                               <span
                                 className="flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold text-white"
@@ -560,7 +560,7 @@ const renderVolver = (target: Stage) => (
                                 {novaGroup}
                               </span>
                             ) : (
-                              <span className="text-xs text-gray-400">Sin datos</span>
+                              <span className="text-xs text-gray-500">Sin datos</span>
                             )}
                           </div>
                           {novaGroup && (
@@ -660,18 +660,18 @@ const renderVolver = (target: Stage) => (
                     className="rounded-xl border border-gray-200 py-3 text-sm font-semibold text-gray-700 enabled:hover:border-orange-300 enabled:hover:bg-orange-50 disabled:cursor-not-allowed disabled:opacity-40"
                   >
                     {label}
-                    <span className="block text-xs font-normal text-gray-400">{gramos != null ? `${gramos} g` : '— g'}</span>
+                    <span className="block text-xs font-normal text-gray-500">{gramos != null ? `${gramos} g` : '— g'}</span>
                   </button>
                 );
               })}
             </div>
             {producto.pesoNetoTotal == null && (
-              <p className="text-xs text-amber-600">
+              <p className="text-xs text-amber-700">
                 No pudimos leer el peso del envase — usá &quot;Personalizar&quot; para ingresar los gramos directamente.
               </p>
             )}
             {producto.pesoNetoTotal != null && producto.pesoNetoTotal > MAX_CANTIDAD_CLIENTE && (
-              <p className="text-xs text-amber-600">
+              <p className="text-xs text-amber-700">
                 Este envase pesa más de lo que podemos registrar de una — usá &quot;Personalizar&quot; para una cantidad menor.
               </p>
             )}
@@ -694,7 +694,7 @@ const renderVolver = (target: Stage) => (
                   value={paqueteCustomValor}
                   onChange={(e) => setPaqueteCustomValor(e.target.value)}
                   placeholder="Ej: 45"
-                  className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm font-medium text-gray-900 placeholder-gray-400"
+                  className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm font-medium text-gray-900 placeholder-gray-500"
                 />
                 <Button
                   type="submit"
@@ -731,7 +731,7 @@ const renderVolver = (target: Stage) => (
                     className="rounded-xl border border-gray-200 py-3 text-sm font-semibold text-gray-700 hover:border-orange-300 hover:bg-orange-50"
                   >
                     {label}
-                    <span className="block text-xs font-normal text-gray-400">{gramos} g</span>
+                    <span className="block text-xs font-normal text-gray-500">{gramos} g</span>
                   </button>
                 );
               })}
@@ -753,7 +753,7 @@ const renderVolver = (target: Stage) => (
                   value={porcionesCustomValor}
                   onChange={(e) => setPorcionesCustomValor(e.target.value)}
                   placeholder="Ej: 1.5"
-                  className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm font-medium text-gray-900 placeholder-gray-400"
+                  className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm font-medium text-gray-900 placeholder-gray-500"
                 />
                 <input
                   type="hidden"

@@ -1,3 +1,4 @@
+import { limpiarCacheBusqueda } from '@/lib/cacheBusqueda';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
@@ -45,8 +46,8 @@ describe('Buscador: alimentos VALIDADO (NUT-194)', () => {
     await buscar([VALIDADO]);
     const badge = screen.getByText('VALIDADO');
     expect(badge.className).toContain('bg-[#FEF3C7]');
-    expect(badge.className).not.toContain('bg-[#EFF6FF]');
-    expect(badge.className).not.toContain('bg-[#ECFDF3]');
+    expect(badge.className).not.toContain('bg-[#edf5f8]');
+    expect(badge.className).not.toContain('bg-[#edf9f6]');
   });
 
   it('el campo de búsqueda ya no dice que busca solo en SARA2 y ANMAT', async () => {
@@ -57,6 +58,7 @@ describe('Buscador: alimentos VALIDADO (NUT-194)', () => {
 
   it('el alimento VALIDADO elegido muestra su etiqueta en ámbar (no el azul de SARA2); SARA2 y ANMAT, como antes', async () => {
     for (const [a, clase] of [[VALIDADO, 'bg-amber-50'], [SARA2, 'bg-blue-50'], [ANMAT, 'bg-green-50']] as const) {
+      limpiarCacheBusqueda(); // misma búsqueda con otra respuesta simulada: la caché (2 min) devolvería la anterior
       const user = await buscar([a]);
       await user.click(screen.getByText(porNombre(a.nombre)));
       const etiquetas = screen.getAllByText(a.fuente).filter((el) => el.className.includes('inline-block'));
@@ -68,8 +70,8 @@ describe('Buscador: alimentos VALIDADO (NUT-194)', () => {
 
   it('los badges de SARA2 y ANMAT no cambian', async () => {
     await buscar([SARA2, ANMAT]);
-    expect(screen.getByText('SARA2').className).toContain('bg-[#EFF6FF]');
-    expect(screen.getByText('ANMAT').className).toContain('bg-[#ECFDF3]');
+    expect(screen.getByText('SARA2').className).toContain('bg-[#edf5f8]');
+    expect(screen.getByText('ANMAT').className).toContain('bg-[#edf9f6]');
   });
 
   it('aparece el chip "Validados (n)" y filtra solo los validados', async () => {

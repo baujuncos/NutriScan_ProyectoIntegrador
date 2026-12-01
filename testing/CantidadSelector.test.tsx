@@ -10,7 +10,7 @@ function Wrapper({ initial = '50', mostrarAvisoSinValores = false }: { initial?:
     <form>
       <CantidadSelector
         name="cantidad"
-        accentColor="#16a34a"
+        accentColor="#00805b"
         maxCantidad={2000}
         value={value}
         onChange={setValue}

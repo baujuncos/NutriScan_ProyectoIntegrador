@@ -34,13 +34,13 @@ export default function TopAthletes({ athletes }: { athletes: TopAthlete[] }) {
           key={a.user_id}
           className="flex items-center gap-4 rounded-xl px-2 py-2 transition-colors hover:bg-slate-50"
         >
-          <span className="w-5 shrink-0 text-center text-sm font-bold text-slate-300">{idx + 1}</span>
+          <span className="w-5 shrink-0 text-center text-sm font-bold text-slate-600">{idx + 1}</span>
           <Avatar nombre={a.nombre} apellido={a.apellido} size="md" />
           <div className="min-w-0 flex-1">
             <p className="truncate text-sm font-semibold text-slate-900">
               {a.nombre} {a.apellido}
             </p>
-            <p className="truncate text-xs text-slate-500">
+            <p className="truncate text-xs text-slate-600">
               {a.deporte ? DEPORTE_LABELS[a.deporte] ?? a.deporte : 'Sin deporte'}
             </p>
           </div>

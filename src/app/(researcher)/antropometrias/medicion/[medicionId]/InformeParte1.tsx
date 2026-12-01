@@ -64,7 +64,7 @@ export default function InformeParte1({ resultado, comparacion, fechaAnterior }:
                     .map((f) => (
                       <tr key={f.clave}>
                         <th scope="row" className="px-3 py-1.5 text-left text-sm font-normal text-slate-800">
-                          {f.etiqueta} <span className="text-xs text-slate-500">({f.unidad})</span>
+                          {f.etiqueta} <span className="text-xs text-slate-600">({f.unidad})</span>
                         </th>
                         <td className={`${TD} text-right`}>{fmtFijo(f.medido, 2)}</td>
                         <td className={`${TD} text-right`}>{f.ajustado === null ? '—' : fmtFijo(f.ajustado, 2)}</td>

@@ -176,7 +176,7 @@ export default function AthletesTable({ athletes, onSelectionChange, onRowClick 
 
       <div className={CARD_CLASS}>
         <div className="border-b border-slate-100 px-5 py-4">
-          <p className="text-sm text-slate-500">
+          <p className="text-sm text-slate-600">
             {filtered.length !== athletes.length
               ? `${filtered.length} de ${athletes.length} deportista${athletes.length !== 1 ? 's' : ''}`
               : `${athletes.length} deportista${athletes.length !== 1 ? 's' : ''} registrado${athletes.length !== 1 ? 's' : ''}`}
@@ -192,7 +192,7 @@ export default function AthletesTable({ athletes, onSelectionChange, onRowClick 
       <div className="overflow-x-auto">
         <table className="w-full text-sm">
           <thead>
-            <tr className="border-b border-slate-100 bg-slate-50/60 text-left text-xs uppercase tracking-wide text-slate-500">
+            <tr className="border-b border-slate-100 bg-slate-50/60 text-left text-xs uppercase tracking-wide text-slate-600">
               <th className="w-10 px-4 py-3">
                 <input
                   ref={selectAllRef}
@@ -231,7 +231,7 @@ export default function AthletesTable({ athletes, onSelectionChange, onRowClick 
                       <p className="truncate font-medium text-slate-900">
                         {a.nombre} {a.apellido}
                       </p>
-                      <p className="truncate text-xs text-slate-500">{a.email}</p>
+                      <p className="truncate text-xs text-slate-600">{a.email}</p>
                     </div>
                   </div>
                 </td>
@@ -239,11 +239,11 @@ export default function AthletesTable({ athletes, onSelectionChange, onRowClick 
                   {a.deporte ? (
                     <StatusBadge tone={DEPORTE_TONE[a.deporte] ?? 'slate'}>{DEPORTE_LABELS[a.deporte] ?? a.deporte}</StatusBadge>
                   ) : (
-                    <span className="text-slate-300">—</span>
+                    <span className="text-slate-600">—</span>
                   )}
                 </td>
                 <td className="cursor-pointer px-5 py-3 text-slate-600" onClick={() => onRowClick(a)}>
-                  {a.sexo ? SEXO_LABELS[a.sexo] : <span className="text-slate-300">—</span>}
+                  {a.sexo ? SEXO_LABELS[a.sexo] : <span className="text-slate-600">—</span>}
                 </td>
                 <td
                   className="cursor-pointer px-5 py-3 text-slate-600"
@@ -253,11 +253,11 @@ export default function AthletesTable({ athletes, onSelectionChange, onRowClick 
                   {a.carrera ? (
                     <span className="block truncate text-xs">{a.carrera}</span>
                   ) : (
-                    <span className="text-slate-300">—</span>
+                    <span className="text-slate-600">—</span>
                   )}
                 </td>
                 <td className="cursor-pointer px-5 py-3 text-slate-600" onClick={() => onRowClick(a)}>
-                  {a.anio ?? <span className="text-slate-300">—</span>}
+                  {a.anio ?? <span className="text-slate-600">—</span>}
                 </td>
                 <td className="cursor-pointer px-5 py-3 text-right" onClick={() => onRowClick(a)}>
                   <div className="flex items-center justify-end gap-2">

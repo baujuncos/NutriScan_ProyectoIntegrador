@@ -42,7 +42,11 @@ export async function proxy(request: NextRequest) {
     return NextResponse.redirect(new URL('/login', request.url));
   }
 
-  if (user && isPublicRoute && pathname !== '/auth/callback' && !pathname.startsWith('/api/')) {
+  // /auth/reset-password: el cliente canjea ahí el `?code=` del mail de recuperación. Si ya hay otra
+  // sesión abierta y se redirigiera a /home, el enlace nunca se canjearía.
+  const isAuthFlowRoute = pathname === '/auth/callback' || pathname === '/auth/reset-password';
+
+  if (user && isPublicRoute && !isAuthFlowRoute && !pathname.startsWith('/api/')) {
     // Fetch profile to decide where to redirect
     const { data: profile } = await supabase
       .from('profiles')
@@ -64,8 +68,17 @@ export async function proxy(request: NextRequest) {
     return NextResponse.redirect(new URL(dest, request.url));
   }
 
-  // If user is authenticated, check for incomplete onboarding
-  if (user && !isPublicRoute) {
+  // If user is authenticated, check for incomplete onboarding.
+  // El perfil solo se consulta en las rutas donde cambia la decisión (principales y de onboarding):
+  // en el resto (/perfil, panel de investigación, etc.) se ahorra una ida y vuelta a la base por navegación.
+  const onboardingPaths = ['/perfil-fisico', '/perfil-academico', '/encuesta-psicologica', '/elegir-uso'];
+  const isOnboardingRoute = onboardingPaths.some((p) => pathname.startsWith(p));
+  const isMainRoute =
+    pathname.startsWith('/home') ||
+    pathname.startsWith('/dashboard') ||
+    pathname.startsWith('/alimentacion');
+
+  if (user && !isPublicRoute && (isMainRoute || isOnboardingRoute)) {
     const { data: profile } = await supabase
       .from('profiles')
       .select('role, physical_completed, academic_completed, psychological_completed')
@@ -74,12 +87,6 @@ export async function proxy(request: NextRequest) {
 
     if (profile) {
       const onboardingRedirect = getOnboardingRedirect(profile);
-  const onboardingPaths = ['/perfil-fisico', '/perfil-academico', '/encuesta-psicologica', '/elegir-uso'];
-      const isOnboardingRoute = onboardingPaths.some((p) => pathname.startsWith(p));
-      const isMainRoute =
-        pathname.startsWith('/home') ||
-        pathname.startsWith('/dashboard') ||
-        pathname.startsWith('/alimentacion');
 
       if (onboardingRedirect && isMainRoute) {
         return NextResponse.redirect(new URL(onboardingRedirect, request.url));

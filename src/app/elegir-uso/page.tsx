@@ -118,7 +118,7 @@ export default function ElegirUsoPage() {
   if (checkingAuth) {
     return (
       <main className="flex min-h-screen items-center justify-center bg-gray-50">
-        <p className="text-gray-400 text-sm">Cargando...</p>
+        <p className="text-gray-500 text-sm">Cargando...</p>
       </main>
     );
   }

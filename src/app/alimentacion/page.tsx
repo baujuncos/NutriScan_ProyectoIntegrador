@@ -107,10 +107,10 @@ export default async function AlimentacionPage({
     <>
       <AthleteSidebar nombre={profile.nombre} apellido={profile.apellido ?? ''} roleLabel={getRoleLabel(profile.role)} />
 
-      <div key="alimentacion" className="min-h-screen bg-slate-50 pb-24 lg:pb-0 lg:pl-64 overflow-x-hidden animate-page-in">
+      <div key="alimentacion" className="app-bg min-h-dvh pb-24 lg:pb-0 lg:pl-64 overflow-x-hidden">
 
         {/* Mobile-only header */}
-        <header className="lg:hidden bg-white px-4 py-4 flex items-center justify-between border-b border-gray-100">
+        <header className="lg:hidden bg-white/80 backdrop-blur px-4 py-4 flex items-center justify-between border-b border-gray-200/70 sticky top-0 z-30" style={{ paddingTop: 'max(1rem, env(safe-area-inset-top))' }}>
           <div className="flex items-center gap-2.5">
             <Image src="/logo.png" alt="Logo NutriScan" width={32} height={32} className="w-8 h-8" />
             <Image src="/tituloNutriScanNEGRO.png" alt="NutriScan" width={120} height={24} className="h-6 w-auto" />
@@ -120,11 +120,11 @@ export default async function AlimentacionPage({
 
         {/* Desktop page title */}
         <div className="hidden lg:block px-8 py-6">
-          <h1 className="text-3xl font-bold text-gray-900">Registro de Comidas</h1>
+          <h1 className="rise text-3xl font-bold tracking-tight text-gray-900">Registro de Comidas</h1>
         </div>
 
         {/* Centered content */}
-        <div className="w-full max-w-4xl mx-auto px-4 lg:px-6 py-4">
+        <div className="rise w-full max-w-4xl mx-auto px-4 lg:px-6 py-4" style={{ '--i': 1 } as React.CSSProperties}>
 
           <AlimentacionView
             ingestas={ingestas}

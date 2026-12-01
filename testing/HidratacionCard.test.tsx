@@ -2,15 +2,22 @@
  * HidratacionCard — contador de vasos de agua (1 vaso = 250 ml, meta 2500 ml).
  * Particiones de la carga manual: vacío / no numérico / <= 0 / 1…5000 (válido) / > 5000.
  * Valores límite: 0 (inválido), 1 (válido), 5000 (válido), 5001 (inválido). Edición del total: 0…10000 (se recorta a 10000).
+ *
+ * Los toques se acumulan y se mandan juntos tras 600 ms sin actividad (una sola invocación por ráfaga):
+ * la pantalla cambia al instante y el servidor confirma después.
  */
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { render, screen, waitFor } from '@testing-library/react';
+import { configure, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 const { updateMock } = vi.hoisted(() => ({ updateMock: vi.fn() }));
 vi.mock('@/app/home/actions', () => ({ updateHidratacion: updateMock }));
 
 import HidratacionCard from '@/app/home/HidratacionCard';
+
+// El envío espera 600 ms sin toques: los waitFor necesitan más margen que el 1 s por defecto.
+configure({ asyncUtilTimeout: 3000 });
+vi.setConfig({ testTimeout: 20000 }); // el envío espera 600 ms y con cobertura/CI cargado los clics tardan
 
 beforeEach(() => {
   // El servidor devuelve el nuevo total: acá lo calculamos a partir del delta y del valor inicial de cada test.
@@ -26,8 +33,8 @@ beforeEach(() => {
 const partirDe = (ml: number) => (updateMock as unknown as { __set: (n: number) => void }).__set(ml);
 /** Campo de edición del total (el otro spinbutton de la tarjeta es el de carga manual). */
 const campoEditarTotal = () => document.querySelector<HTMLInputElement>('input[max="10000"]')!;
-const botonMas = () => screen.getByRole('button', { name: '+' });
-const botonMenos = () => screen.getByRole('button', { name: '−' });
+const botonMas = () => screen.getByRole('button', { name: 'Agregar un vaso' });
+const botonMenos = () => screen.getByRole('button', { name: 'Quitar un vaso' });
 
 describe('HidratacionCard — vasos', () => {
   it('muestra el total inicial en ml y en vasos', () => {
@@ -53,8 +60,31 @@ describe('HidratacionCard — vasos', () => {
     const user = userEvent.setup();
     render(<HidratacionCard initialMl={500} />);
     await user.click(botonMas());
-    expect(updateMock).toHaveBeenCalledWith(250);
+    // Optimista: se ve de inmediato, antes de que el servidor responda.
+    expect(screen.getByText(/750 ml/)).toBeInTheDocument();
+    await waitFor(() => expect(updateMock).toHaveBeenCalledWith(250));
     await waitFor(() => expect(screen.getByText(/750 ml/)).toBeInTheDocument());
+  });
+
+  it('varios toques seguidos se mandan en UNA sola llamada con la suma', async () => {
+    partirDe(0);
+    const user = userEvent.setup();
+    render(<HidratacionCard initialMl={0} />);
+    await user.click(botonMas());
+    await user.click(botonMas());
+    await user.click(botonMas());
+    expect(screen.getByText(/750 ml/)).toBeInTheDocument();
+    await waitFor(() => expect(updateMock).toHaveBeenCalledTimes(1));
+    expect(updateMock).toHaveBeenCalledWith(750);
+  });
+
+  it('sumar y restar lo mismo no llama al servidor', async () => {
+    const user = userEvent.setup();
+    render(<HidratacionCard initialMl={500} />);
+    await user.click(botonMas());
+    await user.click(botonMenos());
+    await new Promise((r) => setTimeout(r, 800));
+    expect(updateMock).not.toHaveBeenCalled();
   });
 
   it('"−" resta un vaso y queda deshabilitado en 0', async () => {
@@ -66,13 +96,14 @@ describe('HidratacionCard — vasos', () => {
     expect(botonMenos()).toBeDisabled();
   });
 
-  it('si el servidor responde con error se conserva el valor optimista local (no rompe)', async () => {
+  it('si el servidor responde con error vuelve al último valor guardado y lo avisa (no muestra agua que no se guardó)', async () => {
     updateMock.mockResolvedValue({ error: 'No autenticado' });
     const user = userEvent.setup();
     render(<HidratacionCard initialMl={0} />);
     await user.click(botonMas());
     await waitFor(() => expect(updateMock).toHaveBeenCalled());
-    expect(screen.getByText(/^250 ml · 1 vaso$/)).toBeInTheDocument();
+    expect(await screen.findByRole('alert')).toHaveTextContent('No se pudo guardar el agua');
+    expect(screen.getByText(/^0 ml · 0 vasos$/)).toBeInTheDocument();
   });
 });
 

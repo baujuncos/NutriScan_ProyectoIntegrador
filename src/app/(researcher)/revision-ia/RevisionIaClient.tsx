@@ -60,11 +60,11 @@ const fechaCorta = (iso: string) =>
     .replace('.', '');
 
 const Etiqueta = ({ children }: { children: React.ReactNode }) => (
-  <span className="w-[4.5rem] shrink-0 text-[11px] font-semibold uppercase tracking-wide text-slate-500">{children}</span>
+  <span className="w-[4.5rem] shrink-0 text-[11px] font-semibold uppercase tracking-wide text-slate-600">{children}</span>
 );
 
 const Flecha = () => (
-  <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="shrink-0 text-slate-500">
+  <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="shrink-0 text-slate-600">
     <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m-5-5 5 5-5 5" />
   </svg>
 );
@@ -89,7 +89,7 @@ function Comparacion({ r }: { r: RevisionFila }) {
           <Etiqueta>Gemini</Etiqueta>
           <span className="font-semibold text-slate-900">{r.alimento_ia}</span>
           <Flecha />
-          <span className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Final</span>
+          <span className="text-[11px] font-semibold uppercase tracking-wide text-slate-600">Final</span>
           <span className="font-semibold text-slate-900">{r.alimento_usuario}</span>
         </p>
       ) : (
@@ -314,7 +314,7 @@ export default function RevisionIaClient({ rows, total, params, conteos, fotos }
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <MotivosRevision motivos={r.motivos_revision} />
-                    <span className="text-xs text-slate-500">
+                    <span className="text-xs text-slate-600">
                       {fechaCorta(r.created_at)} · {VAJILLA_LABEL[r.vajilla_tipo] ?? r.vajilla_tipo} · {fmt(r.vajilla_diametro_cm)} cm ·{' '}
                       {r.angulo_captura_grados}°
                     </span>

@@ -4,8 +4,8 @@ import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from 'recharts';
 import EmptyState from './EmptyState';
 
 const COLORS = {
-  basquet: '#2563eb',
-  hockey: '#16a34a',
+  basquet: '#005ba4',
+  hockey: '#00805b',
 } as const;
 
 interface SportDonutProps {
@@ -62,7 +62,7 @@ export default function SportDonut({ basquet, hockey }: SportDonutProps) {
           <div key={entry.name} className="flex items-center gap-2 text-sm text-slate-600">
             <span className="h-3 w-3 rounded-full" style={{ backgroundColor: entry.color }} />
             <span className="font-medium">{entry.name}</span>
-            <span className="text-slate-500">{entry.value}</span>
+            <span className="text-slate-600">{entry.value}</span>
           </div>
         ))}
       </div>

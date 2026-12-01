@@ -149,6 +149,19 @@ describe('Login — aviso anticipado de cuenta de Google', () => {
     expect(aviso.closest('div')?.className).toContain('opacity-100');
   });
 
+  it('un mismo mail se consulta una sola vez: al salir del campo y de nuevo al fallar el login reutiliza la respuesta', async () => {
+    signInMock.mockResolvedValue({ error: { message: 'Invalid login credentials' } });
+    const user = userEvent.setup();
+    render(<LoginPage />);
+    await user.type(screen.getByLabelText('Mail'), 'ana@example.com');
+    await user.tab();
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
+    await user.type(screen.getByLabelText('Contraseña'), 'Abcdef12');
+    await user.click(botonEnviarLogin());
+    expect(await screen.findByText(/Credenciales inválidas/)).toBeInTheDocument();
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
   it('no consulta si el texto no parece un email', async () => {
     const user = userEvent.setup();
     render(<LoginPage />);

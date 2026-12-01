@@ -174,7 +174,7 @@ export default function CatalogoClient({ rows, total, conteos, params, error = f
                   <div className="min-w-0">
                     <p className="truncate font-medium text-slate-900">{r.nombre}</p>
                     {detalle && <p className="truncate text-xs text-slate-600">{detalle}</p>}
-                    {r.categoria && <p className="truncate text-xs text-slate-500">{r.categoria}</p>}
+                    {r.categoria && <p className="truncate text-xs text-slate-600">{r.categoria}</p>}
                   </div>
                   <div className="min-w-0">
                     <CatalogoBadges item={r} />

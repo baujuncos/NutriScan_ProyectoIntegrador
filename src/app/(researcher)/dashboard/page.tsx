@@ -46,10 +46,10 @@ export default async function DashboardPage() {
   const avgCompliance = averageCompliance(athletes.map((a) => a.compliance));
 
   const barData: ComplianceSegment[] = [
-    { name: 'Básquet', value: averageCompliance(basquet.map((a) => a.compliance)), color: '#2563eb' },
-    { name: 'Hockey', value: averageCompliance(hockey.map((a) => a.compliance)), color: '#16a34a' },
-    { name: 'Femenino', value: averageCompliance(femenino.map((a) => a.compliance)), color: '#2563eb' },
-    { name: 'Masculino', value: averageCompliance(masculino.map((a) => a.compliance)), color: '#16a34a' },
+    { name: 'Básquet', value: averageCompliance(basquet.map((a) => a.compliance)), color: '#005ba4' },
+    { name: 'Hockey', value: averageCompliance(hockey.map((a) => a.compliance)), color: '#00805b' },
+    { name: 'Femenino', value: averageCompliance(femenino.map((a) => a.compliance)), color: '#005ba4' },
+    { name: 'Masculino', value: averageCompliance(masculino.map((a) => a.compliance)), color: '#00805b' },
   ];
 
   const top5 = [...athletes].sort((a, b) => b.compliance - a.compliance).slice(0, 5);

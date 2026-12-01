@@ -1,124 +1,207 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
+import { strongPasswordSchema } from '@/lib/password';
+import Input from '@/components/ui/Input';
+import PasswordRules from '@/components/ui/PasswordRules';
+import AnimatedError from '@/components/ui/AnimatedError';
+
+type Estado = 'verificando' | 'listo' | 'invalido' | 'hecho';
+
+/** Cuánto se espera a que el cliente canjee el enlace antes de darlo por inválido. */
+const ESPERA_ENLACE_MS = 8000;
+const REDIRECCION_MS = 1800;
+
+// Supabase devuelve los errores del enlace en el hash (#error=…) o, según el flujo, en el query.
+function enlaceConError(): boolean {
+  const hash = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+  const query = new URLSearchParams(window.location.search);
+  return Boolean(hash.get('error') || hash.get('error_code') || query.get('error') || query.get('error_code'));
+}
+
+function traducirError(mensaje: string): string {
+  if (/different from the old password/i.test(mensaje)) return 'La nueva contraseña debe ser distinta de la anterior.';
+  if (/session|expired|not authenticated/i.test(mensaje)) return 'El enlace venció. Pedí uno nuevo desde "¿Olvidaste tu contraseña?".';
+  return 'No pudimos guardar la contraseña. Probá de nuevo en unos segundos.';
+}
+
+function Tarjeta({ children }: { children: React.ReactNode }) {
+  return (
+    <main className="min-h-dvh flex items-center justify-center bg-slate-50 px-4 py-10">
+      <div className="animate-fade-slide w-full max-w-sm rounded-2xl bg-white p-8 shadow-xl shadow-slate-900/5 ring-1 ring-slate-900/5">
+        {children}
+      </div>
+    </main>
+  );
+}
+
+function IconoEstado({ tono, children }: { tono: 'ok' | 'error'; children: React.ReactNode }) {
+  const color = tono === 'ok' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700';
+  return (
+    <div className={`mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full ${color}`} aria-hidden="true">
+      <svg className="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+        {children}
+      </svg>
+    </div>
+  );
+}
 
 export default function ResetPasswordPage() {
   const router = useRouter();
-  const supabase = createClient();
+  const [estado, setEstado] = useState<Estado>('verificando');
   const [password, setPassword] = useState('');
   const [confirm, setConfirm] = useState('');
   const [error, setError] = useState('');
+  const [errorPassword, setErrorPassword] = useState('');
   const [loading, setLoading] = useState(false);
-  const [done, setDone] = useState(false);
-  const [sessionReady, setSessionReady] = useState(false);
 
   useEffect(() => {
-    // Supabase maneja el token del hash automáticamente al detectar el evento
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((event) => {
-      if (event === 'PASSWORD_RECOVERY') {
-        setSessionReady(true);
-      }
+    if (enlaceConError()) {
+      // Se difiere para no setear estado de forma síncrona dentro del efecto.
+      const t = window.setTimeout(() => setEstado('invalido'), 0);
+      return () => window.clearTimeout(t);
+    }
+
+    const supabase = createClient();
+    let activo = true;
+    const habilitar = () => activo && setEstado((e) => (e === 'verificando' ? 'listo' : e));
+
+    // Con PKCE el cliente canjea el `?code=` al inicializar y emite SIGNED_IN / INITIAL_SESSION (no
+    // PASSWORD_RECOVERY): se acepta cualquier evento que traiga sesión, y además se consulta getSession().
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((evento, session) => {
+      if (session && (evento === 'PASSWORD_RECOVERY' || evento === 'SIGNED_IN' || evento === 'INITIAL_SESSION')) habilitar();
     });
-    return () => subscription.unsubscribe();
-  }, [supabase]);
+    supabase.auth.getSession().then(({ data }) => {
+      if (data.session) habilitar();
+    });
+    const vencimiento = window.setTimeout(() => {
+      if (activo) setEstado((e) => (e === 'verificando' ? 'invalido' : e));
+    }, ESPERA_ENLACE_MS);
+
+    return () => {
+      activo = false;
+      window.clearTimeout(vencimiento);
+      subscription.unsubscribe();
+    };
+  }, []);
 
   const handleSubmit = async (e: React.SyntheticEvent<HTMLFormElement>) => {
     e.preventDefault();
     setError('');
-    if (password.length < 6) {
-      setError('La contraseña debe tener al menos 8 caracteres.');
+    setErrorPassword('');
+
+    const fuerte = strongPasswordSchema.safeParse(password);
+    if (!fuerte.success) {
+      setErrorPassword(fuerte.error.issues[0].message);
       return;
     }
     if (password !== confirm) {
       setError('Las contraseñas no coinciden.');
       return;
     }
+
     setLoading(true);
-    const { error: updateError } = await supabase.auth.updateUser({ password });
+    const { error: updateError } = await createClient().auth.updateUser({ password });
     setLoading(false);
     if (updateError) {
-      setError(updateError.message);
+      setError(traducirError(updateError.message));
       return;
     }
-    setDone(true);
-    setTimeout(() => router.push('/login'), 2500);
+    setEstado('hecho');
+    // Tras cambiar la contraseña la sesión de recuperación queda abierta: se entra directo a la app.
+    window.setTimeout(() => {
+      router.replace('/');
+      router.refresh();
+    }, REDIRECCION_MS);
   };
 
-  if (done) {
+  if (estado === 'hecho') {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4">
-        <div className="bg-white rounded-2xl p-8 shadow-xl text-center max-w-sm w-full">
-          <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
-            <svg className="w-8 h-8 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
-            </svg>
-          </div>
-          <h2 className="text-xl font-bold text-gray-900 mb-2">Contraseña actualizada</h2>
-          <p className="text-gray-500 text-sm">Redirigiendo al inicio de sesión...</p>
+      <Tarjeta>
+        <div className="text-center" role="status">
+          <IconoEstado tono="ok">
+            <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+          </IconoEstado>
+          <h1 className="mb-2 text-xl font-bold text-slate-900">Contraseña actualizada</h1>
+          <p className="text-sm text-slate-600">Entrando a tu cuenta…</p>
         </div>
-      </div>
+      </Tarjeta>
     );
   }
 
-  if (!sessionReady) {
+  if (estado === 'invalido') {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4">
-        <div className="bg-white rounded-2xl p-8 shadow-xl text-center max-w-sm w-full">
-          <p className="text-gray-500 text-sm">Verificando enlace...</p>
+      <Tarjeta>
+        <div className="text-center">
+          <IconoEstado tono="error">
+            <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v3.75m0 3.75h.008M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+          </IconoEstado>
+          <h1 className="mb-2 text-xl font-bold text-slate-900">El enlace no es válido</h1>
+          <p className="mb-6 text-sm text-slate-600">
+            Venció, ya se usó o se abrió en otro navegador. Pedí uno nuevo desde el mismo dispositivo en el que usás NutriScan.
+          </p>
+          <Link href="/login" className="btn-brand inline-flex w-full items-center justify-center rounded-xl px-4 py-3 text-sm font-semibold text-white">
+            Pedir un enlace nuevo
+          </Link>
         </div>
-      </div>
+      </Tarjeta>
+    );
+  }
+
+  if (estado === 'verificando') {
+    return (
+      <Tarjeta>
+        <p role="status" className="text-center text-sm text-slate-600">
+          Verificando enlace…
+        </p>
+      </Tarjeta>
     );
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4">
-      <div className="bg-white rounded-2xl p-8 shadow-xl max-w-sm w-full">
-        <h2 className="text-2xl font-bold text-gray-900 mb-1">Nueva contraseña</h2>
-        <p className="text-sm text-gray-500 mb-6">Ingresá tu nueva contraseña para NutriScan.</p>
+    <Tarjeta>
+      <h1 className="mb-1 text-2xl font-bold text-slate-900">Nueva contraseña</h1>
+      <p className="mb-6 text-sm text-slate-600">Ingresá tu nueva contraseña para NutriScan.</p>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1.5">Nueva contraseña</label>
-            <input
-              type="password"
-              placeholder="••••••••"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-300 focus:border-transparent transition-all"
-            />
-          </div>
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1.5">Confirmar contraseña</label>
-            <input
-              type="password"
-              placeholder="••••••••"
-              value={confirm}
-              onChange={(e) => setConfirm(e.target.value)}
-              className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-300 focus:border-transparent transition-all"
-            />
-          </div>
+      <form onSubmit={handleSubmit} noValidate className="space-y-4">
+        <div>
+          <Input
+            id="nueva-password"
+            name="new-password"
+            label="Nueva contraseña"
+            type="password"
+            autoComplete="new-password"
+            placeholder="Mínimo 8 caracteres…"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            error={errorPassword}
+          />
+          <PasswordRules value={password} className="mt-2" />
+        </div>
+        <Input
+          id="confirmar-password"
+          name="confirm-password"
+          label="Confirmar contraseña"
+          type="password"
+          autoComplete="new-password"
+          placeholder="Repetí la contraseña…"
+          value={confirm}
+          onChange={(e) => setConfirm(e.target.value)}
+        />
 
-          {error && (
-            <div className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-600 border border-red-100">
-              {error}
-            </div>
-          )}
+        <AnimatedError message={error} className="mb-0" />
 
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full rounded-xl px-4 py-3.5 text-sm font-semibold text-white transition-all duration-300 ease-out disabled:opacity-60"
-            style={{
-              backgroundImage: 'linear-gradient(90deg, #3B82F6 0%, #22C55E 100%)',
-              boxShadow: '0 0 0 1px rgba(59,130,246,0.18), 0 8px 24px rgba(59,130,246,0.18), 0 0 22px rgba(34,197,94,0.14)',
-            }}
-          >
-            {loading ? 'Guardando...' : 'Guardar contraseña'}
-          </button>
-        </form>
-      </div>
-    </div>
+        <button
+          type="submit"
+          disabled={loading}
+          className="btn-brand w-full rounded-xl px-4 py-3.5 text-sm font-semibold text-white"
+        >
+          {loading ? 'Guardando…' : 'Guardar contraseña'}
+        </button>
+      </form>
+    </Tarjeta>
   );
 }

@@ -1,13 +1,153 @@
 @import "tailwindcss";
 
+/*
+ * Paleta. La marca es azul → verde: el azul (blue-600) es el color de acción/activo en toda la app
+ * y el verde (emerald-700) el de "logrado". Los dos extremos del degradé son lo bastante oscuros
+ * para llevar texto blanco con contraste AA (≥ 4,5:1); #0070a0 → #00aa79 no llegaba (3,7:1 y 2,3:1).
+ */
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #0f172a;
+
+  /* Colores del logo oficial: azul #005ba4 → teal #0070a0 → verde #00aa79. */
+  --brand-blue: #005ba4;
+  --brand-green: #00aa79;
+  /* Botones con texto blanco: del azul #005ba4 al teal #0070a0 (6,9:1 → 5,5:1 en TODO el recorrido).
+     Seguir hasta el verde #00aa79 daría 3:1 y el texto no se leería bien. */
+  --brand-gradient: linear-gradient(90deg, #005ba4 0%, #0070a0 100%);
+  /* El degradé completo del logo, para elementos decorativos sin texto (barra de navegación, acentos). */
+  --brand-gradient-full: linear-gradient(90deg, #005ba4 0%, #00aa79 100%);
+  --brand-shadow: 0 1px 2px rgb(15 23 42 / 0.12), 0 8px 20px -8px rgb(0 91 164 / 0.45);
+  --brand-shadow-hover: 0 1px 2px rgb(15 23 42 / 0.12), 0 12px 24px -8px rgb(0 91 164 / 0.5);
+
+  /* Curvas: las de CSS (ease, ease-in) son flojas. ease-out arranca rápido y se siente inmediato. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  /* La app es solo de tema claro: sin esto el navegador pinta scrollbars/inputs oscuros en modo oscuro. */
+  color-scheme: light;
 }
 
 html {
   overflow-x: hidden;
   scrollbar-gutter: stable;
+  -webkit-tap-highlight-color: transparent;
+  text-size-adjust: 100%;
+}
+
+/* En desktop se evita el rebote de la página; en táctil se conserva (pull-to-refresh nativo). */
+@media (pointer: fine) {
+  html {
+    overscroll-behavior: none;
+  }
+}
+
+/*
+ * Un solo gris. La app mezclaba gray-* (512 usos) con slate-* (645): dos neutros distintos, uno
+ * azulado y otro más puro, uno al lado del otro. gray-* pasa a valer lo mismo que slate-*.
+ */
+@theme {
+  --color-gray-50: #f8fafc;
+  --color-gray-100: #f1f5f9;
+  --color-gray-200: #e2e8f0;
+  --color-gray-300: #cbd5e1;
+  --color-gray-400: #94a3b8;
+  --color-gray-500: #5e6e84;
+  --color-gray-600: #475569;
+  --color-gray-700: #334155;
+  --color-gray-800: #1e293b;
+  --color-gray-900: #0f172a;
+  --color-gray-950: #020617;
+}
+
+/*
+ * Azules y verdes: SOLO los del logo oficial (public/logo.png), cuyo degradé va de #005ba4 (azul, arriba a la
+ * izquierda) a #00aa79 (verde, abajo a la derecha). Cada escala sale de esos dos extremos (+ el teal medio #0070a0
+ * del degradé) mezclados con blanco (tonos claros) o negro (tonos oscuros). Tailwind trae sus propios blue/sky/
+ * indigo/cyan y green/emerald/teal: se pisan acá para que NINGUNA clase de la app (bg-blue-600, text-emerald-700…)
+ * pinte un azul o un verde que no sea del logo.
+ *   azul  500 #0070a0 · 600 #005ba4 (acción/activo, 6,9:1 con texto blanco)
+ *   verde 500 #00aa79 · 600 #00805b (texto sobre blanco, 4,9:1) · 700 #006346
+ */
+@theme {
+  --color-blue-50: #edf5f8;
+  --color-blue-100: #d9eaf1;
+  --color-blue-200: #b2d4e2;
+  --color-blue-300: #80b8d0;
+  --color-blue-400: #4798bb;
+  --color-blue-500: #0070a0;
+  --color-blue-600: #005ba4;
+  --color-blue-700: #004983;
+  --color-blue-800: #003866;
+  --color-blue-900: #00294a;
+  --color-blue-950: #00192e;
+  --color-sky-50: #edf5f8;
+  --color-sky-100: #d9eaf1;
+  --color-sky-200: #b2d4e2;
+  --color-sky-300: #80b8d0;
+  --color-sky-400: #4798bb;
+  --color-sky-500: #0070a0;
+  --color-sky-600: #005ba4;
+  --color-sky-700: #004983;
+  --color-sky-800: #003866;
+  --color-sky-900: #00294a;
+  --color-sky-950: #00192e;
+  --color-indigo-50: #edf5f8;
+  --color-indigo-100: #d9eaf1;
+  --color-indigo-200: #b2d4e2;
+  --color-indigo-300: #80b8d0;
+  --color-indigo-400: #4798bb;
+  --color-indigo-500: #0070a0;
+  --color-indigo-600: #005ba4;
+  --color-indigo-700: #004983;
+  --color-indigo-800: #003866;
+  --color-indigo-900: #00294a;
+  --color-indigo-950: #00192e;
+  --color-cyan-50: #edf5f8;
+  --color-cyan-100: #d9eaf1;
+  --color-cyan-200: #b2d4e2;
+  --color-cyan-300: #80b8d0;
+  --color-cyan-400: #4798bb;
+  --color-cyan-500: #0070a0;
+  --color-cyan-600: #005ba4;
+  --color-cyan-700: #004983;
+  --color-cyan-800: #003866;
+  --color-cyan-900: #00294a;
+  --color-cyan-950: #00192e;
+  --color-green-50: #edf9f6;
+  --color-green-100: #d9f2eb;
+  --color-green-200: #b2e6d7;
+  --color-green-300: #80d4bc;
+  --color-green-400: #42c09c;
+  --color-green-500: #00aa79;
+  --color-green-600: #00805b;
+  --color-green-700: #006346;
+  --color-green-800: #004b35;
+  --color-green-900: #003627;
+  --color-green-950: #001f16;
+  --color-emerald-50: #edf9f6;
+  --color-emerald-100: #d9f2eb;
+  --color-emerald-200: #b2e6d7;
+  --color-emerald-300: #80d4bc;
+  --color-emerald-400: #42c09c;
+  --color-emerald-500: #00aa79;
+  --color-emerald-600: #00805b;
+  --color-emerald-700: #006346;
+  --color-emerald-800: #004b35;
+  --color-emerald-900: #003627;
+  --color-emerald-950: #001f16;
+  --color-teal-50: #edf9f6;
+  --color-teal-100: #d9f2eb;
+  --color-teal-200: #b2e6d7;
+  --color-teal-300: #80d4bc;
+  --color-teal-400: #42c09c;
+  --color-teal-500: #00aa79;
+  --color-teal-600: #00805b;
+  --color-teal-700: #006346;
+  --color-teal-800: #004b35;
+  --color-teal-900: #003627;
+  --color-teal-950: #001f16;
 }
 
 @theme inline {
@@ -17,17 +157,20 @@ html {
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-inter), Arial, Helvetica, sans-serif;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
 }
 
 /* Smooth, app-wide transitions for interactive elements */
@@ -38,8 +181,8 @@ textarea,
 select,
 [role="button"] {
   transition-property: background-color, border-color, color, fill, stroke, opacity, box-shadow, transform;
-  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-  transition-duration: 200ms;
+  transition-timing-function: var(--ease-out);
+  transition-duration: 160ms;
   touch-action: manipulation;
 }
 
@@ -55,10 +198,36 @@ select,
   }
 }
 
-button:active,
-a:active,
+/* Todo lo que se aprieta responde al instante: el scale es sutil (0,95–0,98). */
+button:active:not(:disabled),
 [role="button"]:active {
-  transform: scale(0.98);
+  transform: scale(0.97);
+}
+
+/* Botón principal de marca (degradé). Reemplaza el `transition-all duration-700` que había copiado en cada pantalla. */
+.btn-brand {
+  background-image: var(--brand-gradient);
+  box-shadow: var(--brand-shadow);
+  transition-property: transform, box-shadow, filter, opacity;
+  transition-duration: 160ms, 200ms, 200ms, 200ms;
+}
+.btn-brand:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.btn-brand:focus-visible {
+  outline: 2px solid var(--brand-blue);
+  outline-offset: 2px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn-brand:hover:not(:disabled) {
+    filter: brightness(1.07);
+    box-shadow: var(--brand-shadow-hover);
+    transform: translateY(-1px);
+  }
+}
+.btn-brand:active:not(:disabled) {
+  transform: scale(0.97);
 }
 
 @keyframes page-in {
@@ -73,7 +242,7 @@ a:active,
 }
 
 .animate-page-in {
-  animation: page-in 320ms cubic-bezier(0.4, 0, 0.2, 1);
+  animation: page-in 280ms var(--ease-out);
 }
 
 @keyframes fade-slide-in {
@@ -88,7 +257,24 @@ a:active,
 }
 
 .animate-fade-slide {
-  animation: fade-slide-in 280ms cubic-bezier(0.4, 0, 0.2, 1);
+  animation: fade-slide-in 260ms var(--ease-out);
+}
+
+/* Modales: aparecen desde scale(0,96) + opacidad (nada nace de scale(0)) y se quedan centrados. */
+@keyframes modal-backdrop-in {
+  from { opacity: 0; }
+}
+@keyframes modal-panel-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(6px);
+  }
+}
+.animate-modal-backdrop {
+  animation: modal-backdrop-in 200ms var(--ease-out);
+}
+.animate-modal-panel {
+  animation: modal-panel-in 240ms var(--ease-out);
 }
 
 @keyframes gradient-shift {
@@ -128,26 +314,142 @@ a:active,
   animation: pulse-soft 2.4s ease-in-out infinite;
 }
 
+/* ---------- Superficies y entrada de pantallas ---------- */
+
+/* Fondo de las pantallas de la app: un halo azul muy suave arriba en vez de un gris plano. */
+.app-bg {
+  background-color: #f8fafc;
+  background-image:
+    radial-gradient(900px 320px at 50% -120px, rgb(0 91 164 / 0.07), transparent 70%),
+    radial-gradient(600px 260px at 100% 0, rgb(0 170 121 / 0.06), transparent 70%);
+  background-repeat: no-repeat;
+}
+
+/* Tarjeta estándar: borde finísimo + sombra en dos capas; sube un poco al pasar el mouse. */
+.card-surface {
+  background: #fff;
+  border-radius: 1rem;
+  box-shadow: 0 0 0 1px rgb(15 23 42 / 0.05), 0 1px 2px rgb(15 23 42 / 0.04), 0 6px 16px -8px rgb(15 23 42 / 0.1);
+  transition-property: box-shadow, transform;
+  transition-duration: 200ms;
+}
+@media (hover: hover) and (pointer: fine) {
+  .card-surface:hover {
+    box-shadow: 0 0 0 1px rgb(15 23 42 / 0.06), 0 2px 4px rgb(15 23 42 / 0.05), 0 14px 28px -12px rgb(15 23 42 / 0.18);
+    transform: translateY(-2px);
+  }
+}
+
+/* Entrada escalonada: cada bloque aparece 60 ms después del anterior (--i). Corta y sin bloquear la interacción.
+   fill-mode `backwards` (no `both`): al terminar no queda ninguna animación activa, así que el bloque no
+   crea un contexto de apilamiento y los overlays `fixed` de adentro (buscador móvil) siguen por encima. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+.rise {
+  animation: rise 420ms var(--ease-out) backwards;
+  animation-delay: calc(var(--i, 0) * 60ms);
+}
+
+/* Anillo de calorías: se dibuja desde vacío hasta su valor (--ring-from = circunferencia completa). */
+@keyframes ring-in {
+  from {
+    stroke-dashoffset: var(--ring-from);
+  }
+}
+.ring-in {
+  animation: ring-in 900ms var(--ease-out) 150ms backwards;
+}
+
+/* Barras de progreso: crecen desde la izquierda con transform (compositor), no con width. */
+@keyframes bar-grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+.bar-grow {
+  transform-origin: left center;
+  animation: bar-grow 700ms var(--ease-out) 200ms backwards;
+}
+
+/* Tilde que "salta" al completarse algo. */
+@keyframes check-pop {
+  0% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.12);
+  }
+}
+.check-pop {
+  animation: check-pop 320ms var(--ease-out) backwards;
+}
+
+/* ---------- Barra de navegación (NavProgress) ---------- */
+.nav-progress {
+  background-image: var(--brand-gradient-full);
+  box-shadow: 0 0 8px rgb(0 91 164 / 0.45);
+}
+.nav-progress-andando {
+  animation: nav-progress-run 8s cubic-bezier(0.1, 0.6, 0.2, 1) both;
+}
+.nav-progress-fin {
+  animation: nav-progress-end 260ms var(--ease-out) both;
+}
+@keyframes nav-progress-run {
+  from {
+    transform: scaleX(0.02);
+  }
+  to {
+    transform: scaleX(0.9);
+  }
+}
+@keyframes nav-progress-end {
+  from {
+    transform: scaleX(0.9);
+    opacity: 1;
+  }
+  60% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+
+/* Reducir movimiento no es quitar todo: se conservan los cambios de color y opacidad, se quita el desplazamiento. */
 @media (prefers-reduced-motion: reduce) {
   .animate-gradient-shift,
   .animate-float-slow,
   .animate-float-slower,
-  .animate-pulse-soft {
+  .animate-pulse-soft,
+  .animate-page-in,
+  .animate-fade-slide,
+  .animate-modal-panel,
+  .rise,
+  .ring-in,
+  .bar-grow,
+  .check-pop {
     animation: none;
   }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .animate-page-in {
+  .nav-progress-andando {
     animation: none;
+    transform: scaleX(0.6);
   }
-  a,
-  button,
-  input,
-  textarea,
-  select,
-  [role="button"] {
-    transition: none;
+  .card-surface:hover {
+    transform: none;
+  }
+  button:active:not(:disabled),
+  [role="button"]:active,
+  .btn-brand:active:not(:disabled),
+  .btn-brand:hover:not(:disabled) {
+    transform: none;
   }
 }
 

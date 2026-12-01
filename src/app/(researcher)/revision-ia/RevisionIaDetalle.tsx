@@ -64,7 +64,7 @@ function TablaComparativa({ fila }: { fila: RevisionFila }) {
   const quitado = fila.item_quitado || fila.alimento_usuario == null;
   const revisado = fila.estado_revision !== 'pendiente';
   const celdaInv = (valor: string | null) =>
-    revisado ? (valor ?? '—') : <span className="font-normal text-slate-500">Sin revisar</span>;
+    revisado ? (valor ?? '—') : <span className="font-normal text-slate-600">Sin revisar</span>;
   return (
     <table className="w-full table-fixed border-separate border-spacing-0 overflow-hidden rounded-xl border border-slate-200 text-sm">
       <caption className="sr-only">Comparación entre lo que detectó la IA, lo que dejó el deportista y lo que corrigió el investigador</caption>

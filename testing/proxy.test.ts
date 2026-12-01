@@ -12,6 +12,7 @@
  *  sí     | /login       | particular sin perfil físico            | redirect /perfil-fisico
  *  sí     | /login       | deportista sin académico / sin encuesta | redirect /perfil-academico, /encuesta-psicologica
  *  sí     | /auth/callback | cualquiera                            | pasa
+ *  sí     | /auth/reset-password | cualquiera                      | pasa (canje del enlace de recuperación)
  *  sí     | /home        | onboarding incompleto                   | redirect al paso pendiente
  *  sí     | /perfil-fisico | onboarding completo                   | redirect /home (o /dashboard)
  *  sí     | /home        | onboarding completo                     | pasa
@@ -95,6 +96,11 @@ describe('proxy — con sesión en rutas públicas', () => {
     expect((await proxy(req('/auth/callback'))).headers.get('location')).toBeNull();
   });
 
+  it('/auth/reset-password con sesión pasa: el enlace del mail tiene que poder canjearse aunque ya haya otra sesión abierta', async () => {
+    conSesion({ ...completo, academic_completed: true });
+    expect((await proxy(req('/auth/reset-password'))).headers.get('location')).toBeNull();
+  });
+
   it('/api/* con sesión no redirige', async () => {
     conSesion({ ...completo, role: 'investigador' });
     expect((await proxy(req('/api/chat/meal'))).headers.get('location')).toBeNull();
@@ -110,6 +116,18 @@ describe('proxy — con sesión en rutas protegidas', () => {
   it('/home con todo completo → pasa', async () => {
     conSesion({ ...completo, academic_completed: true });
     expect((await proxy(req('/home'))).headers.get('location')).toBeNull();
+  });
+
+  it.each([['/perfil'], ['/validacion'], ['/deportistas'], ['/revision-ia']])('%s no consulta el perfil (no cambia la decisión: se ahorra un viaje a la base)', async (ruta) => {
+    conSesion(completo);
+    expect((await proxy(req(ruta))).headers.get('location')).toBeNull();
+    expect(singleMock).not.toHaveBeenCalled();
+  });
+
+  it.each([['/home'], ['/alimentacion'], ['/perfil-fisico']])('%s sí consulta el perfil (decide el onboarding)', async (ruta) => {
+    conSesion({ ...completo, academic_completed: true });
+    await proxy(req(ruta));
+    expect(singleMock).toHaveBeenCalledTimes(1);
   });
 
   it('una ruta protegida que no es "principal" (/perfil) pasa aunque falte onboarding', async () => {

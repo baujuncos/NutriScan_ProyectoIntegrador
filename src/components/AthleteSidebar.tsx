@@ -75,7 +75,7 @@ function SidebarContent({ nombre, apellido, roleLabel }: Props) {
                   : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
               }`}
             >
-              <span className={active ? 'text-white' : 'text-slate-500'}>
+              <span className={active ? 'text-white' : 'text-slate-600'}>
                 <Icon />
               </span>
               {label}
@@ -92,7 +92,7 @@ function SidebarContent({ nombre, apellido, roleLabel }: Props) {
             <p className="truncate text-sm font-semibold text-slate-900">
               {nombre} {apellido}
             </p>
-            <p className="truncate text-xs text-slate-500">{roleLabel ?? 'Usuario'}</p>
+            <p className="truncate text-xs text-slate-600">{roleLabel ?? 'Usuario'}</p>
           </div>
         </div>
         <div className="mt-1 px-2">

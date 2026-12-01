@@ -88,7 +88,7 @@ export default function EditDataPanel({ isAthlete, physicalCompleted }: EditData
             <p className="text-xs text-gray-500 mt-0.5">Peso, altura, fecha de nacimiento y actividad</p>
           </div>
         </div>
-        <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} className="text-gray-400 flex-shrink-0">
+        <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} className="text-gray-500 flex-shrink-0">
           <path strokeLinecap="round" strokeLinejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
         </svg>
       </button>
@@ -110,7 +110,7 @@ export default function EditDataPanel({ isAthlete, physicalCompleted }: EditData
               <p className="text-xs text-gray-500 mt-0.5">Unidad, carrera, deporte y posición</p>
             </div>
           </div>
-          <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} className="text-gray-400 flex-shrink-0">
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} className="text-gray-500 flex-shrink-0">
             <path strokeLinecap="round" strokeLinejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
           </svg>
         </button>

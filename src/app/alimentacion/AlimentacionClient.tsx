@@ -224,7 +224,7 @@ export default function AlimentacionClient({
               <span className="text-sm text-gray-500 font-medium pr-1">g</span>
             </div>
           </div>
-          <p className="text-xs text-gray-400">
+          <p className="text-xs text-gray-500">
             Este alimento no está en el catálogo, así que se enviará a revisión de un investigador. Hasta que lo
             complete, sus calorías y macros figurarán como no disponibles.
           </p>
@@ -302,7 +302,7 @@ export default function AlimentacionClient({
                 )}
                 <p className="font-semibold text-gray-900">{ab?.nombre ?? getAlimentoNombre(detalleItem)}</p>
                 {ab?.marca && <p className="text-xs text-gray-500">{ab.marca}</p>}
-                {ab?.categoria && <p className="text-xs text-gray-400">{ab.categoria}</p>}
+                {ab?.categoria && <p className="text-xs text-gray-500">{ab.categoria}</p>}
                 <div className="flex flex-wrap gap-1.5">
                   {ab?.nutriscore_grade && (
                     <span className="text-xs px-1.5 py-0.5 rounded font-bold bg-gray-900 text-white uppercase">Nutri-Score {ab.nutriscore_grade}</span>
@@ -319,16 +319,16 @@ export default function AlimentacionClient({
                 </div>
                 {!hideNutrition && ab && (
                   <div className="grid grid-cols-4 gap-2 rounded-xl bg-gray-50 p-2 text-center">
-                    <div><p className="text-sm font-bold text-gray-900">{toNum(ab.kcal_100g).toFixed(0)}</p><p className="text-[10px] text-gray-400">kcal/100g</p></div>
-                    <div><p className="text-sm font-bold text-gray-900">{toNum(ab.proteinas_100g).toFixed(1)}</p><p className="text-[10px] text-gray-400">P</p></div>
-                    <div><p className="text-sm font-bold text-gray-900">{toNum(ab.carbs_100g).toFixed(1)}</p><p className="text-[10px] text-gray-400">C</p></div>
-                    <div><p className="text-sm font-bold text-gray-900">{toNum(ab.grasas_100g).toFixed(1)}</p><p className="text-[10px] text-gray-400">G</p></div>
+                    <div><p className="text-sm font-bold text-gray-900">{toNum(ab.kcal_100g).toFixed(0)}</p><p className="text-[10px] text-gray-500">kcal/100g</p></div>
+                    <div><p className="text-sm font-bold text-gray-900">{toNum(ab.proteinas_100g).toFixed(1)}</p><p className="text-[10px] text-gray-500">P</p></div>
+                    <div><p className="text-sm font-bold text-gray-900">{toNum(ab.carbs_100g).toFixed(1)}</p><p className="text-[10px] text-gray-500">C</p></div>
+                    <div><p className="text-sm font-bold text-gray-900">{toNum(ab.grasas_100g).toFixed(1)}</p><p className="text-[10px] text-gray-500">G</p></div>
                   </div>
                 )}
                 {ab?.serving_quantity_label && (
-                  <p className="text-xs text-gray-400">Porción de referencia: {ab.serving_quantity_label}</p>
+                  <p className="text-xs text-gray-500">Porción de referencia: {ab.serving_quantity_label}</p>
                 )}
-                <p className="text-[11px] text-gray-300">Datos guardados de Open Food Facts al escanear el código — no se vuelve a consultar la API.</p>
+                <p className="text-[11px] text-gray-500">Datos guardados de Open Food Facts al escanear el código — no se vuelve a consultar la API.</p>
               </div>
             );
           })()
@@ -346,7 +346,7 @@ export default function AlimentacionClient({
                 ] as const).map(([label, value]) =>
                   value ? (
                     <div key={label}>
-                      <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">{label}</p>
+                      <p className="text-xs font-semibold uppercase tracking-wide text-gray-500">{label}</p>
                       <p className="text-gray-700 leading-relaxed">{value}</p>
                     </div>
                   ) : null,
@@ -357,7 +357,7 @@ export default function AlimentacionClient({
         ) : detalleItem ? (
           <div className="space-y-2 text-sm">
             <p className="font-semibold text-gray-900">{detalleItem.nombre_manual ?? 'Alimento sin nombre'}</p>
-            <p className="text-xs text-gray-400">Cargado manualmente, sin datos de catálogo.</p>
+            <p className="text-xs text-gray-500">Cargado manualmente, sin datos de catálogo.</p>
           </div>
         ) : null}
       </Modal>
@@ -381,7 +381,7 @@ export default function AlimentacionClient({
                 <p className="text-xs text-gray-500 mt-0.5">{selectedAlimento.marca}</p>
               )}
               {selectedAlimento.categoria && (
-                <p className="text-xs text-gray-400 mt-0.5">{selectedAlimento.categoria}</p>
+                <p className="text-xs text-gray-500 mt-0.5">{selectedAlimento.categoria}</p>
               )}
               {selectedAlimento.denominacion && (
                 <p className="text-xs text-gray-500 mt-1 leading-relaxed">{selectedAlimento.denominacion}</p>
@@ -400,7 +400,7 @@ export default function AlimentacionClient({
               type="button"
               onClick={() => { setSelectedAlimento(null); searchHandleRef.current?.clear(); }}
               aria-label="Quitar selección"
-              className="text-gray-400 hover:text-gray-600 flex-shrink-0"
+              className="text-gray-500 hover:text-gray-600 flex-shrink-0"
             >
               <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M6 18 18 6M6 6l12 12" />
@@ -443,7 +443,7 @@ export default function AlimentacionClient({
           <h3 className="font-semibold text-gray-900">
             {formatFechaTitle(fecha)} en {label}
           </h3>
-          <span className="text-sm text-gray-400">{items.length} ítems</span>
+          <span className="text-sm text-gray-500">{items.length} ítems</span>
         </div>
 
         {items.length === 0 ? (
@@ -457,7 +457,7 @@ export default function AlimentacionClient({
               </svg>
             </div>
             <p className="text-sm font-medium text-gray-500">Aún no cargaste nada en {label.toLowerCase()}</p>
-            <p className="text-xs text-gray-400 mt-1">Buscá un alimento arriba para empezar</p>
+            <p className="text-xs text-gray-500 mt-1">Buscá un alimento arriba para empezar</p>
           </div>
         ) : (
           <div className="space-y-2">
@@ -508,18 +508,18 @@ export default function AlimentacionClient({
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex-1 min-w-0">
                       <p className="text-sm font-semibold text-gray-900 truncate" title={getAlimentoNombre(item)}>{getAlimentoNombre(item)}</p>
-                      <p className="text-xs text-gray-400 mt-0.5">
+                      <p className="text-xs text-gray-500 mt-0.5">
                         {toNum(item.cantidad).toFixed(0)} g
                       </p>
                       {!hideNutrition && macrosNoDisponibles(item) && (
-                        <p className="text-xs text-gray-400 mt-1.5">Calorías y macros no disponibles</p>
+                        <p className="text-xs text-gray-500 mt-1.5">Calorías y macros no disponibles</p>
                       )}
                       {!hideNutrition && !macrosNoDisponibles(item) && (
                         <div className="flex items-center gap-3 mt-1.5">
                           <span className="text-xs font-semibold text-gray-700">{toNum(item.kcal).toFixed(0)} kcal</span>
-                          <span className="text-xs text-gray-400">P {toNum(item.proteinas_g).toFixed(1)}g</span>
-                          <span className="text-xs text-gray-400">C {toNum(item.carbs_g).toFixed(1)}g</span>
-                          <span className="text-xs text-gray-400">G {toNum(item.grasas_g).toFixed(1)}g</span>
+                          <span className="text-xs text-gray-500">P {toNum(item.proteinas_g).toFixed(1)}g</span>
+                          <span className="text-xs text-gray-500">C {toNum(item.carbs_g).toFixed(1)}g</span>
+                          <span className="text-xs text-gray-500">G {toNum(item.grasas_g).toFixed(1)}g</span>
                         </div>
                       )}
                     </div>
@@ -529,7 +529,7 @@ export default function AlimentacionClient({
                         type="button"
                         onClick={() => setDetalleItem(item)}
                         aria-label="Ver detalle del alimento"
-                        className="w-8 h-8 rounded-lg flex items-center justify-center text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-colors"
+                        className="w-8 h-8 rounded-lg flex items-center justify-center text-gray-500 hover:text-gray-600 hover:bg-gray-100 transition-colors"
                       >
                         <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                           <path strokeLinecap="round" strokeLinejoin="round" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z" />
@@ -541,7 +541,7 @@ export default function AlimentacionClient({
                         <button
                           type="button"
                           onClick={() => handleStartEdit(item)}
-                          className="w-8 h-8 rounded-lg flex items-center justify-center text-gray-400 hover:text-blue-500 hover:bg-blue-50 transition-colors"
+                          className="w-8 h-8 rounded-lg flex items-center justify-center text-gray-500 hover:text-blue-500 hover:bg-blue-50 transition-colors"
                         >
                           <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                             <path strokeLinecap="round" strokeLinejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125" />
@@ -555,7 +555,7 @@ export default function AlimentacionClient({
                         <input type="hidden" name="id_item" value={item.id_item} />
                         <SubmitButton
                           aria-label="Eliminar"
-                          pendingChildren={<Spinner size={14} className="text-red-500" />}
+                          pendingChildren={<Spinner size={14} className="text-red-700" />}
                           className="w-10 h-10 rounded-lg flex items-center justify-center text-gray-500 hover:text-red-600 hover:bg-red-50 disabled:cursor-progress"
                         >
                           <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
@@ -583,7 +583,7 @@ export default function AlimentacionClient({
                   <span className="text-xs text-gray-500">G {toNum(ingesta?.grasas_total_g).toFixed(1)}g</span>
                 </div>
                 {contarSinMacros(ingesta?.items) > 0 && (
-                  <p className="text-xs text-gray-400 mt-1">
+                  <p className="text-xs text-gray-500 mt-1">
                     No incluye {contarSinMacros(ingesta?.items)} ítem{contarSinMacros(ingesta?.items) !== 1 ? 's' : ''} con macros no disponibles.
                   </p>
                 )}

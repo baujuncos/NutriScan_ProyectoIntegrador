@@ -120,7 +120,7 @@ export default function AlimentoAutocomplete({ label, value, onChange, error, di
               className={`flex cursor-pointer items-baseline justify-between gap-2 px-3 py-1.5 text-sm ${i === activo ? 'bg-blue-50 text-blue-900' : 'text-slate-800 hover:bg-slate-50'}`}
             >
               <span className="truncate">{o.nombre}</span>
-              <span className="shrink-0 text-xs text-slate-500">{o.fuente}</span>
+              <span className="shrink-0 text-xs text-slate-600">{o.fuente}</span>
             </li>
           ))}
         </ul>

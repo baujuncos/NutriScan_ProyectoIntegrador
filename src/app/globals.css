@@ -12,9 +12,9 @@
   /* Colores del logo oficial: azul #005ba4 → teal #0070a0 → verde #00aa79. */
   --brand-blue: #005ba4;
   --brand-green: #00aa79;
-  /* Botones con texto blanco: se corta en el teal #008898 (4,2:1 en el extremo, ≥ 5:1 donde está el texto);
-     llegar hasta #00aa79 daría 3:1 y el texto no se leería bien. */
-  --brand-gradient: linear-gradient(90deg, #005ba4 0%, #0070a0 55%, #008898 100%);
+  /* Botones con texto blanco: del azul #005ba4 al teal #0070a0 (6,9:1 → 5,5:1 en TODO el recorrido).
+     Seguir hasta el verde #00aa79 daría 3:1 y el texto no se leería bien. */
+  --brand-gradient: linear-gradient(90deg, #005ba4 0%, #0070a0 100%);
   /* El degradé completo del logo, para elementos decorativos sin texto (barra de navegación, acentos). */
   --brand-gradient-full: linear-gradient(90deg, #005ba4 0%, #00aa79 100%);
   --brand-shadow: 0 1px 2px rgb(15 23 42 / 0.12), 0 8px 20px -8px rgb(0 91 164 / 0.45);
@@ -53,7 +53,7 @@ html {
   --color-gray-200: #e2e8f0;
   --color-gray-300: #cbd5e1;
   --color-gray-400: #94a3b8;
-  --color-gray-500: #64748b;
+  --color-gray-500: #5e6e84;
   --color-gray-600: #475569;
   --color-gray-700: #334155;
   --color-gray-800: #1e293b;

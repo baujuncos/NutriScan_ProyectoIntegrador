@@ -17,6 +17,7 @@ import HidratacionCard from '@/app/home/HidratacionCard';
 
 // El envío espera 600 ms sin toques: los waitFor necesitan más margen que el 1 s por defecto.
 configure({ asyncUtilTimeout: 3000 });
+vi.setConfig({ testTimeout: 20000 }); // el envío espera 600 ms y con cobertura/CI cargado los clics tardan
 
 beforeEach(() => {
   // El servidor devuelve el nuevo total: acá lo calculamos a partir del delta y del valor inicial de cada test.

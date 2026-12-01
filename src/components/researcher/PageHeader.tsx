@@ -19,7 +19,7 @@ export default function PageHeader({ title, subtitle, helpId, actions }: Props) 
           <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">{title}</h1>
           <HelpDrawer helpId={helpId} />
         </div>
-        {subtitle && <p className="mt-1 max-w-2xl text-sm text-slate-500">{subtitle}</p>}
+        {subtitle && <p className="mt-1 max-w-2xl text-sm text-slate-600">{subtitle}</p>}
       </div>
       {actions && <div className="shrink-0">{actions}</div>}
     </header>

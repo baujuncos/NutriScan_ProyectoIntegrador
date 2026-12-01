@@ -73,7 +73,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
           aria-atomic="true"
         >
           <div className="min-h-0 overflow-hidden">
-            {error ? <p className="text-xs text-red-600 pt-0.5">{error}</p> : null}
+            {error ? <p className="text-xs text-red-700 pt-0.5">{error}</p> : null}
           </div>
         </div>
       </div>

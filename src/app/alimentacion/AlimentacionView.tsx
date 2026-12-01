@@ -60,18 +60,18 @@ function toNum(v: number | string | null | undefined): number {
 }
 
 const MEAL_GRADIENT: Record<IngestaTipo, string> = {
-  desayuno: 'linear-gradient(135deg, #f97316 0%, #fb923c 100%)',
-  almuerzo: 'linear-gradient(135deg, #00805b 0%, #00aa79 100%)',
-  merienda: 'linear-gradient(135deg, #d97706 0%, #f59e0b 100%)',
+  desayuno: 'linear-gradient(135deg, #9a3412 0%, #c2410c 100%)',
+  almuerzo: 'linear-gradient(135deg, #006346 0%, #00805b 100%)',
+  merienda: 'linear-gradient(135deg, #92400e 0%, #b45309 100%)',
   cena: 'linear-gradient(135deg, #005ba4 0%, #0070a0 100%)',
-  colacion: 'linear-gradient(135deg, #db2777 0%, #ec4899 100%)',
-  suplemento: 'linear-gradient(135deg, #7c3aed 0%, #8b5cf6 100%)',
+  colacion: 'linear-gradient(135deg, #9d174d 0%, #db2777 100%)',
+  suplemento: 'linear-gradient(135deg, #5b21b6 0%, #7c3aed 100%)',
 };
 
 const MEAL_COLOR: Record<IngestaTipo, string> = {
-  desayuno: '#f97316',
+  desayuno: '#c2410c',
   almuerzo: '#00805b',
-  merienda: '#d97706',
+  merienda: '#b45309',
   cena: '#005ba4',
   colacion: '#db2777',
   suplemento: '#7c3aed',
@@ -159,16 +159,16 @@ export default function AlimentacionView({
       {/* Meal banner */}
       <div
         className="rounded-2xl text-white p-5 transition-[background] duration-500"
-        style={{ background: `radial-gradient(380px 200px at 100% 0, rgb(255 255 255 / 0.22), transparent 70%), ${gradient}`, boxShadow: `0 10px 28px -14px ${accentColor}` }}
+        style={{ background: `radial-gradient(380px 200px at 100% 0, rgb(255 255 255 / 0.1), transparent 70%), ${gradient}`, boxShadow: `0 10px 28px -14px ${accentColor}` }}
       >
-        <p className="text-xs font-semibold uppercase tracking-widest text-white/85">Registro de comidas</p>
+        <p className="text-xs font-semibold uppercase tracking-widest text-white/90">Registro de comidas</p>
         <div className="flex items-center justify-between mt-2">
           <div>
             <h2 className="text-2xl font-bold flex items-center gap-2">
               <MealIcon tipo={selectedTipo} size={28} />
               <span>{formatIngestaLabel(selectedTipo)}</span>
             </h2>
-            <p className="text-sm text-white/70 mt-0.5">
+            <p className="text-sm text-white/90 mt-0.5">
               {selectedItems === 0
                 ? 'Sin registros aún'
                 : `${selectedItems} ítem${selectedItems !== 1 ? 's' : ''} cargado${selectedItems !== 1 ? 's' : ''}`}
@@ -184,12 +184,12 @@ export default function AlimentacionView({
           )}
         </div>
         {!hideNutrition && selectedSinMacros > 0 && (
-          <p className="text-xs text-white/70 mt-2">
+          <p className="text-xs text-white/90 mt-2">
             No incluye {selectedSinMacros} ítem{selectedSinMacros !== 1 ? 's' : ''} con kcal no disponibles
           </p>
         )}
         {!hideNutrition && totalKcal > 0 && (
-          <p className="text-xs text-white/60 mt-2">
+          <p className="text-xs text-white/90 mt-2">
             Total del día: {Math.round(totalKcal)} kcal
             {diaSinMacros > 0 && ` (sin contar ${diaSinMacros} ítem${diaSinMacros !== 1 ? 's' : ''} con kcal no disponibles)`}
           </p>

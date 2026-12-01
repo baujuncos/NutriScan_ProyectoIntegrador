@@ -171,7 +171,7 @@ export default function RegisterForm() {
             <div className="absolute inset-0 flex items-center">
               <span className="w-full border-t border-gray-200" />
             </div>
-            <div className="relative flex justify-center text-xs text-gray-400">
+            <div className="relative flex justify-center text-xs text-gray-500">
               <span className="bg-white px-2">o con tu email</span>
             </div>
           </div>

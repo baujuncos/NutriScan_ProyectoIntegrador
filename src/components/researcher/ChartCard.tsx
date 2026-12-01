@@ -13,7 +13,7 @@ export default function ChartCard({ title, subtitle, children, className = '' }:
     <Card className={`p-5 sm:p-6 ${className}`}>
       <div className="mb-4">
         <h2 className="text-lg font-bold text-slate-900">{title}</h2>
-        {subtitle && <p className="text-sm text-slate-500">{subtitle}</p>}
+        {subtitle && <p className="text-sm text-slate-600">{subtitle}</p>}
       </div>
       {children}
     </Card>

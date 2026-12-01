@@ -194,7 +194,7 @@ export default function ComposicionCatalogo({ foto, ingredientes, onIngredientes
                       disabled={soloLectura}
                       placeholder="0"
                       onChange={(e) => cambiarGramos(claveIngrediente(i), e.target.value)}
-                      className="w-14 bg-transparent text-right text-base font-bold text-slate-900 placeholder-slate-500 focus:outline-none disabled:text-slate-600"
+                      className="w-14 bg-transparent text-right text-base font-bold text-slate-900 placeholder-slate-600 focus:outline-none disabled:text-slate-600"
                     />
                     <span className="font-semibold text-slate-600">g</span>
                   </label>

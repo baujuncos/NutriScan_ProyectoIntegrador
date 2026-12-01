@@ -86,19 +86,19 @@ export default function CantidadSelector({
         <div className="grid grid-cols-4 gap-2 rounded-xl bg-gray-50 p-2 text-center">
           <div>
             <p className="text-sm font-bold text-gray-900">{Math.round(porcion(kcal100))}</p>
-            <p className="text-[10px] text-gray-400">kcal</p>
+            <p className="text-[10px] text-gray-500">kcal</p>
           </div>
           <div>
             <p className="text-sm font-bold text-gray-900">{porcion(proteinas100 ?? 0).toFixed(1)}</p>
-            <p className="text-[10px] text-gray-400">P</p>
+            <p className="text-[10px] text-gray-500">P</p>
           </div>
           <div>
             <p className="text-sm font-bold text-gray-900">{porcion(carbs100 ?? 0).toFixed(1)}</p>
-            <p className="text-[10px] text-gray-400">C</p>
+            <p className="text-[10px] text-gray-500">C</p>
           </div>
           <div>
             <p className="text-sm font-bold text-gray-900">{porcion(grasas100 ?? 0).toFixed(1)}</p>
-            <p className="text-[10px] text-gray-400">G</p>
+            <p className="text-[10px] text-gray-500">G</p>
           </div>
         </div>
       )}
@@ -122,7 +122,7 @@ export default function CantidadSelector({
             step="any"
             autoFocus
             placeholder="Cantidad en gramos"
-            className="flex-1 rounded-xl border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 transition-all"
+            className="flex-1 rounded-xl border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 transition-all"
             style={{ ['--tw-ring-color' as string]: `${accentColor}40` }}
           />
           <span className="text-sm text-gray-500 font-medium pr-1">g</span>
@@ -130,7 +130,7 @@ export default function CantidadSelector({
       )}
 
       {mostrarAvisoSinValores && (
-        <p className="text-xs text-amber-600">
+        <p className="text-xs text-amber-700">
           Este alimento no tiene valores nutricionales cargados — vas a poder registrarlo igual, pero no va a sumar a tus calorías/macros.
         </p>
       )}

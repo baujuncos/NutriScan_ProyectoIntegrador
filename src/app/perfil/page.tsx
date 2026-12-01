@@ -113,19 +113,19 @@ export default async function PerfilPage() {
                   {profile.nombre} {profile.apellido}
                 </h2>
                 {academicData ? (
-                  <p className="text-sm text-white/75 mt-1">
+                  <p className="text-sm text-white/90 mt-1">
                     {academicData.carrera}
                     {academicData.anio ? ` · Ingreso ${academicData.anio}` : ''}
                   </p>
                 ) : (
-                  <p className="text-sm text-white/75 mt-1">{getRoleLabel(profile.role)}</p>
+                  <p className="text-sm text-white/90 mt-1">{getRoleLabel(profile.role)}</p>
                 )}
                 {academicData?.deporte && (
                   <div className="mt-2 inline-flex items-center gap-1.5 bg-white/15 rounded-full px-3 py-1 text-xs font-medium">
                     <span className="capitalize">{academicData.deporte}</span>
                     {academicData.posicion && (
                       <>
-                        <span className="text-white/50">·</span>
+                        <span className="text-white/90">·</span>
                         <span>{academicData.posicion}</span>
                       </>
                     )}
@@ -201,7 +201,7 @@ export default async function PerfilPage() {
                   title="Cumplimiento"
                   value={`${cumplimiento}%`}
                   subtitle={cumplimiento >= 80 ? 'Excelente' : cumplimiento >= 50 ? 'Regular' : 'Mejorar'}
-                  subtitleColor={cumplimiento >= 80 ? 'text-green-600' : cumplimiento >= 50 ? 'text-amber-600' : 'text-red-500'}
+                  subtitleColor={cumplimiento >= 80 ? 'text-green-600' : cumplimiento >= 50 ? 'text-amber-700' : 'text-red-700'}
                 />
               </div>
             </div>
@@ -224,12 +224,12 @@ function StatCell({ value, label }: { value: string; label: string }) {
         </svg>
       </div>
       <p className="text-xl font-bold text-gray-900 leading-tight">{value}</p>
-      <p className="text-xs text-gray-400 mt-0.5">{label}</p>
+      <p className="text-xs text-gray-500 mt-0.5">{label}</p>
     </div>
   );
 }
 
-function StatCard({ title, value, subtitle, subtitleColor = 'text-gray-400' }: {
+function StatCard({ title, value, subtitle, subtitleColor = 'text-gray-500' }: {
   title: string; value: string; subtitle: string; subtitleColor?: string;
 }) {
   return (

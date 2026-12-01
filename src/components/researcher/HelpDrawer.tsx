@@ -37,7 +37,7 @@ export default function HelpDrawer({ helpId }: { helpId: HelpId }) {
         aria-label="Ayuda sobre esta pantalla"
         aria-haspopup="dialog"
         aria-expanded={open}
-        className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-slate-500 transition-colors hover:bg-slate-100 hover:text-blue-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+        className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-slate-600 transition-colors hover:bg-slate-100 hover:text-blue-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
       >
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} aria-hidden="true">
           <circle cx="12" cy="12" r="9" />
@@ -60,7 +60,7 @@ export default function HelpDrawer({ helpId }: { helpId: HelpId }) {
             >
               <div className="flex items-start justify-between gap-3 border-b border-slate-100 px-5 py-4">
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Ayuda</p>
+                  <p className="text-xs font-semibold uppercase tracking-wide text-slate-600">Ayuda</p>
                   <h2 id={titleId} className="text-lg font-bold text-slate-900">
                     {contenido.titulo}
                   </h2>

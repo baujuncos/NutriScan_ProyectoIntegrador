@@ -142,16 +142,16 @@ export default async function HomePage() {
               {hideNutrition ? (
                 <div
                   className="rise w-full max-w-full mx-auto rounded-2xl text-white p-5"
-                  style={{ '--i': 1, background: 'radial-gradient(420px 220px at 100% 0, rgb(255 255 255 / 0.16), transparent 70%), linear-gradient(135deg, #005ba4 0%, #0070a0 50%, #008898 100%)', boxShadow: '0 10px 30px -12px rgb(0 91 164 / 0.5)' } as React.CSSProperties}
+                  style={{ '--i': 1, background: 'radial-gradient(420px 220px at 100% 0, rgb(255 255 255 / 0.16), transparent 70%), linear-gradient(135deg, #003866 0%, #005ba4 45%, #0070a0 100%)', boxShadow: '0 10px 30px -12px rgb(0 91 164 / 0.5)' } as React.CSSProperties}
                 >
-                  <p className="text-xs text-white/80 uppercase tracking-wider font-semibold">Registro de comidas</p>
+                  <p className="text-xs text-white/90 uppercase tracking-wider font-semibold">Registro de comidas</p>
                   <p className="text-xl font-bold mt-1">Registrá lo que comiste hoy</p>
-                  <p className="text-sm text-white/80 mt-1">{loadedCount}/5 comidas cargadas</p>
+                  <p className="text-sm text-white/90 mt-1">{loadedCount}/5 comidas cargadas</p>
                 </div>
               ) : (
                 <div
                   className="rise w-full max-w-full mx-auto rounded-2xl text-white p-5"
-                  style={{ '--i': 1, background: 'radial-gradient(420px 220px at 100% 0, rgb(255 255 255 / 0.16), transparent 70%), linear-gradient(135deg, #005ba4 0%, #0070a0 50%, #008898 100%)', boxShadow: '0 10px 30px -12px rgb(0 91 164 / 0.5)' } as React.CSSProperties}
+                  style={{ '--i': 1, background: 'radial-gradient(420px 220px at 100% 0, rgb(255 255 255 / 0.16), transparent 70%), linear-gradient(135deg, #003866 0%, #005ba4 45%, #0070a0 100%)', boxShadow: '0 10px 30px -12px rgb(0 91 164 / 0.5)' } as React.CSSProperties}
                 >
                   <div className="flex flex-wrap items-center gap-5">
                     <div className="relative w-24 h-24 flex-shrink-0">
@@ -163,16 +163,16 @@ export default async function HomePage() {
                       </svg>
                       <div className="absolute inset-0 flex flex-col items-center justify-center text-white">
                         <span className="text-xl font-bold leading-none tabular-nums">{pctKcal}%</span>
-                        <span className="text-xs text-white/75 mt-0.5">META</span>
+                        <span className="text-xs text-white/90 mt-0.5">META</span>
                       </div>
                     </div>
                     <div className="flex-1 min-w-0">
-                      <p className="text-xs text-white/80 uppercase tracking-wider font-semibold">Calorías hoy</p>
+                      <p className="text-xs text-white/90 uppercase tracking-wider font-semibold">Calorías hoy</p>
                       <p className="text-3xl font-bold mt-0.5 leading-tight tabular-nums tracking-tight">
                         {Math.round(totalKcal)}{' '}
-                        <span className="text-base font-normal text-white/75">/ {Math.round(metaKcal)} kcal</span>
+                        <span className="text-base font-normal text-white/90">/ {Math.round(metaKcal)} kcal</span>
                       </p>
-                      <p className="text-sm text-white/80 mt-1">🔥 Faltan {Math.max(0, Math.round(metaKcal - totalKcal))} kcal</p>
+                      <p className="text-sm text-white/90 mt-1">🔥 Faltan {Math.max(0, Math.round(metaKcal - totalKcal))} kcal</p>
                     </div>
                   </div>
                   <div className="mt-5 space-y-2.5">
@@ -284,8 +284,8 @@ function MacroBar({ label, current, target, color, unit }: {
   return (
     <div className="grid gap-2">
       <div className="flex items-center justify-between gap-3">
-        <span className="text-xs text-white/85 font-medium">{label}</span>
-        <span className="text-xs text-white/85 text-right tabular-nums">
+        <span className="text-xs text-white/90 font-medium">{label}</span>
+        <span className="text-xs text-white/90 text-right tabular-nums">
           {displayCurrent}/{displayTarget}{unit}
         </span>
       </div>

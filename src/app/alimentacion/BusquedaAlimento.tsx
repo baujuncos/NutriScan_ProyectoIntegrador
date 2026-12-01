@@ -66,15 +66,15 @@ function FilaResultado({
           {a.pendiente ? 'Sin validar' : a.fuente}
         </span>
       </div>
-      <p className="text-xs text-[#64748B] mt-0.5 truncate">
+      <p className="text-xs text-gray-500 mt-0.5 truncate">
         <span>{a.pendiente ? 'Lo cargaste vos · pendiente de validación' : (a.marca ?? 'Genérico')}</span>
         {a.categoria && <span> · {a.categoria}</span>}
         {campoMatch === 'denominacion' && (
-          <span className="ml-1.5 text-[10px] font-semibold uppercase tracking-wide text-[#64748B]">en denominación</span>
+          <span className="ml-1.5 text-[10px] font-semibold uppercase tracking-wide text-gray-500">en denominación</span>
         )}
       </p>
       {a.denominacion && (
-        <p className="text-xs text-[#64748B] truncate" title={a.denominacion}>{a.denominacion}</p>
+        <p className="text-xs text-gray-500 truncate" title={a.denominacion}>{a.denominacion}</p>
       )}
     </div>
   );
@@ -262,7 +262,7 @@ const BusquedaAlimento = forwardRef<BusquedaAlimentoHandle, {
             >
               <div className="relative flex-1">
                 <svg
-                  className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4.5 h-4.5 text-[#64748B]"
+                  className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4.5 h-4.5 text-gray-500"
                   width="18" height="18"
                   fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}
                 >
@@ -298,7 +298,7 @@ const BusquedaAlimento = forwardRef<BusquedaAlimentoHandle, {
                     aria-label="Limpiar búsqueda"
                     onMouseDown={(e) => e.preventDefault()}
                     onClick={handleClear}
-                    className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#64748B] hover:text-[#0F172A]"
+                    className="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-500 hover:text-[#0F172A]"
                   >
                     <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                       <path strokeLinecap="round" strokeLinejoin="round" d="M6 18 18 6M6 6l12 12" />
@@ -389,7 +389,7 @@ const BusquedaAlimento = forwardRef<BusquedaAlimentoHandle, {
 
                 <div className="flex-1 min-h-0 overflow-y-auto sm:flex-none sm:max-h-[360px]">
                   {searchLoading && query.length >= 2 && (
-                    <p className="p-3 text-center text-xs text-[#64748B]">Buscando...</p>
+                    <p className="p-3 text-center text-xs text-gray-500">Buscando...</p>
                   )}
 
                   {!searchLoading && filtered.length > 0 && (
@@ -402,7 +402,7 @@ const BusquedaAlimento = forwardRef<BusquedaAlimentoHandle, {
 
                   {query.length === 0 && recientes.length > 0 && (
                     <div id="busqueda-listbox" role="listbox">
-                      <p className="px-4 pt-3 pb-1 text-xs font-semibold uppercase tracking-wide text-[#64748B]">Recientes</p>
+                      <p className="px-4 pt-3 pb-1 text-xs font-semibold uppercase tracking-wide text-gray-500">Recientes</p>
                       {recientes.map((a, idx) => (
                         <FilaResultado key={a.id_alimento} a={a} query="" idx={idx} activeIndex={activeIndex} onSelect={handleSelect} />
                       ))}
@@ -410,7 +410,7 @@ const BusquedaAlimento = forwardRef<BusquedaAlimentoHandle, {
                   )}
 
                   {query.length < 2 && !(query.length === 0 && recientes.length > 0) && (
-                    <p className="p-4 text-center text-xs text-[#64748B]">Escribí al menos 2 letras para buscar.</p>
+                    <p className="p-4 text-center text-xs text-gray-500">Escribí al menos 2 letras para buscar.</p>
                   )}
 
                   {query.length >= 2 && filtered.length === 0 && (ningunCampoTildado || !searchLoading) && (
@@ -443,7 +443,7 @@ const BusquedaAlimento = forwardRef<BusquedaAlimentoHandle, {
                               Cargar alimento manualmente
                             </button>
                             {campos !== CAMPOS_DEFAULT && (
-                              <button type="button" onMouseDown={() => setCampos(CAMPOS_DEFAULT)} className="text-xs font-semibold text-[#64748B] hover:underline">
+                              <button type="button" onMouseDown={() => setCampos(CAMPOS_DEFAULT)} className="text-xs font-semibold text-gray-500 hover:underline">
                                 Quitar filtros
                               </button>
                             )}
@@ -454,7 +454,7 @@ const BusquedaAlimento = forwardRef<BusquedaAlimentoHandle, {
                   )}
                 </div>
 
-                <div className="hidden sm:flex items-center gap-4 px-4 py-2 border-t border-[#E2E8F0] bg-[#F8FAFC] text-[11px] text-[#64748B]">
+                <div className="hidden sm:flex items-center gap-4 px-4 py-2 border-t border-[#E2E8F0] bg-[#F8FAFC] text-[11px] text-gray-500">
                   <span><kbd className="font-sans font-semibold">↑</kbd> <kbd className="font-sans font-semibold">↓</kbd> para navegar</span>
                   <span><kbd className="font-sans font-semibold">Enter</kbd> para elegir</span>
                   <span><kbd className="font-sans font-semibold">Esc</kbd> para cerrar</span>
@@ -469,7 +469,7 @@ const BusquedaAlimento = forwardRef<BusquedaAlimentoHandle, {
             type="button"
             onClick={onOpenAI}
             className="flex-shrink-0 flex items-center gap-1.5 rounded-2xl px-4 py-3.5 text-sm font-semibold text-white transition-transform hover:scale-[1.03] active:scale-[0.98]"
-            style={{ backgroundImage: 'linear-gradient(135deg, #0070a0 0%, #a855f7 50%, #ec4899 100%)', boxShadow: '0 8px 20px rgba(168,85,247,0.35)' }}
+            style={{ backgroundImage: 'linear-gradient(135deg, #005ba4 0%, #7c3aed 50%, #be185d 100%)', boxShadow: '0 8px 20px rgba(168,85,247,0.35)' }}
           >
             <span aria-hidden="true">✨</span>
             <span>Reconocimiento por IA</span>
@@ -478,7 +478,7 @@ const BusquedaAlimento = forwardRef<BusquedaAlimentoHandle, {
             type="button"
             onClick={onOpenChat}
             className="flex-shrink-0 flex items-center gap-1.5 rounded-2xl px-4 py-3.5 text-sm font-semibold text-white transition-transform hover:scale-[1.03] active:scale-[0.98]"
-            style={{ backgroundImage: 'linear-gradient(135deg, #0070a0 0%, #00aa79 100%)', boxShadow: '0 8px 20px rgba(0,112,160,0.35)' }}
+            style={{ backgroundImage: 'linear-gradient(135deg, #005ba4 0%, #00805b 100%)', boxShadow: '0 8px 20px rgba(0,112,160,0.35)' }}
           >
             <span aria-hidden="true">💬</span>
             <span>Registrar por chat</span>
@@ -487,7 +487,7 @@ const BusquedaAlimento = forwardRef<BusquedaAlimentoHandle, {
             type="button"
             onClick={onOpenBarcode}
             className="flex-shrink-0 flex items-center gap-1.5 rounded-2xl px-4 py-3.5 text-sm font-semibold text-white transition-transform hover:scale-[1.03] active:scale-[0.98]"
-            style={{ backgroundImage: 'linear-gradient(135deg, #f97316 0%, #f59e0b 100%)', boxShadow: '0 8px 20px rgba(249,115,22,0.35)' }}
+            style={{ backgroundImage: 'linear-gradient(135deg, #c2410c 0%, #b45309 100%)', boxShadow: '0 8px 20px rgba(249,115,22,0.35)' }}
           >
             <span aria-hidden="true">📷</span>
             <span>Escanear código</span>
@@ -501,7 +501,7 @@ const BusquedaAlimento = forwardRef<BusquedaAlimentoHandle, {
             aria-label="Escanear código"
             data-testid="metodos-mobile"
             className="sm:hidden flex-shrink-0 w-12 h-12 rounded-2xl flex items-center justify-center text-white"
-            style={{ backgroundImage: 'linear-gradient(135deg, #f97316 0%, #f59e0b 100%)', boxShadow: '0 8px 20px rgba(249,115,22,0.35)' }}
+            style={{ backgroundImage: 'linear-gradient(135deg, #c2410c 0%, #b45309 100%)', boxShadow: '0 8px 20px rgba(249,115,22,0.35)' }}
           >
             <span aria-hidden="true" className="text-lg">📷</span>
           </button>
@@ -515,7 +515,7 @@ const BusquedaAlimento = forwardRef<BusquedaAlimentoHandle, {
             onClick={onOpenAI}
             aria-label="Reconocimiento por IA"
             className="flex-1 h-12 rounded-2xl flex items-center justify-center text-white"
-            style={{ backgroundImage: 'linear-gradient(135deg, #0070a0 0%, #a855f7 50%, #ec4899 100%)', boxShadow: '0 8px 20px rgba(168,85,247,0.35)' }}
+            style={{ backgroundImage: 'linear-gradient(135deg, #005ba4 0%, #7c3aed 50%, #be185d 100%)', boxShadow: '0 8px 20px rgba(168,85,247,0.35)' }}
           >
             <span aria-hidden="true" className="text-lg">✨</span>
           </button>
@@ -524,7 +524,7 @@ const BusquedaAlimento = forwardRef<BusquedaAlimentoHandle, {
             onClick={onOpenChat}
             aria-label="Registrar por chat"
             className="flex-1 h-12 rounded-2xl flex items-center justify-center text-white"
-            style={{ backgroundImage: 'linear-gradient(135deg, #0070a0 0%, #00aa79 100%)', boxShadow: '0 8px 20px rgba(0,112,160,0.35)' }}
+            style={{ backgroundImage: 'linear-gradient(135deg, #005ba4 0%, #00805b 100%)', boxShadow: '0 8px 20px rgba(0,112,160,0.35)' }}
           >
             <span aria-hidden="true" className="text-lg">💬</span>
           </button>
@@ -533,7 +533,7 @@ const BusquedaAlimento = forwardRef<BusquedaAlimentoHandle, {
             onClick={onOpenBarcode}
             aria-label="Escanear código"
             className="flex-1 h-12 rounded-2xl flex items-center justify-center text-white"
-            style={{ backgroundImage: 'linear-gradient(135deg, #f97316 0%, #f59e0b 100%)', boxShadow: '0 8px 20px rgba(249,115,22,0.35)' }}
+            style={{ backgroundImage: 'linear-gradient(135deg, #c2410c 0%, #b45309 100%)', boxShadow: '0 8px 20px rgba(249,115,22,0.35)' }}
           >
             <span aria-hidden="true" className="text-lg">📷</span>
           </button>

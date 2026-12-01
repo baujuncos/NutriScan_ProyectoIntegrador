@@ -29,7 +29,7 @@ const Icono = () => (
 
 function Fallback({ texto }: { texto: string }) {
   return (
-    <div className="flex h-full w-full flex-col items-center justify-center gap-1 px-1 text-center text-slate-500">
+    <div className="flex h-full w-full flex-col items-center justify-center gap-1 px-1 text-center text-slate-600">
       <Icono />
       <span className="text-[10px] leading-tight">{texto}</span>
     </div>

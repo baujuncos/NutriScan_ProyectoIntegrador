@@ -62,7 +62,7 @@ export default function SportDonut({ basquet, hockey }: SportDonutProps) {
           <div key={entry.name} className="flex items-center gap-2 text-sm text-slate-600">
             <span className="h-3 w-3 rounded-full" style={{ backgroundColor: entry.color }} />
             <span className="font-medium">{entry.name}</span>
-            <span className="text-slate-500">{entry.value}</span>
+            <span className="text-slate-600">{entry.value}</span>
           </div>
         ))}
       </div>

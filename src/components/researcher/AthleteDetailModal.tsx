@@ -307,8 +307,8 @@ export default function AthleteDetailModal({ athlete, onClose }: Props) {
                   <h3 className="mb-3 text-sm font-semibold text-slate-700">Comidas registradas (semana)</h3>
                   <ResponsiveContainer width="100%" height={200}>
                     <BarChart data={detail.weeklyMeals} barSize={24}>
-                      <XAxis dataKey="day" tick={{ fontSize: 10, fill: '#94a3b8' }} axisLine={false} tickLine={false} />
-                      <YAxis allowDecimals={false} tick={{ fontSize: 10, fill: '#94a3b8' }} axisLine={false} tickLine={false} width={20} />
+                      <XAxis dataKey="day" tick={{ fontSize: 10, fill: '#5e6e84' }} axisLine={false} tickLine={false} />
+                      <YAxis allowDecimals={false} tick={{ fontSize: 10, fill: '#5e6e84' }} axisLine={false} tickLine={false} width={20} />
                       <Tooltip
                         cursor={{ fill: '#f1f5f9' }}
                         contentStyle={{ fontSize: 11, borderRadius: 8, border: '1px solid #e2e8f0' }}
@@ -342,7 +342,7 @@ export default function AthleteDetailModal({ athlete, onClose }: Props) {
                           <span className="text-xs font-bold uppercase tracking-wider text-slate-600">
                             {fecha === todayStr ? 'Hoy' : 'Ayer'}
                           </span>
-                          <span className="text-xs text-slate-500">·</span>
+                          <span className="text-xs text-slate-600">·</span>
                           <span className="text-xs text-slate-600">{fecha.split('-').reverse().join('-')}</span>
                         </div>
                         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">

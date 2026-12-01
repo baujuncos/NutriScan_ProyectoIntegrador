@@ -89,7 +89,7 @@ export default function ComparadorMediciones({ mediciones, idA, idB }: Props) {
                     <tr key={f.clave}>
                       <th scope="row" className="px-4 py-2 font-medium text-slate-900">
                         {f.etiqueta}
-                        {f.unidad && <span className="ml-1 font-normal text-slate-500">({f.unidad})</span>}
+                        {f.unidad && <span className="ml-1 font-normal text-slate-600">({f.unidad})</span>}
                       </th>
                       <td className="px-4 py-2 text-right tabular-nums text-slate-700">{fmtFijo(f.valorA, DECIMALES_COMPARADOR)}</td>
                       <td className="px-4 py-2 text-right tabular-nums text-slate-700">{fmtFijo(f.valorB, DECIMALES_COMPARADOR)}</td>

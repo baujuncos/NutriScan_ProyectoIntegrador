@@ -91,7 +91,7 @@ function LeftPanel() {
               con ciencia.
             </span>
           </h1>
-          <p className="mt-5 text-white/85 text-base leading-relaxed max-w-sm">
+          <p className="mt-5 text-white/90 text-base leading-relaxed max-w-sm">
             Registrá comidas e hidratación usando la base de datos nacional SARA2. <br />
             ¡Profesionales usarán los datos recolectados en un proyecto de investigación para conocerte mejor!
           </p>
@@ -111,13 +111,13 @@ function LeftPanel() {
               <p className="text-lg font-bold bg-clip-text text-transparent" style={{ backgroundImage: 'linear-gradient(90deg, #80b8d0, #80d4bc)' }}>
                 {s.value}
               </p>
-              <p className="text-xs text-white/80 mt-0.5">{s.label}</p>
+              <p className="text-xs text-white/90 mt-0.5">{s.label}</p>
             </div>
           ))}
         </div>
       </div>
 
-      <div className="z-10 flex items-center gap-2 text-white/75 text-xs">
+      <div className="z-10 flex items-center gap-2 text-white/90 text-xs">
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
           <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z" />
         </svg>
@@ -369,7 +369,7 @@ function LoginForm() {
             onBlur={(e) => checkProviderHintForEmail(e.currentTarget.value)}
             className={CAMPO}
           />
-          {errors.email && <p className="mt-1 text-xs text-red-600">{errors.email.message}</p>}
+          {errors.email && <p className="mt-1 text-xs text-red-700">{errors.email.message}</p>}
           <div
             className={`overflow-hidden transition-[max-height,opacity,transform] duration-300 ${providerHint === 'google_only' ? 'mt-2 max-h-20 opacity-100 translate-y-0' : 'max-h-0 opacity-0 -translate-y-1'}`}
           >
@@ -504,7 +504,7 @@ function RegisterFormInline({ onSuccess }: { onSuccess: () => void }) {
               {...register('nombre')}
               className={CAMPO}
             />
-            {errors.nombre && <p className="mt-1 text-xs text-red-600">{errors.nombre.message}</p>}
+            {errors.nombre && <p className="mt-1 text-xs text-red-700">{errors.nombre.message}</p>}
           </div>
           <div>
             <label htmlFor="register-apellido" className="block text-sm font-medium text-gray-700 mb-1.5">Apellido</label>
@@ -516,7 +516,7 @@ function RegisterFormInline({ onSuccess }: { onSuccess: () => void }) {
               {...register('apellido')}
               className={CAMPO}
             />
-            {errors.apellido && <p className="mt-1 text-xs text-red-600">{errors.apellido.message}</p>}
+            {errors.apellido && <p className="mt-1 text-xs text-red-700">{errors.apellido.message}</p>}
           </div>
         </div>
 
@@ -531,7 +531,7 @@ function RegisterFormInline({ onSuccess }: { onSuccess: () => void }) {
             {...register('email')}
             className={CAMPO}
           />
-          {errors.email && <p className="mt-1 text-xs text-red-600">{errors.email.message}</p>}
+          {errors.email && <p className="mt-1 text-xs text-red-700">{errors.email.message}</p>}
         </div>
 
         <div>

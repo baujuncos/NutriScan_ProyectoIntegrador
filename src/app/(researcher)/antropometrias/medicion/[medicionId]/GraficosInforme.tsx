@@ -132,7 +132,7 @@ export function Somatocarta({ puntos }: { puntos: PuntoSomatocarta[] }) {
           <polyline
             points={trayectoria.map((p) => `${px(p.x)},${py(p.y)}`).join(' ')}
             fill="none"
-            stroke="#80b8d0"
+            stroke="#4798bb"
             strokeWidth={2}
             strokeLinejoin="round"
             strokeLinecap="round"

@@ -385,7 +385,7 @@ export default function MedicionWizard({ paciente, otrasVigentes, hoy, inicial, 
 
           <div>
             <label htmlFor="deporte" className={ETIQUETA}>
-              Deporte <span className="font-normal text-slate-500">(opcional, para comparar el somatotipo)</span>
+              Deporte <span className="font-normal text-slate-600">(opcional, para comparar el somatotipo)</span>
             </label>
             <select
               id="deporte"
@@ -423,7 +423,7 @@ export default function MedicionWizard({ paciente, otrasVigentes, hoy, inicial, 
                 <li key={v.clave} className="rounded-xl border border-slate-200 p-3">
                   <div className="flex items-baseline justify-between gap-2">
                     <span className="text-sm font-medium text-slate-900">{v.etiqueta}</span>
-                    <span className="text-xs text-slate-500">{v.unidad}</span>
+                    <span className="text-xs text-slate-600">{v.unidad}</span>
                   </div>
                   <div className="mt-2 grid grid-cols-3 gap-2">
                     {Array.from({ length: MAX_SERIES }, (_, i) => (

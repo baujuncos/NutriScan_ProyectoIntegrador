@@ -185,7 +185,7 @@ export default function HidratacionCard({ initialMl }: { initialMl: number }) {
                   autoFocus
                   className="w-20 py-0.5 px-2 text-sm border border-blue-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-blue-400 text-gray-700"
                 />
-                <span className="text-xs text-gray-400">ml</span>
+                <span className="text-xs text-gray-500">ml</span>
                 <button
                   onClick={confirmEdit}
                   className="w-5 h-5 rounded-full bg-blue-500 flex items-center justify-center text-white ml-0.5"
@@ -196,7 +196,7 @@ export default function HidratacionCard({ initialMl }: { initialMl: number }) {
                 </button>
                 <button
                   onClick={() => setEditTotal(false)}
-                  className="w-5 h-5 rounded-full bg-gray-200 flex items-center justify-center text-gray-500"
+                  className="w-5 h-5 rounded-full bg-gray-200 flex items-center justify-center text-gray-600"
                 >
                   <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -212,7 +212,7 @@ export default function HidratacionCard({ initialMl }: { initialMl: number }) {
                   onClick={startEdit}
                   title="Editar total"
                   aria-label="Editar total"
-                  className="-m-2 p-2 text-gray-400 hover:text-blue-600 disabled:opacity-40"
+                  className="-m-2 p-2 text-gray-500 hover:text-blue-600 disabled:opacity-40"
                 >
                   <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
@@ -278,7 +278,7 @@ export default function HidratacionCard({ initialMl }: { initialMl: number }) {
             onKeyDown={(e) => e.key === 'Enter' && handleManual()}
             placeholder="Ingresar ml exactos"
             disabled={editTotal}
-            className="flex-1 py-2 px-3 text-sm border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-300 bg-white text-gray-700 placeholder-gray-400 disabled:opacity-50"
+            className="flex-1 py-2 px-3 text-sm border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-300 bg-white text-gray-700 placeholder-gray-500 disabled:opacity-50"
           />
           <button
             onClick={handleManual}
@@ -290,7 +290,7 @@ export default function HidratacionCard({ initialMl }: { initialMl: number }) {
           </button>
         </div>
         {(manualError || errorEnvio) && (
-          <p role="alert" className="text-xs text-red-600 mt-1">{manualError || errorEnvio}</p>
+          <p role="alert" className="text-xs text-red-700 mt-1">{manualError || errorEnvio}</p>
         )}
       </div>
     </div>

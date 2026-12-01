@@ -268,7 +268,7 @@ export default function MetricasClient({
                   <BarChart data={datosEvolucion} margin={{ top: 20, right: 8, left: -16, bottom: 0 }}>
                     <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#eef2f6" />
                     <XAxis dataKey="version" tick={{ fontSize: 12, fill: '#475569' }} tickLine={false} />
-                    <YAxis tick={{ fontSize: 12, fill: '#94a3b8' }} axisLine={false} tickLine={false} unit="%" />
+                    <YAxis tick={{ fontSize: 12, fill: '#5e6e84' }} axisLine={false} tickLine={false} unit="%" />
                     <Tooltip formatter={(v) => `${v}%`} />
                     <Bar dataKey="error" maxBarSize={72} radius={[6, 6, 0, 0]} isAnimationActive={false}>
                       {datosEvolucion.map((d, i) => (

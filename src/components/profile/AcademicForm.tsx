@@ -354,7 +354,7 @@ export default function AcademicForm({ initialData, onSaved, submitLabel }: Acad
       />
 
       {serverError && (
-        <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600">{serverError}</p>
+        <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{serverError}</p>
       )}
 
       <Button type="submit" size="lg" loading={isSubmitting} className="w-full mt-2">

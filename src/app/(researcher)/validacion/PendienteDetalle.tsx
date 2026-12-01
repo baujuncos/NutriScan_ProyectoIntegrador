@@ -620,7 +620,7 @@ export default function PendienteDetalle({ idPendiente, onClose, onResuelto, onG
                 disabled={!puedeResolver || !sinGuardar}
                 title={pendientes[0] ?? (sinGuardar ? '' : 'No hay cambios para guardar')}
                 onClick={() => setConfirmando('editar')}
-                className="h-11 whitespace-nowrap rounded-xl bg-[linear-gradient(90deg,#1d4ed8,#0f766e)] px-[26px] font-semibold text-white disabled:cursor-not-allowed disabled:bg-none disabled:bg-slate-200 disabled:text-slate-600"
+                className="h-11 whitespace-nowrap rounded-xl bg-[linear-gradient(90deg,#004983,#00805b)] px-[26px] font-semibold text-white disabled:cursor-not-allowed disabled:bg-none disabled:bg-slate-200 disabled:text-slate-600"
               >
                 Guardar cambios
               </button>
@@ -708,7 +708,7 @@ export default function PendienteDetalle({ idPendiente, onClose, onResuelto, onG
               disabled={!puedeResolver}
               title={pendientes[0] ?? ''}
               onClick={() => setConfirmando('validar')}
-              className="order-1 col-span-2 h-[50px] whitespace-nowrap rounded-xl bg-[linear-gradient(90deg,#1d4ed8,#0f766e)] px-[26px] font-semibold text-white disabled:cursor-not-allowed disabled:bg-none disabled:bg-slate-200 disabled:text-slate-600 md:order-3 md:col-span-1 md:h-11"
+              className="order-1 col-span-2 h-[50px] whitespace-nowrap rounded-xl bg-[linear-gradient(90deg,#004983,#00805b)] px-[26px] font-semibold text-white disabled:cursor-not-allowed disabled:bg-none disabled:bg-slate-200 disabled:text-slate-600 md:order-3 md:col-span-1 md:h-11"
             >
               Validar
             </button>
@@ -850,7 +850,7 @@ export default function PendienteDetalle({ idPendiente, onClose, onResuelto, onG
                     <div
                       key={m.modo}
                       className={`rounded-2xl border-[1.5px] bg-white transition-shadow ${
-                        sel ? 'border-blue-700 shadow-[0_0_0_4px_#bfdbfe]' : 'border-slate-200'
+                        sel ? 'border-blue-700 shadow-[0_0_0_4px_#b2d4e2]' : 'border-slate-200'
                       }`}
                     >
                       <label className={`flex flex-wrap items-center gap-3 rounded-2xl px-4 py-3.5 md:flex-nowrap ${sinIA ? 'cursor-not-allowed' : 'cursor-pointer'}`}>

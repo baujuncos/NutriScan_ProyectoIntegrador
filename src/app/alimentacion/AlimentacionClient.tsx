@@ -107,9 +107,9 @@ const MEAL_LABEL: Record<IngestaTipo, string> = {
 
 const MEAL_COLOR: Record<IngestaTipo, string> = {
   desayuno: '#f97316',
-  almuerzo: '#16a34a',
+  almuerzo: '#00805b',
   merienda: '#d97706',
-  cena: '#4f46e5',
+  cena: '#005ba4',
   colacion: '#db2777',
   suplemento: '#7c3aed',
 };

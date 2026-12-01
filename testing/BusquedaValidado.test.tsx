@@ -46,8 +46,8 @@ describe('Buscador: alimentos VALIDADO (NUT-194)', () => {
     await buscar([VALIDADO]);
     const badge = screen.getByText('VALIDADO');
     expect(badge.className).toContain('bg-[#FEF3C7]');
-    expect(badge.className).not.toContain('bg-[#EFF6FF]');
-    expect(badge.className).not.toContain('bg-[#ECFDF3]');
+    expect(badge.className).not.toContain('bg-[#edf5f8]');
+    expect(badge.className).not.toContain('bg-[#edf9f6]');
   });
 
   it('el campo de búsqueda ya no dice que busca solo en SARA2 y ANMAT', async () => {
@@ -70,8 +70,8 @@ describe('Buscador: alimentos VALIDADO (NUT-194)', () => {
 
   it('los badges de SARA2 y ANMAT no cambian', async () => {
     await buscar([SARA2, ANMAT]);
-    expect(screen.getByText('SARA2').className).toContain('bg-[#EFF6FF]');
-    expect(screen.getByText('ANMAT').className).toContain('bg-[#ECFDF3]');
+    expect(screen.getByText('SARA2').className).toContain('bg-[#edf5f8]');
+    expect(screen.getByText('ANMAT').className).toContain('bg-[#edf9f6]');
   });
 
   it('aparece el chip "Validados (n)" y filtra solo los validados', async () => {

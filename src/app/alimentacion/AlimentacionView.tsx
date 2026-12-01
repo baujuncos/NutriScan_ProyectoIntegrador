@@ -61,18 +61,18 @@ function toNum(v: number | string | null | undefined): number {
 
 const MEAL_GRADIENT: Record<IngestaTipo, string> = {
   desayuno: 'linear-gradient(135deg, #f97316 0%, #fb923c 100%)',
-  almuerzo: 'linear-gradient(135deg, #16a34a 0%, #22c55e 100%)',
+  almuerzo: 'linear-gradient(135deg, #00805b 0%, #00aa79 100%)',
   merienda: 'linear-gradient(135deg, #d97706 0%, #f59e0b 100%)',
-  cena: 'linear-gradient(135deg, #4f46e5 0%, #6366f1 100%)',
+  cena: 'linear-gradient(135deg, #005ba4 0%, #0070a0 100%)',
   colacion: 'linear-gradient(135deg, #db2777 0%, #ec4899 100%)',
   suplemento: 'linear-gradient(135deg, #7c3aed 0%, #8b5cf6 100%)',
 };
 
 const MEAL_COLOR: Record<IngestaTipo, string> = {
   desayuno: '#f97316',
-  almuerzo: '#16a34a',
+  almuerzo: '#00805b',
   merienda: '#d97706',
-  cena: '#4f46e5',
+  cena: '#005ba4',
   colacion: '#db2777',
   suplemento: '#7c3aed',
 };

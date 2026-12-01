@@ -48,7 +48,7 @@ function LeftPanel() {
     <div
       className="hidden lg:flex lg:w-1/2 lg:sticky lg:top-0 lg:h-dvh flex-col justify-between p-12 text-white relative overflow-hidden animate-gradient-shift"
       style={{
-        backgroundImage: 'linear-gradient(125deg, #0f2057 0%, #1d4ed8 38%, #047857 80%, #059669 100%)',
+        backgroundImage: 'linear-gradient(125deg, #003866 0%, #005ba4 36%, #0070a0 60%, #00aa79 100%)',
         backgroundSize: '200% 200%',
       }}
     >
@@ -86,7 +86,7 @@ function LeftPanel() {
             medido{' '}
             <span
               className="bg-clip-text text-transparent bg-[length:200%_auto] animate-gradient-shift"
-              style={{ backgroundImage: 'linear-gradient(90deg, #60a5fa 0%, #4ade80 50%, #60a5fa 100%)' }}
+              style={{ backgroundImage: 'linear-gradient(90deg, #4798bb 0%, #42c09c 50%, #4798bb 100%)' }}
             >
               con ciencia.
             </span>
@@ -108,7 +108,7 @@ function LeftPanel() {
               className="bg-white/10 backdrop-blur-sm rounded-xl px-4 py-2.5 text-center min-w-[80px] ring-1 ring-white/10 transition-colors duration-200 hover:bg-white/15"
               
             >
-              <p className="text-lg font-bold bg-clip-text text-transparent" style={{ backgroundImage: 'linear-gradient(90deg, #93c5fd, #86efac)' }}>
+              <p className="text-lg font-bold bg-clip-text text-transparent" style={{ backgroundImage: 'linear-gradient(90deg, #80b8d0, #80d4bc)' }}>
                 {s.value}
               </p>
               <p className="text-xs text-white/80 mt-0.5">{s.label}</p>

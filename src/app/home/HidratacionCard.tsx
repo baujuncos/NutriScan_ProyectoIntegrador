@@ -160,7 +160,7 @@ export default function HidratacionCard({ initialMl }: { initialMl: number }) {
       <div className="flex items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center flex-shrink-0">
-            <svg width="17" height="20" viewBox="0 0 14 16" fill="#3b82f6">
+            <svg width="17" height="20" viewBox="0 0 14 16" fill="#0070a0">
               <path d="M7 0 C7 0 0 7 0 11 C0 14.31 3.13 16 7 16 C10.87 16 14 14.31 14 11 C14 7 7 0 7 0 Z" />
             </svg>
           </div>
@@ -242,7 +242,7 @@ export default function HidratacionCard({ initialMl }: { initialMl: number }) {
             disabled={editTotal}
             aria-label="Agregar un vaso"
             className="w-11 h-11 rounded-full flex items-center justify-center text-white text-xl leading-none disabled:opacity-60"
-            style={{ background: 'linear-gradient(135deg, #3b82f6 0%, #2563eb 100%)' }}
+            style={{ background: 'linear-gradient(135deg, #0070a0 0%, #005ba4 100%)' }}
           >
             +
           </button>
@@ -258,7 +258,7 @@ export default function HidratacionCard({ initialMl }: { initialMl: number }) {
             style={{
               transitionDelay: i < filledSegments ? `${i * 30}ms` : '0ms',
               background: i < filledSegments
-                ? 'linear-gradient(90deg, #3b82f6, #2563eb)'
+                ? 'linear-gradient(90deg, #0070a0, #005ba4)'
                 : '#e2e8f0',
             }}
           />
@@ -284,7 +284,7 @@ export default function HidratacionCard({ initialMl }: { initialMl: number }) {
             onClick={handleManual}
             disabled={manualInput === '' || editTotal}
             className="px-4 py-2 text-sm font-semibold rounded-xl text-white disabled:opacity-50 transition-opacity"
-            style={{ background: 'linear-gradient(135deg, #3b82f6 0%, #2563eb 100%)' }}
+            style={{ background: 'linear-gradient(135deg, #0070a0 0%, #005ba4 100%)' }}
           >
             Agregar
           </button>

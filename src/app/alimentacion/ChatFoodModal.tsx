@@ -31,7 +31,7 @@ import { toRequestMessages } from '@/lib/chatFoodRealService';
 import { getMealSaveService } from '@/lib/chatFoodSaveService';
 import type { IngestaTipo } from '@/lib/nutrition';
 
-const ACCENT = '#0ea5e9';
+const ACCENT = '#0070a0';
 
 const INITIAL_MESSAGE =
   'Contame qué comiste y te ayudo a registrarlo. Por ejemplo: "Comí 2 empanadas de carne al horno".';

@@ -142,7 +142,7 @@ export default async function HomePage() {
               {hideNutrition ? (
                 <div
                   className="rise w-full max-w-full mx-auto rounded-2xl text-white p-5"
-                  style={{ '--i': 1, background: 'radial-gradient(420px 220px at 100% 0, rgb(255 255 255 / 0.16), transparent 70%), linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 48%, #047857 100%)', boxShadow: '0 10px 30px -12px rgb(29 78 216 / 0.55)' } as React.CSSProperties}
+                  style={{ '--i': 1, background: 'radial-gradient(420px 220px at 100% 0, rgb(255 255 255 / 0.16), transparent 70%), linear-gradient(135deg, #005ba4 0%, #0070a0 50%, #008898 100%)', boxShadow: '0 10px 30px -12px rgb(0 91 164 / 0.5)' } as React.CSSProperties}
                 >
                   <p className="text-xs text-white/80 uppercase tracking-wider font-semibold">Registro de comidas</p>
                   <p className="text-xl font-bold mt-1">Registrá lo que comiste hoy</p>
@@ -151,7 +151,7 @@ export default async function HomePage() {
               ) : (
                 <div
                   className="rise w-full max-w-full mx-auto rounded-2xl text-white p-5"
-                  style={{ '--i': 1, background: 'radial-gradient(420px 220px at 100% 0, rgb(255 255 255 / 0.16), transparent 70%), linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 48%, #047857 100%)', boxShadow: '0 10px 30px -12px rgb(29 78 216 / 0.55)' } as React.CSSProperties}
+                  style={{ '--i': 1, background: 'radial-gradient(420px 220px at 100% 0, rgb(255 255 255 / 0.16), transparent 70%), linear-gradient(135deg, #005ba4 0%, #0070a0 50%, #008898 100%)', boxShadow: '0 10px 30px -12px rgb(0 91 164 / 0.5)' } as React.CSSProperties}
                 >
                   <div className="flex flex-wrap items-center gap-5">
                     <div className="relative w-24 h-24 flex-shrink-0">

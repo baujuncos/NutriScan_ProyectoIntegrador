@@ -25,7 +25,7 @@ interface Props {
   onFallo: (urlFallida: string) => Promise<string | null>;
 }
 
-const ACENTO = '#2563eb'; // blue-600
+const ACENTO = '#005ba4'; // blue-600
 const CONTORNO = '#ffffff';
 
 /** Elipse + atenuado del resto de la foto. Decorativo para lectores de pantalla (el texto de al lado dice qué ítem es). */

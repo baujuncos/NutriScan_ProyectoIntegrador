@@ -58,10 +58,10 @@ function FilaResultado({
           a.pendiente
             ? 'bg-[#F1F5F9] text-[#475569]'
             : a.fuente === 'ANMAT'
-              ? 'bg-[#ECFDF3] text-[#067647]'
+              ? 'bg-[#edf9f6] text-[#00805b]'
               : a.fuente === 'VALIDADO'
                 ? 'bg-[#FEF3C7] text-[#92400E]'
-                : 'bg-[#EFF6FF] text-[#1D4ED8]'
+                : 'bg-[#edf5f8] text-[#004983]'
         }`}>
           {a.pendiente ? 'Sin validar' : a.fuente}
         </span>
@@ -469,7 +469,7 @@ const BusquedaAlimento = forwardRef<BusquedaAlimentoHandle, {
             type="button"
             onClick={onOpenAI}
             className="flex-shrink-0 flex items-center gap-1.5 rounded-2xl px-4 py-3.5 text-sm font-semibold text-white transition-transform hover:scale-[1.03] active:scale-[0.98]"
-            style={{ backgroundImage: 'linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%)', boxShadow: '0 8px 20px rgba(168,85,247,0.35)' }}
+            style={{ backgroundImage: 'linear-gradient(135deg, #0070a0 0%, #a855f7 50%, #ec4899 100%)', boxShadow: '0 8px 20px rgba(168,85,247,0.35)' }}
           >
             <span aria-hidden="true">✨</span>
             <span>Reconocimiento por IA</span>
@@ -478,7 +478,7 @@ const BusquedaAlimento = forwardRef<BusquedaAlimentoHandle, {
             type="button"
             onClick={onOpenChat}
             className="flex-shrink-0 flex items-center gap-1.5 rounded-2xl px-4 py-3.5 text-sm font-semibold text-white transition-transform hover:scale-[1.03] active:scale-[0.98]"
-            style={{ backgroundImage: 'linear-gradient(135deg, #0ea5e9 0%, #22c55e 100%)', boxShadow: '0 8px 20px rgba(14,165,233,0.35)' }}
+            style={{ backgroundImage: 'linear-gradient(135deg, #0070a0 0%, #00aa79 100%)', boxShadow: '0 8px 20px rgba(0,112,160,0.35)' }}
           >
             <span aria-hidden="true">💬</span>
             <span>Registrar por chat</span>
@@ -515,7 +515,7 @@ const BusquedaAlimento = forwardRef<BusquedaAlimentoHandle, {
             onClick={onOpenAI}
             aria-label="Reconocimiento por IA"
             className="flex-1 h-12 rounded-2xl flex items-center justify-center text-white"
-            style={{ backgroundImage: 'linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%)', boxShadow: '0 8px 20px rgba(168,85,247,0.35)' }}
+            style={{ backgroundImage: 'linear-gradient(135deg, #0070a0 0%, #a855f7 50%, #ec4899 100%)', boxShadow: '0 8px 20px rgba(168,85,247,0.35)' }}
           >
             <span aria-hidden="true" className="text-lg">✨</span>
           </button>
@@ -524,7 +524,7 @@ const BusquedaAlimento = forwardRef<BusquedaAlimentoHandle, {
             onClick={onOpenChat}
             aria-label="Registrar por chat"
             className="flex-1 h-12 rounded-2xl flex items-center justify-center text-white"
-            style={{ backgroundImage: 'linear-gradient(135deg, #0ea5e9 0%, #22c55e 100%)', boxShadow: '0 8px 20px rgba(14,165,233,0.35)' }}
+            style={{ backgroundImage: 'linear-gradient(135deg, #0070a0 0%, #00aa79 100%)', boxShadow: '0 8px 20px rgba(0,112,160,0.35)' }}
           >
             <span aria-hidden="true" className="text-lg">💬</span>
           </button>

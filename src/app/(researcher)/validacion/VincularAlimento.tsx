@@ -87,7 +87,7 @@ export default function VincularAlimento({ activo, onActivar, seleccionado, onSe
   return (
     <div
       className={`rounded-2xl border-[1.5px] bg-white transition-shadow ${
-        activo ? 'border-blue-700 shadow-[0_0_0_4px_#bfdbfe]' : 'border-slate-200'
+        activo ? 'border-blue-700 shadow-[0_0_0_4px_#b2d4e2]' : 'border-slate-200'
       }`}
     >
       <label className="flex cursor-pointer flex-wrap items-center gap-3 rounded-2xl px-4 py-3.5 md:flex-nowrap">

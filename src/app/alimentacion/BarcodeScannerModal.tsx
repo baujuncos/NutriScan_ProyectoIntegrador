@@ -32,7 +32,7 @@ const PAQUETE_FRACCIONES = [
 ] as const;
 
 const NUTRISCORE_COLORES: Record<'a' | 'b' | 'c' | 'd' | 'e', string> = {
-  a: '#038141',
+  a: '#00805b',
   b: '#85BB2F',
   c: '#FECB02',
   d: '#EE8100',
@@ -47,7 +47,7 @@ const NOVA_DESCRIPCIONES: Record<1 | 2 | 3 | 4, string> = {
 };
 
 const NOVA_COLORES: Record<1 | 2 | 3 | 4, string> = {
-  1: '#16a34a',
+  1: '#00805b',
   2: '#84cc16',
   3: '#f97316',
   4: '#dc2626',

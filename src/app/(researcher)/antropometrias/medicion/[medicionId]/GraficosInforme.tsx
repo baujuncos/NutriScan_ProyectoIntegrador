@@ -13,7 +13,7 @@ const Z_MAX = 3;
 const ANCHO_ETIQUETA = 150;
 const ANCHO_AREA = 230;
 const ALTO_FILA = 24;
-const AZUL = '#2563eb';
+const AZUL = '#005ba4';
 const AMBAR = '#d97706';
 
 /** Barras horizontales de Z Phantom por variable, con el 0 en el centro y eje de −3 a +3. */
@@ -132,7 +132,7 @@ export function Somatocarta({ puntos }: { puntos: PuntoSomatocarta[] }) {
           <polyline
             points={trayectoria.map((p) => `${px(p.x)},${py(p.y)}`).join(' ')}
             fill="none"
-            stroke="#93c5fd"
+            stroke="#80b8d0"
             strokeWidth={2}
             strokeLinejoin="round"
             strokeLinecap="round"
@@ -146,8 +146,8 @@ export function Somatocarta({ puntos }: { puntos: PuntoSomatocarta[] }) {
             const ultima = p.extremo === 'ultima' || p.extremo === 'unica';
             return (
               <g key={p.etiqueta}>
-                <circle cx={cx} cy={cy} r={10} fill={ultima ? AZUL : primera ? '#fff' : '#dbeafe'} stroke={primera ? AZUL : '#fff'} strokeWidth={primera ? 3 : 2} />
-                <text x={cx} y={cy + 3.5} textAnchor="middle" fontSize={10} fontWeight={700} fill={ultima ? '#fff' : '#1e3a8a'}>
+                <circle cx={cx} cy={cy} r={10} fill={ultima ? AZUL : primera ? '#fff' : '#d9eaf1'} stroke={primera ? AZUL : '#fff'} strokeWidth={primera ? 3 : 2} />
+                <text x={cx} y={cy + 3.5} textAnchor="middle" fontSize={10} fontWeight={700} fill={ultima ? '#fff' : '#003866'}>
                   {p.numero}
                 </text>
               </g>
@@ -155,7 +155,7 @@ export function Somatocarta({ puntos }: { puntos: PuntoSomatocarta[] }) {
           }
           if (p.tipo === 'actual') return <circle key={p.etiqueta} cx={cx} cy={cy} r={7} fill={AZUL} stroke="#fff" strokeWidth={2} />;
           if (p.tipo === 'anterior') return <circle key={p.etiqueta} cx={cx} cy={cy} r={6} fill="#fff" stroke="#64748b" strokeWidth={2} />;
-          return <rect key={p.etiqueta} x={cx - 6} y={cy - 6} width={12} height={12} fill="#16a34a" stroke="#fff" strokeWidth={2} transform={`rotate(45 ${cx} ${cy})`} />;
+          return <rect key={p.etiqueta} x={cx - 6} y={cy - 6} width={12} height={12} fill="#00805b" stroke="#fff" strokeWidth={2} transform={`rotate(45 ${cx} ${cy})`} />;
         })}
       </svg>
       <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-700">

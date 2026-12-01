@@ -4,8 +4,8 @@ import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from 'recharts';
 import EmptyState from './EmptyState';
 
 const COLORS = {
-  basquet: '#2563eb',
-  hockey: '#16a34a',
+  basquet: '#005ba4',
+  hockey: '#00805b',
 } as const;
 
 interface SportDonutProps {

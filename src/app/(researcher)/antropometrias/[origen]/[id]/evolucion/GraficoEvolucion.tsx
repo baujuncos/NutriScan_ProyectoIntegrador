@@ -16,12 +16,12 @@ const ALTO = 240;
 
 /** Color por serie: los mismos en la leyenda, la línea y los puntos. */
 const COLORES: Record<string, string> = {
-  peso: '#2563eb',
+  peso: '#005ba4',
   suma6: '#d97706',
   adiposa: '#d97706',
-  muscular: '#2563eb',
+  muscular: '#005ba4',
   osea: '#64748b',
-  residual: '#16a34a',
+  residual: '#00805b',
   piel: '#9333ea',
 };
 

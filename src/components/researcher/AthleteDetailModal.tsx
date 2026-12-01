@@ -292,8 +292,8 @@ export default function AthleteDetailModal({ athlete, onClose }: Props) {
                         />
                         <Radar
                           dataKey="value"
-                          stroke="#2563eb"
-                          fill="#2563eb"
+                          stroke="#005ba4"
+                          fill="#005ba4"
                           fillOpacity={0.25}
                           strokeWidth={2}
                         />
@@ -318,7 +318,7 @@ export default function AthleteDetailModal({ athlete, onClose }: Props) {
                         {detail.weeklyMeals.map((entry, i) => (
                           <Cell
                             key={i}
-                            fill={entry.count > 0 ? '#22c55e' : '#e2e8f0'}
+                            fill={entry.count > 0 ? '#00aa79' : '#e2e8f0'}
                           />
                         ))}
                       </Bar>

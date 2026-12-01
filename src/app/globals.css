@@ -1,13 +1,59 @@
 @import "tailwindcss";
 
+/*
+ * Paleta. La marca es azul → verde: el azul (blue-600) es el color de acción/activo en toda la app
+ * y el verde (emerald-700) el de "logrado". Los dos extremos del degradé son lo bastante oscuros
+ * para llevar texto blanco con contraste AA (≥ 4,5:1); #3B82F6 → #22C55E no llegaba (3,7:1 y 2,3:1).
+ */
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #0f172a;
+
+  --brand-blue: #2563eb;
+  --brand-green: #047857;
+  --brand-gradient: linear-gradient(90deg, #2563eb 0%, #047857 100%);
+  --brand-shadow: 0 1px 2px rgb(15 23 42 / 0.12), 0 8px 20px -8px rgb(37 99 235 / 0.5);
+  --brand-shadow-hover: 0 1px 2px rgb(15 23 42 / 0.12), 0 12px 24px -8px rgb(37 99 235 / 0.55);
+
+  /* Curvas: las de CSS (ease, ease-in) son flojas. ease-out arranca rápido y se siente inmediato. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  /* La app es solo de tema claro: sin esto el navegador pinta scrollbars/inputs oscuros en modo oscuro. */
+  color-scheme: light;
 }
 
 html {
   overflow-x: hidden;
   scrollbar-gutter: stable;
+  -webkit-tap-highlight-color: transparent;
+  text-size-adjust: 100%;
+}
+
+/* En desktop se evita el rebote de la página; en táctil se conserva (pull-to-refresh nativo). */
+@media (pointer: fine) {
+  html {
+    overscroll-behavior: none;
+  }
+}
+
+/*
+ * Un solo gris. La app mezclaba gray-* (512 usos) con slate-* (645): dos neutros distintos, uno
+ * azulado y otro más puro, uno al lado del otro. gray-* pasa a valer lo mismo que slate-*.
+ */
+@theme {
+  --color-gray-50: #f8fafc;
+  --color-gray-100: #f1f5f9;
+  --color-gray-200: #e2e8f0;
+  --color-gray-300: #cbd5e1;
+  --color-gray-400: #94a3b8;
+  --color-gray-500: #64748b;
+  --color-gray-600: #475569;
+  --color-gray-700: #334155;
+  --color-gray-800: #1e293b;
+  --color-gray-900: #0f172a;
+  --color-gray-950: #020617;
 }
 
 @theme inline {
@@ -17,17 +63,20 @@ html {
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-inter), Arial, Helvetica, sans-serif;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
 }
 
 /* Smooth, app-wide transitions for interactive elements */
@@ -38,8 +87,8 @@ textarea,
 select,
 [role="button"] {
   transition-property: background-color, border-color, color, fill, stroke, opacity, box-shadow, transform;
-  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-  transition-duration: 200ms;
+  transition-timing-function: var(--ease-out);
+  transition-duration: 160ms;
   touch-action: manipulation;
 }
 
@@ -55,10 +104,36 @@ select,
   }
 }
 
-button:active,
-a:active,
+/* Todo lo que se aprieta responde al instante: el scale es sutil (0,95–0,98). */
+button:active:not(:disabled),
 [role="button"]:active {
-  transform: scale(0.98);
+  transform: scale(0.97);
+}
+
+/* Botón principal de marca (degradé). Reemplaza el `transition-all duration-700` que había copiado en cada pantalla. */
+.btn-brand {
+  background-image: var(--brand-gradient);
+  box-shadow: var(--brand-shadow);
+  transition-property: transform, box-shadow, filter, opacity;
+  transition-duration: 160ms, 200ms, 200ms, 200ms;
+}
+.btn-brand:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.btn-brand:focus-visible {
+  outline: 2px solid var(--brand-blue);
+  outline-offset: 2px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn-brand:hover:not(:disabled) {
+    filter: brightness(1.07);
+    box-shadow: var(--brand-shadow-hover);
+    transform: translateY(-1px);
+  }
+}
+.btn-brand:active:not(:disabled) {
+  transform: scale(0.97);
 }
 
 @keyframes page-in {
@@ -73,7 +148,7 @@ a:active,
 }
 
 .animate-page-in {
-  animation: page-in 320ms cubic-bezier(0.4, 0, 0.2, 1);
+  animation: page-in 280ms var(--ease-out);
 }
 
 @keyframes fade-slide-in {
@@ -88,7 +163,24 @@ a:active,
 }
 
 .animate-fade-slide {
-  animation: fade-slide-in 280ms cubic-bezier(0.4, 0, 0.2, 1);
+  animation: fade-slide-in 260ms var(--ease-out);
+}
+
+/* Modales: aparecen desde scale(0,96) + opacidad (nada nace de scale(0)) y se quedan centrados. */
+@keyframes modal-backdrop-in {
+  from { opacity: 0; }
+}
+@keyframes modal-panel-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(6px);
+  }
+}
+.animate-modal-backdrop {
+  animation: modal-backdrop-in 200ms var(--ease-out);
+}
+.animate-modal-panel {
+  animation: modal-panel-in 240ms var(--ease-out);
 }
 
 @keyframes gradient-shift {
@@ -128,26 +220,22 @@ a:active,
   animation: pulse-soft 2.4s ease-in-out infinite;
 }
 
+/* Reducir movimiento no es quitar todo: se conservan los cambios de color y opacidad, se quita el desplazamiento. */
 @media (prefers-reduced-motion: reduce) {
   .animate-gradient-shift,
   .animate-float-slow,
   .animate-float-slower,
-  .animate-pulse-soft {
+  .animate-pulse-soft,
+  .animate-page-in,
+  .animate-fade-slide,
+  .animate-modal-panel {
     animation: none;
   }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .animate-page-in {
-    animation: none;
-  }
-  a,
-  button,
-  input,
-  textarea,
-  select,
-  [role="button"] {
-    transition: none;
+  button:active:not(:disabled),
+  [role="button"]:active,
+  .btn-brand:active:not(:disabled),
+  .btn-brand:hover:not(:disabled) {
+    transform: none;
   }
 }
 

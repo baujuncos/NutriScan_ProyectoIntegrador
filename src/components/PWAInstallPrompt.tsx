@@ -50,8 +50,8 @@ export default function PWAInstallPrompt() {
   if (!visible) return null;
 
   return (
-    <div className="fixed inset-x-0 bottom-20 z-[60] mx-auto flex w-[calc(100%-1.5rem)] max-w-md items-center gap-3 rounded-2xl border border-gray-100 bg-white p-3 shadow-lg lg:bottom-4">
-      <img src="/icons/icon-192.png" alt="" className="h-10 w-10 rounded-lg" />
+    <div role="dialog" aria-label="Instalar NutriScan" className="animate-fade-slide fixed inset-x-0 bottom-20 z-[60] mx-auto flex w-[calc(100%-1.5rem)] max-w-md items-center gap-3 rounded-2xl border border-gray-100 bg-white p-3 shadow-lg lg:bottom-4">
+      <img src="/icons/icon-192.png" alt="" width={40} height={40} className="h-10 w-10 rounded-lg" />
       <div className="min-w-0 flex-1">
         <p className="truncate text-sm font-semibold text-gray-900">Instalar NutriScan</p>
         <p className="truncate text-xs text-gray-500">Accedé más rápido desde tu pantalla de inicio.</p>
@@ -59,15 +59,15 @@ export default function PWAInstallPrompt() {
       <button
         type="button"
         onClick={handleDismiss}
-        className="min-h-11 min-w-11 rounded-full px-2 text-sm font-medium text-gray-400 hover:bg-gray-50"
+        className="min-h-11 min-w-11 rounded-full px-2 text-sm font-medium text-gray-600 hover:bg-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
         aria-label="Cerrar"
       >
-        ✕
+        <span aria-hidden="true">✕</span>
       </button>
       <button
         type="button"
         onClick={handleInstall}
-        className="min-h-11 rounded-full bg-blue-600 px-4 text-sm font-medium text-white transition-colors hover:bg-blue-700"
+        className="min-h-11 rounded-full bg-blue-600 px-4 text-sm font-medium text-white hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
       >
         Instalar
       </button>

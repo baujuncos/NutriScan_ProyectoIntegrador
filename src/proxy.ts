@@ -42,7 +42,11 @@ export async function proxy(request: NextRequest) {
     return NextResponse.redirect(new URL('/login', request.url));
   }
 
-  if (user && isPublicRoute && pathname !== '/auth/callback' && !pathname.startsWith('/api/')) {
+  // /auth/reset-password: el cliente canjea ahí el `?code=` del mail de recuperación. Si ya hay otra
+  // sesión abierta y se redirigiera a /home, el enlace nunca se canjearía.
+  const isAuthFlowRoute = pathname === '/auth/callback' || pathname === '/auth/reset-password';
+
+  if (user && isPublicRoute && !isAuthFlowRoute && !pathname.startsWith('/api/')) {
     // Fetch profile to decide where to redirect
     const { data: profile } = await supabase
       .from('profiles')

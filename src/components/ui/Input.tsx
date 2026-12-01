@@ -41,7 +41,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
     const isPassword = type === 'password';
     const effectiveType = isPassword && revealed ? 'text' : type;
 
-    const inputClass = `w-full rounded-lg border px-3 py-2 text-sm text-gray-900 placeholder-gray-500 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 ${
+    const inputClass = `w-full min-h-11 rounded-xl border bg-white px-3.5 py-2.5 text-sm text-gray-900 placeholder-gray-500 transition-[border-color,box-shadow] focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent ${
       error ? 'border-red-400 focus:ring-red-500' : 'border-gray-300'
     } ${isPassword ? 'pr-10' : ''} ${className}`;
 
@@ -61,19 +61,19 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
               aria-label={revealed ? 'Ocultar contraseña' : 'Mostrar contraseña'}
               aria-pressed={revealed}
               tabIndex={0}
-              className="absolute inset-y-0 right-0 flex items-center px-3 text-gray-500 hover:text-gray-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-r-lg"
+              className="absolute inset-y-0 right-0 flex min-w-11 items-center justify-center px-3 text-gray-500 hover:text-gray-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-r-xl"
             >
               <EyeIcon open={revealed} />
             </button>
           )}
         </div>
         <div
-          className={`grid overflow-hidden transition-all duration-300 ease-out ${error ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}
+          className={`grid overflow-hidden transition-[grid-template-rows,opacity] duration-200 ${error ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}
           aria-live="polite"
           aria-atomic="true"
         >
           <div className="min-h-0 overflow-hidden">
-            {error ? <p className="text-xs text-red-500 pt-0.5">{error}</p> : null}
+            {error ? <p className="text-xs text-red-600 pt-0.5">{error}</p> : null}
           </div>
         </div>
       </div>

@@ -12,6 +12,7 @@
  *  sí     | /login       | particular sin perfil físico            | redirect /perfil-fisico
  *  sí     | /login       | deportista sin académico / sin encuesta | redirect /perfil-academico, /encuesta-psicologica
  *  sí     | /auth/callback | cualquiera                            | pasa
+ *  sí     | /auth/reset-password | cualquiera                      | pasa (canje del enlace de recuperación)
  *  sí     | /home        | onboarding incompleto                   | redirect al paso pendiente
  *  sí     | /perfil-fisico | onboarding completo                   | redirect /home (o /dashboard)
  *  sí     | /home        | onboarding completo                     | pasa
@@ -93,6 +94,11 @@ describe('proxy — con sesión en rutas públicas', () => {
   it('/auth/callback con sesión siempre pasa (lo resuelve la ruta)', async () => {
     conSesion({ ...completo, role: 'investigador' });
     expect((await proxy(req('/auth/callback'))).headers.get('location')).toBeNull();
+  });
+
+  it('/auth/reset-password con sesión pasa: el enlace del mail tiene que poder canjearse aunque ya haya otra sesión abierta', async () => {
+    conSesion({ ...completo, academic_completed: true });
+    expect((await proxy(req('/auth/reset-password'))).headers.get('location')).toBeNull();
   });
 
   it('/api/* con sesión no redirige', async () => {

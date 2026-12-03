@@ -141,6 +141,21 @@ describe('ChatFoodModal — preguntas aclaratorias, errores y macros (NUT-189)',
     },
   };
 
+  it('hideNutrition (deportista): no muestra kcal ni macros, pero sí gramaje, edición y confirmar', async () => {
+    const service = fakeService(completeReply);
+    const { user, onConfirm } = renderModal({ service, hideNutrition: true });
+    await send(user, 'banana y 3 empanadas');
+
+    expect(await screen.findByText('Banana')).toBeInTheDocument();
+    expect(screen.queryByText(/kcal/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Proteínas/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/ P \d/)).not.toBeInTheDocument();
+    expect(screen.getAllByText(/120 g/).length).toBeGreaterThan(0);
+
+    await user.click(screen.getByRole('button', { name: 'Confirmar y guardar registro' }));
+    expect(onConfirm).toHaveBeenCalledWith(expect.objectContaining({ totalGramos: 360 }));
+  });
+
   it('needs_clarification: muestra la pregunta y deja el input habilitado sin habilitar confirmar', async () => {
     const service = fakeService({ status: 'needs_clarification', message: '¿Cuántas empanadas comiste?' });
     const { user } = renderModal({ service });

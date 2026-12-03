@@ -121,6 +121,7 @@ function FoodItem({
   onApplyEdit,
   onCancelEdit,
   onToggleRemove,
+  hideNutrition,
 }: {
   resolved: ResolvedItem;
   isEditing: boolean;
@@ -131,6 +132,7 @@ function FoodItem({
   onApplyEdit: () => void;
   onCancelEdit: () => void;
   onToggleRemove: () => void;
+  hideNutrition: boolean;
 }) {
   const { entry, removed, macros } = resolved;
   const lowConfidence = entry.confidence !== undefined && entry.confidence < LOW_CONFIDENCE_THRESHOLD;
@@ -167,7 +169,7 @@ function FoodItem({
           </span>
         )}
       </div>
-      {!removed && macros && <MacroLine macros={macros} />}
+      {!removed && macros && !hideNutrition && <MacroLine macros={macros} />}
 
       {isEditing ? (
         <div className="mt-1.5 flex flex-wrap items-center gap-2">
@@ -239,6 +241,7 @@ function FoodResultSummary({
   onApplyEdit,
   onCancelEdit,
   onToggleRemove,
+  hideNutrition,
 }: {
   result: FoodChatResult;
   items: ResolvedItem[];
@@ -250,6 +253,7 @@ function FoodResultSummary({
   onApplyEdit: () => void;
   onCancelEdit: () => void;
   onToggleRemove: (index: number) => void;
+  hideNutrition: boolean;
 }) {
   const hasEstimates = items.some((i) => !i.removed && i.entry.macroSource === 'estimado_ia');
   const { macros, gramos } = summarize(items, result.totalMacros);
@@ -270,11 +274,12 @@ function FoodResultSummary({
             onApplyEdit={onApplyEdit}
             onCancelEdit={onCancelEdit}
             onToggleRemove={() => onToggleRemove(resolved.index)}
+            hideNutrition={hideNutrition}
           />
         ))}
       </ul>
       {allRemoved && <p className="text-xs text-amber-700">Quitaste todos los alimentos: no hay nada para guardar.</p>}
-      {macros && !allRemoved && (
+      {macros && !allRemoved && !hideNutrition && (
         <div className="border-t border-sky-200 pt-2 text-sm">
           <p className="font-semibold text-gray-900">
             Total: {formatNumber(macros.kcal)} kcal
@@ -303,6 +308,7 @@ export default function ChatFoodModal({
   tipoIngesta,
   service,
   saveService,
+  hideNutrition = false,
 }: {
   open: boolean;
   onClose: () => void;
@@ -315,6 +321,8 @@ export default function ChatFoodModal({
   service?: MealChatService;
   /** Inyectable para tests; por defecto POST /api/chat/meal/confirm. */
   saveService?: MealSaveService;
+  /** Perfil deportista: no se muestran kcal ni macros de los alimentos detectados. */
+  hideNutrition?: boolean;
 }) {
   const router = useRouter();
   const [messages, setMessages] = useState<ChatMessage[]>(initialMessages);
@@ -502,6 +510,7 @@ export default function ChatFoodModal({
               onApplyEdit={applyEdit}
               onCancelEdit={cancelEdit}
               onToggleRemove={toggleRemove}
+              hideNutrition={hideNutrition}
             />
           )}
           {saveError && (

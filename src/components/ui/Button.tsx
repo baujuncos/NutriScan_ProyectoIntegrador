@@ -15,8 +15,8 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       'inline-flex items-center justify-center font-medium rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed';
 
     const variants = {
-      primary: 'btn-brand text-white focus-visible:ring-blue-500',
-      secondary: 'btn-brand text-white focus-visible:ring-blue-500',
+      primary: 'btn-brand bg-[#005ba4] text-white focus-visible:ring-blue-500',
+      secondary: 'btn-brand bg-[#005ba4] text-white focus-visible:ring-blue-500',
       outline: 'border border-blue-700 text-blue-700 hover:bg-blue-50 focus-visible:ring-blue-500',
       ghost: 'text-gray-600 hover:bg-gray-100 focus-visible:ring-gray-400',
     };

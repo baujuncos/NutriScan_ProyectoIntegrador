@@ -269,6 +269,7 @@ export default function AlimentacionClient({
         open={showChatModal}
         fecha={fecha}
         tipoIngesta={tipoIngesta}
+        hideNutrition={hideNutrition}
         onClose={() => setShowChatModal(false)}
         onConfirm={() => {
           // El chat ya guardó el registro (diario, hidratación y auditoría); acá solo se
